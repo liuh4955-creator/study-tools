@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+  <title>个人学习工具箱 · Study Tools</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --bg-grad-1: rgba(37, 99, 235, 0.08);
+      --bg-grad-2: rgba(15, 118, 110, 0.08);
+      --surface: #ffffff;
+      --surface-hover: #fcfdff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --shadow-hover: 0 20px 40px -15px rgba(15, 23, 42, 0.18);
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --bg-grad-1: rgba(59, 130, 246, 0.14);
+      --bg-grad-2: rgba(20, 184, 166, 0.12);
+      --surface: #111c33;
+      --surface-hover: #162340;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #60a5fa;
+      --blue-soft: rgba(59, 130, 246, 0.15);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 22px 44px -14px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(600px circle at 15% 10%, var(--bg-grad-1), transparent 60%),
+        radial-gradient(600px circle at 85% 90%, var(--bg-grad-2), transparent 60%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .title-group p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.97);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 26px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      background: var(--surface-hover);
+    }
+
+    .card:active {
+      transform: scale(0.985);
+    }
+
+    .card.exam:hover {
+      border-color: var(--blue);
+    }
+
+    .card.ielts:hover {
+      border-color: var(--teal);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .icon-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+    }
+
+    .card.exam .icon-badge {
+      background: var(--blue-soft);
+    }
+
+    .card.ielts .icon-badge {
+      background: var(--teal-soft);
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .card.exam .tag {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .card.ielts .tag {
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .card h2 {
+      font-size: 1.28rem;
+      font-weight: 750;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: opacity 0.2s ease;
+    }
+
+    .card.exam .cta {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .card.ielts .cta {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .cta span.arrow {
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover .cta span.arrow {
+      transform: translateX(4px);
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 720px) {
+      .header {
+        margin-bottom: 22px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .card {
+        padding: 22px 20px 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="title-group">
+        <h1>📚 个人学习工具箱</h1>
+        <p>纯前端离线可用 · 适配手机、iPad 与桌面浏览器快速切换</p>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题">🌙 夜间</button>
+    </header>
+
+    <section class="grid" aria-label="学习工具列表">
+      <a class="card exam" href="./exam_search_tool/index.html">
+        <div class="card-top">
+          <div class="icon-badge" aria-hidden="true">⚗️</div>
+          <span class="tag">开卷速查</span>
+        </div>
+        <h2>《高等反应工程》开卷速查系统</h2>
+        <p>按章节结构化整理的知识要点、核心公式与页码索引，支持考场与复习场景下的关键词实时高亮秒搜。</p>
+        <div class="features">
+          <span class="chip">章节速览</span>
+          <span class="chip">全文秒搜</span>
+          <span class="chip">暗色模式</span>
+        </div>
+        <div class="cta">
+          <span>进入开卷速查系统</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="card ielts" href="./ielts_vocab_web/index.html">
+        <div class="card-top">
+          <div class="icon-badge" aria-hidden="true">📘</div>
+          <span class="tag">沉浸刷词</span>
+        </div>
+        <h2>《雅思词汇真经》沉浸刷词系统</h2>
+        <p>结合语境短文与英/美音朗读跟读的雅思背词工具，支持多倍速播放、生词本收藏与本地学习进度导入导出。</p>
+        <div class="features">
+          <span class="chip">英/美音朗读</span>
+          <span class="chip">语境短文</span>
+          <span class="chip">生词本 &amp; 进度备份</span>
+        </div>
+        <div class="cta">
+          <span>进入沉浸刷词系统</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </section>
+
+    <footer class="footer">
+      纯静态前端部署 · 学习进度保存在当前浏览器本地（localStorage）
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      const KEY = "study_tools_portal_theme";
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        root.classList.toggle("dark", isDark);
+        btn.textContent = isDark ? "☀️ 日间" : "🌙 夜间";
+      }
+
+      const saved = localStorage.getItem(KEY);
+      const preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      applyTheme(saved || preferred);
+
+      btn.addEventListener("click", function () {
+        const next = root.classList.contains("dark") ? "light" : "dark";
+        localStorage.setItem(KEY, next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>
