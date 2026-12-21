@@ -163,6 +163,11 @@
     background: #fee2e2; color: var(--red); font-size: 11px; font-weight: 700;
     padding: 0 6px; border-radius: 4px; white-space: nowrap;
   }
+  .quiz-tag {
+    display: inline-block; background: #fef3c7; color: #b45309; border: 1px solid #fcd34d;
+    font-size: 10.5px; font-weight: 700; padding: 0 5px; border-radius: 4px;
+    white-space: nowrap; vertical-align: middle; margin-left: 3px;
+  }
   .main-idea { font-weight: 700; color: #334155; font-size: 13px; }
   .en-text {
     font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
@@ -447,6 +452,7 @@
 
     <div class="subtabs" data-group="rf">
       <button class="subtab active" onclick="switchSub('rf','banked',this)">🔥 必考填空 &amp; 快测</button>
+      <button class="subtab" onclick="switchSub('rf','quiz',this)">📝 两次小测真题</button>
       <button class="subtab" onclick="switchSub('rf','b1u1',this)">B1U1 Key Players</button>
       <button class="subtab" onclick="switchSub('rf','b1u7',this)">B1U7 Human Nature</button>
       <button class="subtab" onclick="switchSub('rf','b1u10',this)">B1U10 Academy</button>
@@ -457,8 +463,8 @@
     <!-- RF Sub 0: Banked Words + Quiz -->
     <div id="sub-rf-banked" class="subpanel active">
       <div class="toolbar">
-        <button class="btn primary" onclick="toggleBlanks(true)">🙈 隐藏答案自测</button>
-        <button class="btn" onclick="toggleBlanks(false)">👁️ 显示全部答案</button>
+        <button class="btn primary" onclick="toggleBlanks(true,'sub-rf-banked')">🙈 隐藏答案自测</button>
+        <button class="btn" onclick="toggleBlanks(false,'sub-rf-banked')">👁️ 显示全部答案</button>
         <span style="font-size:12px;color:var(--muted);">单击单个空白可单独揭晓；<strong style="color:var(--red);">红色格 = 必须变形</strong></span>
       </div>
 
@@ -514,6 +520,88 @@
       </div>
     </div>
 
+    <!-- RF Sub 0.5: Past Two iTEST Quizzes (40 vocab/cloze questions) -->
+    <div id="sub-rf-quiz" class="subpanel">
+      <div class="toolbar">
+        <button class="btn primary" onclick="toggleBlanks(true,'sub-rf-quiz')">🙈 隐藏答案自测</button>
+        <button class="btn" onclick="toggleBlanks(false,'sub-rf-quiz')">👁️ 显示全部答案</button>
+        <span style="font-size:12px;color:var(--muted);">已收录两次 iTest 小测全部 40 道词汇/填空真题；<strong style="color:var(--red);">红色格 = 变形/熟词本义陷阱</strong></span>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:6px;">① 小测 1 · 单句选词填空（10 题 · 全出自 B2U1 官方生词表）</div>
+        <div class="word-bank">
+          <span>adversity</span><span>legacy</span><span>gratifying</span><span>tranquil</span><span>preoccupied</span>
+          <span>paramount</span><span>nostalgia</span><span>dazed</span><span>aspire</span><span>aftermath</span>
+        </div>
+        <div class="en-text" style="line-height:2.05;">
+          31. In the <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="31">31) aftermath</span> of the shootings, there were calls for tighter controls on gun ownership.<br>
+          32. In prosperity our friends know us, in <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="32">32) adversity</span> we know our friends.<br>
+          33. The children’s welfare must be seen as <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="33">33) paramount</span>.<br>
+          34. She sat confused and <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="34">34) dazed</span> after hearing the news.<br>
+          35. He left his children a/an <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="35">35) legacy</span> of love and respect.<br>
+          36. The experience was enough to keep him <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="36">36) preoccupied</span> for some time.<br>
+          37. Even more <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="37">37) gratifying</span> is when that work then inspires new discoveries.<br>
+          38. She <span class="blank chg ib" onclick="this.classList.toggle('masked')" data-num="38">38) aspires</span> to nothing less than the chairmanship of the company.<br>
+          39. He might be influenced by <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="39">39) nostalgia</span> for the surroundings of his happy youth.<br>
+          40. The couple acknowledged that their once <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="40">40) tranquil</span> lives here will never be the same.
+        </div>
+        <div class="note-bar banked-exp">
+          规律：5 词正文黑体 + 5 词正文非黑体但在课后 New Words 表（<code>aftermath / adversity / paramount / legacy / gratifying</code>）；<strong style="color:var(--red);">38) aspires</strong> 考三单变形。
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:6px;">② 小测 2 · 单句选词填空（10 题 · 全出自 B1U10 官方生词表）</div>
+        <div class="word-bank">
+          <span>impart</span><span>eloquent</span><span>illumination</span><span>immunize</span><span>imperative</span>
+          <span>underlying</span><span>foremost</span><span>supersede</span><span>vulnerability</span><span>diffused</span>
+        </div>
+        <div class="en-text" style="line-height:2.05;">
+          31. To solve a problem you have to understand its <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="31">31) underlying</span> causes.<br>
+          32. The vaccines <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="32">32) immunize</span> children against two different bacteria that cause pneumonia.<br>
+          33. The ability to <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="33">33) impart</span> knowledge is the essential qualification for teachers.<br>
+          34. So at a time when jobs are in short supply, building exports is a/an <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="34">34) imperative</span>.<br>
+          35. Even if you did everything that I would do, we would still have a/an <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="35">35) vulnerability</span> to financial crises.<br>
+          36. Their ideas <span class="blank chg ib" onclick="this.classList.toggle('masked')" data-num="36">36) diffused</span> quickly across Europe.<br>
+          37. Economic concerns are <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="37">37) foremost</span> in many voters’ minds.<br>
+          38. I went to a(n) <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="38">38) eloquent</span> lecture this morning.<br>
+          39. Hand tools have now been <span class="blank chg ib" onclick="this.classList.toggle('masked')" data-num="39">39) superseded</span> by machines.<br>
+          40. The only <span class="blank chg ib" onclick="this.classList.toggle('masked')" data-num="40">40) illumination</span> in the room came from the fire.
+        </div>
+        <div class="note-bar banked-exp">
+          陷阱：<strong style="color:var(--red);">36) diffused</strong>（由教材名词 <code>diffusion</code> 变动词）｜<strong style="color:var(--red);">39) superseded</strong>（被动过去分词变形）｜<strong style="color:var(--red);">40) illumination</strong>（考本义“照明/光亮”）。
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:6px;">③ 小测 1 · 篇章选词填空（10 选 10 · 课内 B1U10 第 3 段原文挖空）</div>
+        <div class="word-bank">
+          <span>A) expertise</span><span>B) immunized</span><span>C) scholars</span><span>D) suffuse</span><span>E) ivory</span>
+          <span>F) highly</span><span>G) illumination</span><span>H) discoveries</span><span>I) superseded</span><span>J) apart</span>
+        </div>
+        <div class="en-text">
+          The medieval image of the university as an <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="21">21) ivory</span> tower, with scholars turned inward in solitary contemplation, <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="22">22) immunized</span> from the cares of the day, is an image that has been <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="23">23) superseded</span> by the modern university constructed not of ivory, but of a <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="24">24) highly</span> porous material, one that allows free diffusion in both directions. The academy is of the world, not <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="25">25) apart</span> from it. Its ideals, crafted over many generations, are meant to <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="26">26) suffuse</span> the national consciousness. Its <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="27">27) scholars</span> and teachers are meant to move in and out of the academy in pursuit of opportunities to use their <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="28">28) expertise</span> in public service, in pursuit of creative work that will give us <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="29">29) illumination</span> and insight and in pursuit of ways to turn laboratory <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="30">30) discoveries</span> into useful things.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:6px;">④ 小测 2 · 篇章选词填空（15 选 10 · 课外《人与自然》含 5 个干扰项）</div>
+        <div class="word-bank">
+          <span>A) converts</span><span>B) sheared</span><span>C) tends</span><span>D) habitation</span><span>E) stably</span>
+          <span>F) contemporary</span><span>G) reverts</span><span>H) existence</span><span>I) compelled</span><span>J) understandable</span>
+          <span>K) enormous</span><span>L) requisite</span><span>M) progressively</span><span>N) species</span><span>O) supple</span>
+        </div>
+        <div class="en-text">
+          Man is not only a dweller in nature, he also transforms it. From the very beginning of his <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="21">21) existence</span>, and with increasing intensity human society has adapted environing nature and made all kinds of incursions into it. An <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="22">22) enormous</span> amount of human labour has been spent on transforming nature. Humanity <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="23">23) converts</span> nature’s wealth into the means of the cultural, historical life of society. Man has subdued and disciplined electricity and <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="24">24) compelled</span> it to serve the interests of society. Not only has man transferred various <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="25">25) species</span> of plants and animals to different climatic conditions; he has also changed the shape and climate of his <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="26">26) habitation</span> and transformed plants and animals. If we were to strip the geographical environment of the properties created by the labour of many generations, <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="27">27) contemporary</span> society would be unable to exist in such primeval conditions.<br><br>
+          Man and nature interact dialectically in such a way that, as society develops, man <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="28">28) tends</span> to become less dependent on nature directly, while indirectly his dependence grows. This is <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="29">29) understandable</span>. While he is getting to know more and more about nature, and on this basis transforming it, man’s power over nature <span class="blank ib" onclick="this.classList.toggle('masked')" data-num="30">30) progressively</span> increases, but in the same process, man comes into more and more extensive and profound contact with nature, bringing into the sphere of his activity growing quantities of matter, energy and information.
+        </div>
+        <div class="note-bar banked-exp">
+          技巧：先按词性分类（22 空前 <code>An</code> 锁死元音开头的 <code>enormous</code>；27 空对比 <code>primeval</code> 锁死 <code>contemporary</code>）；5 个干扰项：<code>sheared / stably / reverts / requisite / supple</code>。
+        </div>
+      </div>
+    </div>
+
     <!-- RF Sub 1-5: Each Unit's Bold Vocab + Verbatim Text -->
     <div id="sub-rf-b1u1" class="subpanel">
       <details open><summary>📌 B1U1 教材官方 New Words &amp; Phrases（共 32 条 · 与课文黑体 1:1 对齐）</summary><div class="col-grid">
@@ -524,7 +612,7 @@
   <div class="col-item"><strong>5. collaborative / collaborator</strong> <code>/kəˈlæbəreɪtɪv/</code> <em>adj./n.</em> 协作的，合作的 / 合作者</div>
   <div class="col-item"><strong>6. contributor</strong> <code>/kənˈtrɪbjʊtə(r)/</code> <em>n.</em> 投稿人，撰稿人，贡献者（contributor to）</div>
   <div class="col-item"><strong>7. conviction</strong> <code>/kənˈvɪkʃən/</code> <em>n.</em> 坚定的信仰/主张（act on one's convictions）</div>
-  <div class="col-item"><strong>8. expertise</strong> <code>/ˌekspɜːˈtiːz/</code> <em>n.</em> 专门知识，专门技能（不可数；area of expertise）</div>
+  <div class="col-item"><strong>8. expertise</strong> <code>/ˌekspɜːˈtiːz/</code> <em>n.</em> 专门知识，专门技能（不可数；area of expertise） <span class="quiz-tag">小测1篇章</span></div>
   <div class="col-item"><strong>9. foster</strong> <code>/ˈfɒstə(r)/</code> <em>v.</em> 培养，促进，助长（foster collaborations）</div>
   <div class="col-item"><strong>10. headhunter</strong> <code>/ˈhedˌhʌntə(r)/</code> <em>n.</em> 猎头，高级人才招聘者</div>
   <div class="col-item"><strong>11. lone wolf</strong> <code>/ˌləʊn ˈwʊlf/</code> <em>n.</em> 独行侠，自行其是、好独处的人</div>
@@ -914,16 +1002,16 @@
   <div class="col-item"><strong>2. collegial</strong> <code>/kəˈliːdʒiəl/</code> <em>adj.</em> 大学的，学院的，同僚合作式的</div>
   <div class="col-item"><strong>3. consensus</strong> <code>/kənˈsensəs/</code> <em>n.</em> 意见一致，共识（long-standing consensus）</div>
   <div class="col-item"><strong>4. contemplation</strong> <code>/ˌkɒntemˈpleɪʃən/</code> <em>n.</em> 沉思，冥想（solitary contemplation）</div>
-  <div class="col-item"><strong>5. diffusion</strong> <code>/dɪˈfjuːʒən/</code> <em>n.</em> 传播，散播，扩散（free diffusion）</div>
+  <div class="col-item"><strong>5. diffusion</strong> <code>/dɪˈfjuːʒən/</code> <em>n.</em> 传播，散播，扩散（free diffusion） <span class="quiz-tag">小测2单句(考diffused)</span></div>
   <div class="col-item"><strong>6. discernment</strong> <code>/dɪˈsɜːnmənt/</code> <em>n.</em> 洞察力，敏锐，辨别力</div>
   <div class="col-item"><strong>7. disseminate</strong> <code>/dɪˈsemɪneɪt/</code> <em>v.</em> 传播，散播（知识、信息等；widely disseminated）</div>
-  <div class="col-item"><strong>8. eloquent</strong> <code>/ˈeləkwənt/</code> <em>adj.</em> 雄辩的，有口才的，富有表现力的</div>
+  <div class="col-item"><strong>8. eloquent</strong> <code>/ˈeləkwənt/</code> <em>adj.</em> 雄辩的，有口才的，富有表现力的 <span class="quiz-tag">小测2单句</span></div>
   <div class="col-item"><strong>9. embryo</strong> <code>/ˈembriəʊ/</code> <em>n.</em> 胚胎，雏形（fruit fly embryo）</div>
-  <div class="col-item"><strong>10. foremost</strong> <code>/ˈfɔːməʊst/</code> <em>adj.</em> 首要的，第一的（first and foremost）</div>
-  <div class="col-item"><strong>11. illumination</strong> <code>/ɪˌljuːmɪˈneɪʃən/</code> <em>n.</em> 阐明，启发，领悟（illumination and insight）</div>
-  <div class="col-item"><strong>12. immunize</strong> <code>/ˈɪmjuːnaɪz/</code> <em>v.</em> 使免疫，赋予免疫性（immunized from/against）</div>
-  <div class="col-item"><strong>13. impart</strong> <code>/ɪmˈpɑːt/</code> <em>v.</em> 传授，告知（impart knowledge/spirit）</div>
-  <div class="col-item"><strong>14. imperative</strong> <code>/ɪmˈperətɪv/</code> <em>n.</em> 必要之事，当务之急（moral imperative）</div>
+  <div class="col-item"><strong>10. foremost</strong> <code>/ˈfɔːməʊst/</code> <em>adj.</em> 首要的，第一的（first and foremost） <span class="quiz-tag">小测2单句</span></div>
+  <div class="col-item"><strong>11. illumination</strong> <code>/ɪˌljuːmɪˈneɪʃən/</code> <em>n.</em> 阐明，启发；照明光亮（熟词本义！） <span class="quiz-tag">小测1+2</span></div>
+  <div class="col-item"><strong>12. immunize</strong> <code>/ˈɪmjuːnaɪz/</code> <em>v.</em> 使免疫，赋予免疫性（immunize ... against/from） <span class="quiz-tag">小测1+2</span></div>
+  <div class="col-item"><strong>13. impart</strong> <code>/ɪmˈpɑːt/</code> <em>v.</em> 传授，告知（impart knowledge/spirit） <span class="quiz-tag">小测2单句</span></div>
+  <div class="col-item"><strong>14. imperative</strong> <code>/ɪmˈperətɪv/</code> <em>n.</em> 必要之事，当务之急（moral imperative） <span class="quiz-tag">小测2单句</span></div>
   <div class="col-item"><strong>15. inaugural</strong> <code>/ɪˈnɔːɡjʊrəl/</code> <em>adj.</em> 就职的，开始的（inaugural address）</div>
   <div class="col-item"><strong>16. incubator</strong> <code>/ˈɪŋkjʊbeɪtə(r)/</code> <em>n.</em> 孵化器，摇篮（incubators of future health）</div>
   <div class="col-item"><strong>17. laureate</strong> <code>/ˈlɔːriət/</code> <em>n.</em> 获奖者，桂冠得主（Nobel laureate）</div>
@@ -938,11 +1026,11 @@
   <div class="col-item"><strong>26. serendipity</strong> <code>/ˌserənˈdɪpəti/</code> <em>n.</em> 意外发现珍奇事物的天赋，机缘巧合</div>
   <div class="col-item"><strong>27. solitary</strong> <code>/ˈsɒlɪtəri/</code> <em>adj.</em> 单独的，独自的（solitary contemplation）</div>
   <div class="col-item"><strong>28. staggering / staggeringly</strong> <code>/ˈstæɡərɪŋli/</code> <em>adj./adv.</em> 令人吃惊的（地），惊人地</div>
-  <div class="col-item"><strong>29. suffuse</strong> <code>/səˈfjuːz/</code> <em>v.</em> 弥漫，充满，遍布（suffuse the national consciousness）</div>
-  <div class="col-item"><strong>30. supersede</strong> <code>/ˌsjuːpəˈsiːd/</code> <em>v.</em> 代替，取代（被动 be superseded by）</div>
-  <div class="col-item"><strong>31. underlie</strong> <code>/ˌʌndəˈlaɪ/</code> <em>v.</em> 成为……的基础（现在分词 underlying）</div>
+  <div class="col-item"><strong>29. suffuse</strong> <code>/səˈfjuːz/</code> <em>v.</em> 弥漫，充满，遍布（suffuse the national consciousness） <span class="quiz-tag">小测1篇章</span></div>
+  <div class="col-item"><strong>30. supersede</strong> <code>/ˌsjuːpəˈsiːd/</code> <em>v.</em> 代替，取代（被动 be superseded by） <span class="quiz-tag">小测1+2(考变形)</span></div>
+  <div class="col-item"><strong>31. underlie</strong> <code>/ˌʌndəˈlaɪ/</code> <em>v.</em> 成为……的基础（underlying causes） <span class="quiz-tag">小测2单句</span></div>
   <div class="col-item"><strong>32. utilitarian</strong> <code>/juːˌtɪlɪˈteəriən/</code> <em>adj.</em> 功利的，实用的（utilitarian concerns）</div>
-  <div class="col-item"><strong>33. vulnerable / vulnerability</strong> <code>/ˌvʌlnərəˈbɪləti/</code> <em>adj./n.</em> 易受伤的，脆弱的 / 脆弱性，易受攻击性</div>
+  <div class="col-item"><strong>33. vulnerable / vulnerability</strong> <code>/ˌvʌlnərəˈbɪləti/</code> <em>adj./n.</em> 易受伤的 / 脆弱性（vulnerability to） <span class="quiz-tag">小测2单句</span></div>
   <div class="col-item"><strong>34. call on/upon sb. (to do sth.) 【短语】</strong> <em>phr.</em> 呼吁，号召，要求某人做某事</div>
   <div class="col-item"><strong>35. couple ... with ... 【短语】</strong> <em>phr.</em> 并提，加上，把……与……结合起来</div>
   <div class="col-item"><strong>36. live up to 【短语】</strong> <em>phr.</em> 符合（标准），不负（盛名/期望），履行（诺言）</div>
@@ -980,7 +1068,7 @@
   <!-- Paragraph 3 -->
   <div class="para-block">
     <div class="para-header">
-      <span class="para-num">Paragraph 3</span>
+      <span class="para-num">Paragraph 3</span><span class="quiz-tag">小测1篇章原段</span>
       <span class="main-idea">【段落主旨】现代大学已取代与世隔绝的中世纪“象牙塔”，成为与社会双向渗透、积极投身公共服务与公民责任的开放机构。</span>
     </div>
     <div class="en-text">
@@ -1060,35 +1148,35 @@
 
     <div id="sub-rf-b2u1" class="subpanel">
       <details open><summary>📌 B2U1 教材官方 New Words &amp; Phrases（共 42 条 · 与原书 P.7–9 1:1 严格对齐）</summary><div class="col-grid">
-  <div class="col-item"><strong>1. adversity</strong> <code>/ədˈvɜːsəti/</code> <em>n.</em> 逆境，不幸，厄运（in the face of adversity；小测真题词）</div>
-  <div class="col-item"><strong>2. aftermath</strong> <code>/ˈɑːftəmæθ/</code> <em>n.</em> 后果，余殃，余波（in the aftermath of；小测真题词）</div>
+  <div class="col-item"><strong>1. adversity</strong> <code>/ədˈvɜːsəti/</code> <em>n.</em> 逆境，不幸，厄运（in the face of adversity） <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item"><strong>2. aftermath</strong> <code>/ˈɑːftəmæθ/</code> <em>n.</em> 后果，余殃，余波（in the aftermath of） <span class="quiz-tag">小测1单句</span></div>
   <div class="col-item"><strong>3. alleyway</strong> <code>/ˈæliwei/</code> <em>n.</em> 小巷，胡同</div>
   <div class="col-item"><strong>4. altruism</strong> <code>/ˈæltruɪzəm/</code> <em>n.</em> 利他主义，无私</div>
   <div class="col-item"><strong>5. anodyne</strong> <code>/ˈænəʊdaɪn/</code> <em>adj.</em> 不冒犯他人的，四平八稳的，平淡无奇的</div>
-  <div class="col-item"><strong>6. aspire</strong> <code>/əˈspaɪə/</code> <em>v.</em> 追求，渴望，有志于（aspire to；小测真题词）</div>
+  <div class="col-item"><strong>6. aspire</strong> <code>/əˈspaɪə/</code> <em>v.</em> 追求，渴望，有志于（aspire to） <span class="quiz-tag">小测1单句(考aspires)</span></div>
   <div class="col-item"><strong>7. bliss</strong> <code>/blɪs/</code> <em>n.</em> 极乐，无上幸福，福佑，至福</div>
   <div class="col-item"><strong>8. bona fide</strong> <code>/ˌbəʊnə ˈfaɪdi/</code> <em>adj.</em> 真正的，真实的，真诚的</div>
   <div class="col-item"><strong>9. bromide</strong> <code>/ˈbrəʊmaɪd/</code> <em>n.</em> 意在使人消气却没有效果的话，陈词滥调</div>
-  <div class="col-item"><strong>10. dazed</strong> <code>/deɪzd/</code> <em>adj.</em> 茫然的，迷乱的，恍惚的（小测真题词）</div>
+  <div class="col-item"><strong>10. dazed</strong> <code>/deɪzd/</code> <em>adj.</em> 茫然的，迷乱的，恍惚的 <span class="quiz-tag">小测1单句</span></div>
   <div class="col-item"><strong>11. encompass</strong> <code>/ɪnˈkʌmpəs/</code> <em>v.</em> 覆盖，围住（文中 all-encompassing 包罗万象的）</div>
   <div class="col-item"><strong>12. excruciating</strong> <code>/ɪkˈskruːʃieɪtɪŋ/</code> <em>adj.</em> 剧烈疼痛的，极其痛苦的</div>
-  <div class="col-item"><strong>13. gratifying</strong> <code>/ˈɡrætɪfaɪɪŋ/</code> <em>adj.</em> 令人高兴的，使人满足的（小测真题词！）</div>
+  <div class="col-item"><strong>13. gratifying</strong> <code>/ˈɡrætɪfaɪɪŋ/</code> <em>adj.</em> 令人高兴的，使人满足的 <span class="quiz-tag">小测1单句</span></div>
   <div class="col-item"><strong>14. hallucinate</strong> <code>/həˈluːsɪneɪt/</code> <em>v.</em> 产生幻觉</div>
   <div class="col-item"><strong>15. harrowing</strong> <code>/ˈhærəʊɪŋ/</code> <em>adj.</em> 折磨人的，可怕的，令人痛苦的</div>
   <div class="col-item"><strong>16. ineffable</strong> <code>/ɪnˈefəbl/</code> <em>adj.</em> （好或美得）难以名状的，不可言喻的</div>
-  <div class="col-item"><strong>17. legacy</strong> <code>/ˈleɡəsi/</code> <em>n.</em> 遗留下来的状况，遗产（leave a legacy of；小测真题词）</div>
+  <div class="col-item"><strong>17. legacy</strong> <code>/ˈleɡəsi/</code> <em>n.</em> 遗留下来的状况，遗产（leave a legacy of） <span class="quiz-tag">小测1单句</span></div>
   <div class="col-item"><strong>18. mind-blowing</strong> <code>/ˈmaɪndˌbləʊɪŋ/</code> <em>adj.</em> 令人极度兴奋（震惊）的，非常奇怪的</div>
   <div class="col-item"><strong>19. neurological</strong> <code>/ˌnjʊərəˈlɒdʒɪkəl/</code> <em>adj.</em> 神经的，神经系统的</div>
-  <div class="col-item"><strong>20. nostalgia</strong> <code>/nɒˈstældʒə/</code> <em>n.</em> 对往昔事物的留恋，怀旧情绪（nostalgia for；小测真题词）</div>
+  <div class="col-item"><strong>20. nostalgia</strong> <code>/nɒˈstældʒə/</code> <em>n.</em> 对往昔事物的留恋，怀旧情绪（nostalgia for） <span class="quiz-tag">小测1单句</span></div>
   <div class="col-item"><strong>21. ordeal</strong> <code>/ɔːˈdiːl/</code> <em>n.</em> 可怕的经历，痛苦的折磨</div>
-  <div class="col-item"><strong>22. paramount</strong> <code>/ˈpærəmaʊnt/</code> <em>adj.</em> 至高无上的，最重要的（of paramount importance；小测真题词）</div>
+  <div class="col-item"><strong>22. paramount</strong> <code>/ˈpærəmaʊnt/</code> <em>adj.</em> 至高无上的，最重要的（of paramount importance） <span class="quiz-tag">小测1单句</span></div>
   <div class="col-item"><strong>23. province</strong> <code>/ˈprɒvɪns/</code> <em>n.</em>（知识、研究的）范围、领域，职责范围</div>
-  <div class="col-item"><strong>24. preoccupied</strong> <code>/priːˈɒkjʊpaɪd/</code> <em>adj.</em> 全神贯注的，入神的（preoccupied with；小测真题词）</div>
+  <div class="col-item"><strong>24. preoccupied</strong> <code>/priːˈɒkjʊpaɪd/</code> <em>adj.</em> 全神贯注的，入神的（preoccupied with） <span class="quiz-tag">小测1单句</span></div>
   <div class="col-item"><strong>25. refrain</strong> <code>/rɪˈfreɪn/</code> <em>n.</em>【正式】一再重复的话（想法）</div>
   <div class="col-item"><strong>26. rheumatoid arthritis</strong> <code>/ˈruːmətɔɪd ɑːˈθraɪtɪs/</code> <em>n.</em> 类风湿性关节炎</div>
   <div class="col-item"><strong>27. shrivel</strong> <code>/ˈʃrɪvl/</code> <em>v.</em>（使）皱缩，（使）干枯，（使）干瘪</div>
   <div class="col-item"><strong>28. steroid</strong> <code>/ˈstɪərəɪd/</code> <em>n.</em> 类固醇，甾族化合物</div>
-  <div class="col-item"><strong>29. tranquil</strong> <code>/ˈtræŋkwɪl/</code> <em>adj.</em> 平静的，宁静的，安谧的（小测真题词）</div>
+  <div class="col-item"><strong>29. tranquil</strong> <code>/ˈtræŋkwɪl/</code> <em>adj.</em> 平静的，宁静的，安谧的 <span class="quiz-tag">小测1单句</span></div>
   <div class="col-item"><strong>30. trauma</strong> <code>/ˈtrɔːmə/</code> <em>n.</em> 痛苦的经历，精神创伤</div>
   <div class="col-item"><strong>31. traumatic</strong> <code>/trɔːˈmætɪk/</code> <em>adj.</em>（经历）痛苦难忘的，造成精神创伤的（post-traumatic）</div>
   <div class="col-item"><strong>32. tribulation</strong> <code>/ˌtrɪbjʊˈleɪʃən/</code> <em>n.</em> 苦难，艰难（常用复数 tribulations）</div>
@@ -2417,9 +2505,11 @@ document.addEventListener('click', e => {
   if (zh) zh.classList.toggle('revealed');
 });
 
-function toggleBlanks(mask) {
-  document.querySelectorAll('.ib').forEach(el => el.classList.toggle('masked', mask));
-  document.querySelectorAll('.banked-exp').forEach(el => el.style.display = mask ? 'none' : 'block');
+function toggleBlanks(mask, scopeId) {
+  const root = scopeId ? document.getElementById(scopeId) : document;
+  if (!root) return;
+  root.querySelectorAll('.ib').forEach(el => el.classList.toggle('masked', mask));
+  root.querySelectorAll('.banked-exp').forEach(el => el.style.display = mask ? 'none' : 'block');
 }
 
 // Checklist
