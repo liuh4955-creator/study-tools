@@ -185,8 +185,50 @@
     background: #fef9c3; border-bottom: 1.2px solid #ca8a04;
     font-weight: 700; color: #111; padding: 0 2px; border-radius: 2px;
   }
-  .kw { font-weight: 700; color: var(--accent); }
+  .kw { font-weight: 700; color: var(--accent); cursor: pointer; border-radius: 3px; transition: background 0.15s; }
+  .kw:hover { background: #dbeafe; }
+  .kw.speaking, .col-item strong.speaking { background: #bfdbfe; color: #1e3a8a; }
   .syn { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 12px; color: var(--teal); }
+  .speak-para-btn {
+    margin-left: auto; border: 1px solid var(--line); background: #fff; color: var(--sub);
+    border-radius: 5px; padding: 1px 7px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: 0.15s; white-space: nowrap;
+  }
+  .speak-para-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .speak-para-btn.playing { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Minimalist Word Popover */
+  #kw-pop {
+    position: fixed;
+    z-index: 300;
+    display: none;
+    width: min(330px, calc(100vw - 24px));
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 13px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .pop-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--line);
+  }
+  .pop-word { font-weight: 800; font-size: 15px; color: var(--accent); }
+  .pop-actions { display: flex; align-items: center; gap: 5px; }
+  .pop-btn {
+    border: 1px solid var(--line); background: var(--bg); color: var(--sub);
+    border-radius: 5px; padding: 2px 7px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .pop-btn:hover { border-color: var(--accent); color: var(--accent); background: #fff; }
+  .pop-body { color: #334155; }
+  .pop-syn {
+    margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--line);
+    color: var(--teal); font-size: 12px; font-weight: 600;
+  }
 
   /* Compact Cards, Tables, Grids */
   .card {
@@ -199,7 +241,8 @@
     border-radius: 8px; padding: 11px 14px; margin-bottom: 12px; font-size: 13px;
   }
   .col-item { line-height: 1.55; }
-  .col-item strong { color: var(--accent); }
+  .col-item strong { color: var(--accent); cursor: pointer; border-radius: 3px; transition: background 0.15s; }
+  .col-item strong:hover { background: #dbeafe; }
 
   table {
     width: 100%; border-collapse: collapse; background: #fff;
@@ -304,6 +347,7 @@
     <span>研究生英语 · 期末精简复习站</span>
   </div>
   <div class="controls">
+    <button id="tg-voice" class="pill on" onclick="toggleAccent()" title="点击切换美音/英音；点击任意蓝色词汇或段落右上角按钮即可发音">🔊 美音</button>
     <button id="tg-topic" class="pill on" onclick="toggleFeat('topic')">主旨句</button>
     <button id="tg-syn" class="pill on" onclick="toggleFeat('syn')">同义替换</button>
     <button id="tg-zh" class="pill on" onclick="toggleFeat('zh')">显示译文</button>
@@ -325,8 +369,8 @@
     <strong>只留考试必考内容：</strong><br>
     • 5 篇 RF 全文 + 标黑词 + 2 篇指定填空<br>
     • 3 篇 RM <strong>完整英文原文 + 译文</strong><br>
-    • IELTS 写作框架 + 范文<br>
-    • 点顶部「显示译文」可一键模糊全部译文，<strong>单击单段即可揭晓</strong>。
+    • <strong>点课文任意蓝词</strong>：发音 + 弹出释义与搭配卡片<br>
+    • 点顶部「显示译文」可一键模糊译文，单击单段揭晓。
   </div>
 </aside>
 
@@ -1892,10 +1936,568 @@
   </section>
 </main>
 
+<div id="kw-pop" role="dialog" aria-label="词汇详情">
+  <div class="pop-head">
+    <span class="pop-word" id="pop-word"></span>
+    <div class="pop-actions">
+      <button class="pop-btn" id="pop-speak">🔊 发音</button>
+      <button class="pop-btn" onclick="closePopover()">✕</button>
+    </div>
+  </div>
+  <div class="pop-body" id="pop-body"></div>
+  <div class="pop-syn" id="pop-syn"></div>
+</div>
+
 <script>
 const VOCAB_BANK = [{"u": "B1U1", "w": "mitigate", "pos": "v.", "zh": "缓和，减轻", "syn": "alleviate / ease / reduce"}, {"u": "B1U1", "w": "prospective", "pos": "adj.", "zh": "预期的，未来的，潜在的", "syn": "expected / potential"}, {"u": "B1U1", "w": "outshine", "pos": "v.", "zh": "优于……，使黯然失色", "syn": "surpass / eclipse"}, {"u": "B1U1", "w": "foster", "pos": "v.", "zh": "培养，促进，助长", "syn": "encourage / nurture"}, {"u": "B1U1", "w": "mobilize", "pos": "v.", "zh": "调动，动员", "syn": "organize / rally"}, {"u": "B1U1", "w": "conviction", "pos": "n.", "zh": "坚定的信仰/主张", "syn": "firm belief / principle"}, {"u": "B1U1", "w": "ambiguity", "pos": "n.", "zh": "不明确，模糊性", "syn": "vagueness / uncertainty"}, {"u": "B1U1", "w": "studied", "pos": "adj.", "zh": "经过深思熟虑的，慎重的", "syn": "deliberate / methodical"}, {"u": "B1U1", "w": "acumen", "pos": "n.", "zh": "敏锐，洞察力", "syn": "sharpness / keen insight"}, {"u": "B1U1", "w": "prioritize", "pos": "v.", "zh": "使……优先", "syn": "give priority to / put first"}, {"u": "B1U7", "w": "indestructible", "pos": "adj.", "zh": "不可摧毁的", "syn": "unbreakable / imperishable"}, {"u": "B1U7", "w": "engross", "pos": "v.", "zh": "使全神贯注", "syn": "absorb / preoccupy"}, {"u": "B1U7", "w": "covet", "pos": "v.", "zh": "觊觎，垂涎，贪求", "syn": "crave / envy / yearn for"}, {"u": "B1U7", "w": "obliterate", "pos": "v.", "zh": "抹去，彻底毁灭", "syn": "erase / wipe out"}, {"u": "B1U7", "w": "proverbial", "pos": "adj.", "zh": "众所周知的，谚语般的", "syn": "well-known / legendary"}, {"u": "B1U7", "w": "unsavory", "pos": "adj.", "zh": "令人厌恶的，不光彩的", "syn": "disreputable / unpleasant"}, {"u": "B1U7", "w": "knavish", "pos": "adj.", "zh": "无赖似的，不诚实的", "syn": "dishonest / unscrupulous"}, {"u": "B1U7", "w": "desecrate", "pos": "v.", "zh": "亵渎，糟蹋", "syn": "profane / defile"}, {"u": "B1U7", "w": "deviate", "pos": "v.", "zh": "偏离，背离", "syn": "stray / diverge"}, {"u": "B1U7", "w": "endeavor", "pos": "v.", "zh": "努力，尝试", "syn": "strive / attempt"}, {"u": "B1U10", "w": "consensus", "pos": "n.", "zh": "意见一致，共识", "syn": "agreement / general accord"}, {"u": "B1U10", "w": "collegial", "pos": "adj.", "zh": "合作的，同僚协作的（易错！）", "syn": "cooperative / collaborative"}, {"u": "B1U10", "w": "supersede", "pos": "v.", "zh": "取代，代替（-sede）", "syn": "replace / supplant"}, {"u": "B1U10", "w": "porous", "pos": "adj.", "zh": "多孔的，可渗透的，开放的", "syn": "permeable / open"}, {"u": "B1U10", "w": "suffuse", "pos": "v.", "zh": "弥漫，充满，浸润", "syn": "permeate / pervade"}, {"u": "B1U10", "w": "utilitarian", "pos": "adj.", "zh": "功利的，实用的", "syn": "practical / pragmatic"}, {"u": "B1U10", "w": "serendipity", "pos": "n.", "zh": "机缘巧合，意外发现的天赋", "syn": "happy accident / fortunate chance"}, {"u": "B1U10", "w": "imperative", "pos": "n.", "zh": "当务之急，必要条件", "syn": "essential duty / urgent necessity"}, {"u": "B1U10", "w": "scholarship", "pos": "n.", "zh": "学术研究，学问（≠奖学金！）", "syn": "learning / academic research"}, {"u": "B1U10", "w": "disseminate", "pos": "v.", "zh": "传播，散播", "syn": "spread / circulate"}, {"u": "B1U10", "w": "catholic", "pos": "adj.", "zh": "广泛的，包罗万象的（小写！）", "syn": "broad / wide-ranging"}, {"u": "B1U10", "w": "rigor", "pos": "n.", "zh": "严谨，严密（≠vigor活力！）", "syn": "strictness / thoroughness"}, {"u": "B2U1", "w": "harrowing", "pos": "adj.", "zh": "极其痛苦的，悲惨的", "syn": "agonizing / distressing"}, {"u": "B2U1", "w": "bona fide", "pos": "adj.", "zh": "真正的，真诚的", "syn": "genuine / real / authentic"}, {"u": "B2U1", "w": "bromide", "pos": "n.", "zh": "陈词滥调", "syn": "cliché / platitude"}, {"u": "B2U1", "w": "anodyne", "pos": "adj.", "zh": "平淡无奇的，不痛不痒的", "syn": "bland / uninspiring"}, {"u": "B2U1", "w": "ineffable", "pos": "adj.", "zh": "不可言喻的，难以形容的", "syn": "indescribable / inexpressible"}, {"u": "B2U1", "w": "excruciating", "pos": "adj.", "zh": "极其痛苦的，剧痛的", "syn": "agonizing / unbearable"}, {"u": "B2U1", "w": "paramount", "pos": "adj.", "zh": "至高无上的，最重要的", "syn": "supreme / foremost"}, {"u": "B2U1", "w": "come to terms with", "pos": "phr.", "zh": "妥协，接受（新现实）", "syn": "accept / reconcile to"}, {"u": "B2U1", "w": "on the rocks", "pos": "phr.", "zh": "（婚姻/关系）触礁，濒临破裂", "syn": "in crisis / failing"}, {"u": "B2U1", "w": "cancel out", "pos": "phr.", "zh": "抵消", "syn": "offset / neutralize"}, {"u": "B2U4", "w": "tinker with", "pos": "phr.", "zh": "摆弄，小修小补", "syn": "fiddle with / tamper with"}, {"u": "B2U4", "w": "fidgety", "pos": "adj.", "zh": "坐立不安的，烦躁的", "syn": "restless / uneasy"}, {"u": "B2U4", "w": "godsend / boon", "pos": "n.", "zh": "天赐之物 / 巨大恩惠", "syn": "blessing / benefit"}, {"u": "B2U4", "w": "pithy", "pos": "adj.", "zh": "精辟简练的", "syn": "concise / succinct / terse"}, {"u": "B2U4", "w": "conduit", "pos": "n.", "zh": "管道，媒介，通道", "syn": "channel / medium"}, {"u": "B2U4", "w": "chip away at", "pos": "phr.", "zh": "逐渐侵蚀，一点点削弱", "syn": "erode / undermine"}, {"u": "B2U4", "w": "voracious", "pos": "adj.", "zh": "嗜书如命的，贪婪的", "syn": "avid / insatiable"}, {"u": "B2U4", "w": "sea change", "pos": "n.", "zh": "巨变，翻天覆地的变化", "syn": "profound transformation / radical shift"}, {"u": "B2U4", "w": "ubiquity", "pos": "n.", "zh": "无处不在，普遍存在", "syn": "omnipresence / pervasiveness"}, {"u": "B2U4", "w": "curtail", "pos": "v.", "zh": "缩减，削减，限制", "syn": "cut back / reduce / restrict"}];
 
+// Pronunciation (Web Speech API, offline-ready US/UK toggle)
+let accent = 'en-US';
+let activeSpeakBtn = null;
+let voicesCache = [];
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  voicesCache = window.speechSynthesis.getVoices() || [];
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickVoice(lang) {
+  if (!voicesCache.length) loadVoices();
+  const exact = voicesCache.filter(v => v.lang && v.lang.toLowerCase().replace('_','-') === lang.toLowerCase());
+  const pref = exact.find(v => /Natural|Google|Samantha|Aria|Jenny|Guy|Sonia|Libby|Daniel/i.test(v.name));
+  if (pref) return pref;
+  if (exact.length) return exact[0];
+  return voicesCache.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || null;
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (activeSpeakBtn) {
+    activeSpeakBtn.classList.remove('playing');
+    activeSpeakBtn.textContent = '🔊 朗读';
+    activeSpeakBtn = null;
+  }
+  document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+}
+
+function cleanTextForSpeech(raw) {
+  return raw
+    .replace(/^\s*\d+\.\s*/, '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]+/g, ' ')
+    .replace(/[\/|•·]/g, ', ')
+    .replace(/\.\.\./g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function speakText(text, triggerEl, isParaBtn) {
+  if (!('speechSynthesis' in window)) {
+    alert('当前浏览器不支持语音合成，请使用 Edge / Chrome / Safari 打开。');
+    return;
+  }
+  if (isParaBtn && activeSpeakBtn === triggerEl) {
+    stopSpeech();
+    return;
+  }
+  stopSpeech();
+  const clean = isParaBtn ? text : cleanTextForSpeech(text);
+  if (!clean) return;
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = accent;
+  const v = pickVoice(accent);
+  if (v) u.voice = v;
+  u.rate = isParaBtn ? 0.94 : 0.9;
+  if (isParaBtn) {
+    activeSpeakBtn = triggerEl;
+    triggerEl.classList.add('playing');
+    triggerEl.textContent = '⏹ 停止';
+    u.onend = u.onerror = () => {
+      if (activeSpeakBtn === triggerEl) {
+        triggerEl.classList.remove('playing');
+        triggerEl.textContent = '🔊 朗读';
+        activeSpeakBtn = null;
+      }
+    };
+  } else if (triggerEl) {
+    triggerEl.classList.add('speaking');
+    u.onend = u.onerror = () => triggerEl.classList.remove('speaking');
+  }
+  window.speechSynthesis.speak(u);
+}
+
+function toggleAccent() {
+  accent = accent === 'en-US' ? 'en-GB' : 'en-US';
+  const btn = document.getElementById('tg-voice');
+  btn.textContent = accent === 'en-US' ? '🔊 美音' : '🔊 英音';
+  speakText(accent === 'en-US' ? 'American English' : 'British English', null, false);
+}
+
+// Click any bold keyword (.kw) -> pronounce + show popover card; .col-item strong -> pronounce
+const EXTRA_GLOSS = {
+  'alleyways': 'n. 小巷，胡同',
+  'harrowing': 'adj. 令人极其痛苦的，悲惨的',
+  'ordeal': 'n. 严峻考验，痛苦的磨难',
+  'for the better': 'phr. 向好的方向转变',
+  'refrain': 'n. 常说的话，老调重弹',
+  'tribulations': 'n. 苦难，磨难',
+  'bona fide': 'adj. 真正的，真诚的',
+  'flourish': 'v. 茁壮成长，欣欣向荣',
+  'adversity': 'n. 逆境，厄运',
+  'province': 'n. （学科/知识）领域，范围',
+  'bromide': 'n. 陈词滥调，老生常谈',
+  'in the wake of': 'phr. 紧随……之后，在……的余波中',
+  'weather': 'v. 经受住，安全度过（危机/苦难）',
+  'shriveled': 'v. 萎缩，缩小，枯萎',
+  'bliss': 'n. 极乐，无忧无虑的福气',
+  'anodyne': 'adj. 平淡无奇的，不痛不痒的',
+  'leaves out': 'phr. 遗漏，忽略，省去',
+  'ineffable': 'adj. 不可言喻的，难以形容的',
+  'aspire': 'v. 渴望，立志，追求（aspire to）',
+  'nostalgia': 'n. 怀旧，惆怅',
+  'altruism': 'n. 无私，利他主义',
+  'tranquil': 'adj. 宁静的，安宁的',
+  'kept': 'phr. keep ... in check 控制住，抑制',
+  'in check': 'phr. keep ... in check 控制住，抑制',
+  'neurological': 'adj. 神经系统的，神经学的',
+  'excruciating': 'adj. 极其痛苦的，剧痛的',
+  'wimp': 'n. 懦弱的人，胆小鬼',
+  'rheumatoid arthritis': 'n. 类风湿性关节炎',
+  'encompassing': 'adj. all-encompassing 包罗万象的',
+  'steroids': 'n. 类固醇（药物）',
+  'mind-blowing': 'adj. 震撼人心的，令人难以置信的',
+  'dazed': 'adj. 茫然的，晕头转向的',
+  'aftermath': 'n. （灾难等的）余波，后果',
+  'preoccupied': 'adj. 心事重重的，全神贯注于（with）',
+  'coming to terms with': 'phr. 妥协，接受（艰难的新现实）',
+  'paramount': 'adj. 至高无上的，首要的',
+  'in line with': 'phr. 与……一致，符合',
+  'retrospect': 'n. in retrospect 回顾起来，事后看来',
+  'trauma': 'n. 心理创伤，严重打击',
+  'ultramarathoners': 'n. 超级马拉松运动员',
+  'hallucinating': 'v. 产生幻觉',
+  'on the rocks': 'phr. （婚姻/事业）触礁，濒临破裂',
+  'legacy': 'n. 遗产，遗留之物',
+  'cancel out': 'phr. 抵消，中和',
+  'land on their feet': 'phr. 在逆境中站稳脚跟，化险为夷',
+  'obsolete': 'adj. 过时的，淘汰的，废弃的',
+  'sterile': 'adj. 缺乏新意的，没有结果的，贫瘠的',
+  'transmuted': 'v. 使变化，把……转化成',
+  'meager': 'adj. 贫乏的，不足的，狭小的',
+  'fallacy': 'n. 谬论，谬见',
+  'inert': 'adj. 呆滞的，僵化的，不活跃的',
+  'humiliation': 'n. 羞辱，丢脸，尴尬',
+  'dentures': 'n. 假牙',
+  'faddish': 'adj. 追逐一时时尚的，肤浅风尚的',
+  'tidings': 'n. 消息，音讯',
+  'computer-literate': 'adj. 精通电脑的，懂计算机的',
+  'spotty': 'adj. 长满粉刺的，有斑点的',
+  'lavvy': 'n. （英俚）洗手间，厕所',
+  'trudged': 'v. 步履沉重地走，跋涉',
+  'looked': 'phr. look sb. over 打量，上下审视',
+  'over': 'phr. look sb. over 打量，上下审视',
+  'senility': 'n. 衰老，老态龙钟',
+  'technophobia': 'n. 科技恐惧症',
+  'ridiculing': 'n./v. 嘲笑，愚弄',
+  'git': 'n. （英俚）蠢货，讨厌鬼',
+  'surreal reportage': 'n. 超现实报告文学',
+  'encapsulates': 'v. 概括，浓缩，精准体现',
+  'infatuated': 'adj. 盲目痴迷的，疯狂迷恋的',
+  'enslaves': 'v. 奴役，使沦为奴隶',
+  'metaphorically': 'adv. 比喻地，隐喻地',
+  'electrodes': 'n. 电极',
+  'neuroscience': 'n. 神经科学',
+  'dizzying escalation': 'n. 令人眩晕的急速升级/扩散',
+  'whiz': 'v. 飞速传送，呼啸而过',
+  'quid': 'n. （英俚）英镑',
+  'traded in for': 'phr. 用……换取，以……作交换',
+  'think back to': 'phr. 回想起，追忆',
+  'glitches': 'n. 小故障，漏洞，失灵',
+  'obsolescence': 'n. 过时；built-in obsolescence 内置过时/计划报废',
+  'neural circuitry': 'n. 神经回路',
+  'tinkering': 'v. tinker with 摆弄，小修小补',
+  'remapping': 'v. 重新绘制，重塑',
+  'immersing myself in': 'phr. 沉浸于，全神贯注于',
+  'get caught up in': 'phr. 陷入，全神贯注于',
+  'fidgety': 'adj. 坐立不安的，烦躁的',
+  'thread': 'n. lose the thread 理不清头绪，忘了思路',
+  'wayward': 'adj. 任性的，不听使唤的',
+  'godsend': 'n. 天赐之物，及时雨',
+  'hyperlinks': 'n. 超链接',
+  'telltale': 'adj. 说明问题的，暴露真相的',
+  'pithy': 'adj. 精辟简练的',
+  'as likely as not': 'phr. 多半，十有八九',
+  'foraging': 'v. 四处搜寻，觅食',
+  'thickets': 'n. 丛林，密集丛',
+  'footnotes': 'n. 脚注',
+  'likened': 'v. be likened to 被比作……',
+  'conduit': 'n. 管道，渠道，媒介',
+  'duly': 'adv. 理所应当地，适当地',
+  'boon': 'n. 巨大恩惠，益处',
+  'chipping away at': 'phr. 逐渐侵蚀，一点点削弱',
+  'scuba diver': 'n. 深海潜水员（喻指深度阅读者）',
+  'zip along': 'phr. 飞驰掠过（喻指浅层浏览）',
+  'voracious': 'adj. 贪婪的，嗜书如命的',
+  'speculates on': 'phr. 推测，揣测',
+  'longish': 'adj. 稍长的',
+  'elaborated on': 'phr. 详细阐述',
+  'staccato': 'adj. 断奏式的，短促碎片化的',
+  'anecdotes': 'n. 个人轶事，趣闻',
+  'sea change': 'n. 巨变，翻天覆地的变化',
+  'consortium': 'n. 联盟，协会，财团',
+  'not to mention': 'phr. 更不用说，且不说',
+  'decoders': 'n. 解码器，信息译码者',
+  'disengaged': 'adj. 闲置的，脱离的，未投入的',
+  'etched': 'v. 铭刻，蚀刻',
+  'ideograms': 'n. 表意文字（如汉字）',
+  'auditory': 'adj. 听觉的',
+  'bringing on': 'phr. 引发，导致（疾病/头痛等）',
+  'curtail': 'v. 缩减，削减',
+  'terse': 'adj. 简练的，言简意赅的',
+  'take to': 'phr. 开始喜欢，养成……的习惯',
+  'to': 'phr. be likened to 被比作……',
+  'with': 'phr. 搭配介词（如 dispense with 省去 / reckon with 应对）',
+  'ivory tower': 'n. 象牙塔（指脱离现实的学术圈）',
+  'comes at a price': 'phr. 要付出代价',
+  'undermine': 'v. 逐渐削弱，破坏',
+  'transfer value': 'n. 迁移价值（举一反三、适用于新情境的能力）',
+  'count on': 'phr. 指望，依靠，信赖',
+  'essential': 'adj. 必不可少的，至关重要的',
+  'recruit': 'v. 招募，招聘，吸收',
+  'pep talk': 'n. 鼓舞士气的讲话，动员讲话',
+  'headhunters': 'n. 猎头，高级人才招聘者',
+  'newbies': 'n. 新手，菜鸟',
+  'hold them up to': 'phr. 以……为标准衡量/要求他们',
+  'place a bet': 'phr. 下注，打赌，冒险押宝',
+  'educated guess': 'n. 有根据的推测，基于经验的判断',
+  'public': 'adj. 公开的，众所周知的',
+  'academia': 'n. 学术界，高校圈',
+  'teamwork': 'n. 团队合作，协同配合',
+  'stand out': 'phr. 脱颖而出，引人注目',
+  'mindset': 'n. 心态，思维模式',
+  'disciplines': 'n. 学科，专业领域',
+  'in pursuit of': 'phr. 追求，致力于寻找',
+  'documenting': 'v. 记录，用文件证明',
+  'liberal': 'adj. 慷慨的，大量的，频繁的',
+  'lone wolf': 'n. 独行侠，喜欢单打独斗的人',
+  'initiates': 'v. 发起，开创，启动',
+  'urgency': 'n. 紧迫感，当务之急',
+  'contributor': 'n. 撰稿人，贡献者',
+  'heads': 'v. 领导，主管，负责',
+  'act on': 'phr. 按照……行事，付诸行动',
+  'exclusive to': 'phr. 仅限于，为……所独有',
+  'tolerance': 'n. 宽容，容忍度，承受力',
+  'demonstrated': 'v. 证明，展示，体现',
+  'stick his or her neck out': 'phr. 冒风险，挺身而出，敢于表态',
+  'disconnect': 'n. 脱节，断层，不协调',
+  'putting your neck on the line': 'phr. 冒极大风险，以自身前途/声誉冒险',
+  'consistently': 'adv. 一贯地，始终如一地',
+  'made up': 'phr. 编造的，虚构的',
+  'strength': 'n. 优势，强项，长处',
+  'assets': 'n. 优势，宝贵财富，资产',
+  'scary': 'adj. 令人害怕的，吓人的',
+  'proposition': 'n. 事情，任务，提议',
+  'work at the bench': 'phr. 从事实验室一线操作研究',
+  'in great measure': 'phr. 在很大程度上',
+  'personalities': 'n. 个性，性格，人格特质',
+  'up and down the organization': 'phr. 遍及组织上下各层级',
+  'capable of': 'phr. 能够……的，有能力经受……的',
+  'refinement': 'n. 精炼，完善，提升修养',
+  'fundamental': 'adj. 根本的，基础的，核心的',
+  'swayed': 'v. 受影响，被动摇，受支配',
+  'aspirations': 'n. 抱负，志向，渴望',
+  'continuance': 'n. 延续，持续存在',
+  'identity': 'n. 身份，自我认同，个性特征',
+  'so far as he is concerned': 'phr. 就他而言，在他看来',
+  'hub': 'n. 中心，核心，枢纽',
+  'are in order': 'phr. 是恰当的，是必要的，合时宜的',
+  'mistaken for': 'phr. 被误认为是……',
+  'distinct': 'adj. 独特的，截然不同的',
+  'draw the same conclusions from': 'phr. 从……中得出相同结论',
+  'interpret': 'v. 诠释，理解，解读',
+  'true to': 'phr. 忠实于，符合……的本性',
+  'holds to': 'phr. 坚持，信守，遵循',
+  'mold': 'n. 模子，固有模式，性格类型',
+  'cast': 'v. 铸造，塑造',
+  'individualization': 'n. 个性化，个体差异化',
+  'potentials': 'n. 潜能，潜力',
+  'partially': 'adv. 部分地，在一定程度上',
+  'considerable': 'adj. 相当大的，可观的',
+  'modify': 'v. 修改，改变，调整',
+  'constancy': 'n. 恒定性，坚定不移，稳定性',
+  'trustworthy': 'adj. 值得信赖的，可靠的',
+  'philanthropist': 'n. 慈善家',
+  'potentially': 'adv. 潜在地，可能地',
+  'supreme': 'adj. 至高无上的，最高的',
+  'institutions': 'n. 机构，制度，社会组织',
+  'inhabits': 'v. 居住于，栖息于',
+  'participates in': 'phr. 参与，分享',
+  'takes on': 'phr. 呈现，具有，承担',
+  'mortal': 'adj. 凡人的，终有一死的，人世间的',
+  'due to': 'phr. 由于，因为',
+  'violation': 'n. 违背，侵犯，破坏',
+  'is a far cry from': 'phr. 与……相去甚远，大不相同',
+  'majesty': 'n. 威严，庄严，宏伟',
+  'nobility': 'n. 高尚，崇高品格',
+  'taken for granted': 'phr. 被视为理所当然，习以为常',
+  'paraded': 'v. 炫耀，公开展出，大肆宣扬',
+  'conscientious': 'adj. 认真负责的，勤勉尽责的',
+  'singled out': 'phr. 被单独挑出，受到特别关注',
+  'publicity': 'n. 公开报道，媒体宣传，关注度',
+  'inherent': 'adj. 固有的，内在的，与生俱来的',
+  'unselfishness': 'n. 无私，忘我',
+  'plunges': 'v. 猛冲，纵身跳入',
+  'surf': 'n. 拍岸浪花，海浪',
+  'battlefront': 'n. 战场前线',
+  'home-front': 'n. 大后方，国内战线',
+  'privileged': 'adj. 享有特权的，深感荣幸的',
+  'long-standing': 'adj. 长期存在的，由来已久的',
+  'vitality': 'n. 活力，生机，生命力',
+  'subsidize': 'v. 资助，补贴',
+  'prosperity': 'n. 繁荣，兴旺，富裕',
+  'civic responsibility': 'n. 公民责任，社会责任感',
+  'underlying': 'adj. 潜在的，根本的，作为基础的',
+  'foresee': 'v. 预见，预知',
+  'obscure': 'adj. 默默无闻的，晦涩难懂的，偏僻的',
+  'cherished': 'adj. 珍视的，珍爱的',
+  'obligation': 'n. 义务，责任',
+  'insure': 'v. 确保，保证（= ensure）',
+  'draw on': 'phr. 利用，凭借，汲取',
+  'resides': 'v. 存在于，归属于（reside in）',
+  'constitutes': 'v. 构成，组成，算作',
+  'liberal arts education': 'n. 通识教育，博雅教育',
+  'non-partisan': 'adj. 无党派的，客观公正的，不偏不倚的',
+  'integrity': 'n. 正直，诚实，完整性',
+  'discernment': 'n. 洞察力，敏锐的判断力，辨别力',
+  'conducive': 'adj. 有助于……的，有益的（conducive to）',
+  'acquisition': 'n. 获得，习得，掌握',
+  'civil discourse': 'n. 文明理性的公共讨论',
+  'called upon': 'phr. 被呼吁，被要求，号召',
+  'motto': 'n. 座右铭，校训，格言',
+  'to my dismay': 'phr. 令我沮丧/惊愕的是',
+  'put in': 'phr. （船）进港停泊',
+  'arcade': 'n. 拱廊，有顶通道',
+  'motley': 'adj. 杂乱混杂的，五花八门的',
+  'ebony': 'adj./n. 乌黑的；乌木',
+  'ivory': 'adj./n. 象牙白的；象牙',
+  'startling': 'adj. 令人震惊的，惊人的',
+  'singlet': 'n. 无袖汗衫，背心',
+  'tatters': 'n. 破烂衣服，碎片（in tatters 衣衫褴褛）',
+  'grimy': 'adj. 满是污垢的，肮脏的',
+  'foul': 'adj. 恶臭的，污秽的，令人作呕的',
+  'held together': 'phr. 勉强凑合在一起，没有散架',
+  'rents': 'n. （衣服的）破洞，裂口',
+  'wasted': 'adj. 消瘦的，枯槁的，憔悴的',
+  'wretchedness': 'n. 悲惨，凄苦，穷困潦倒',
+  'despair': 'n. 绝望',
+  'dreadful': 'adj. 可怕的，骇人的，糟糕透顶的',
+  'immobile': 'adj. 一动不动的，静止的',
+  'steadfastly': 'adv. 目不转睛地，坚定不移地',
+  'in vain': 'phr. 徒劳，白费力气',
+  'wreck of humanity': 'n. 毁掉的人，行尸走肉般的人类残骸',
+  'sane': 'adj. 神志清醒的，理智的',
+  'at length': 'phr. 终于，最后；详尽地',
+  'piteous': 'adj. 可怜的，凄惨的，令人同情的',
+  'thinning': 'v. 逐渐散去，变稀疏',
+  'come across': 'phr. 偶然遇见，碰见',
+  'recall': 'v. 回忆起，想起',
+  'circumstances': 'n. 境况，情形，细节',
+  'gleam': 'n. 一丝微光，闪烁',
+  'recollection': 'n. 记忆，回忆',
+  'racked my brains': 'phr. 绞尽脑汁，苦苦思索',
+  'exasperated': 'adj. 恼火的，愤怒的，忍无可忍的',
+  'on the tip of your tongue': 'phr. 话到嘴边（却一时想不起来）',
+  'eludes': 'v. 躲避，使想不起来，逃脱',
+  'wore on': 'phr. （时间）慢慢流逝，拖延下去',
+  'importunities': 'n. 纠缠不休的恳求，死缠烂打',
+  'resounding': 'adj. 响亮的，回荡的',
+  'whack': 'n. 重击，猛打的一下',
+  'thong': 'n. 皮鞭，皮带',
+  'winced': 'v. （因疼痛/难堪）退缩，皱眉瑟缩',
+  'protest': 'n. 抗议，反对',
+  'resentment': 'n. 怨恨，愤慨',
+  'macaroni': 'n. 通心粉',
+  'frequented': 'v. 常去，经常光顾',
+  'interminable': 'adj. 没完没了的，冗长的',
+  'thrown it over': 'phr. 抛弃，放弃',
+  'arrogant': 'adj. 傲慢的，自大的',
+  'poor fish': 'n. 可怜虫，傻瓜，没出息的人',
+  'despised': 'v. 鄙视，看不起',
+  'censure': 'n. 严厉批评，谴责，指责',
+  'vanity': 'n. 虚荣心，自负',
+  'high spirits': 'n. 兴高采烈，意气风发',
+  'disinterestedness': 'n. 公正无私，超然物外，不谋私利',
+  'turmoil': 'n. 混乱，动荡，内心煎熬',
+  'aghast': 'adj. 惊骇的，吓呆的，目瞪口呆的',
+  'reduced to': 'phr. 沦落到……地步，被迫处于……境地',
+  'deferred': 'v. 推迟，延期，延后',
+  'shattered': 'v. 粉碎，摧毁，使心碎',
+  'ground him to the dust': 'phr. 把他碾入尘埃，彻底击垮/羞辱了他',
+  'waning': 'v. 逐渐减弱，消退',
+  'scrunched it up': 'phr. 把它揉成一团',
+  'flicked': 'v. 轻弹，猛地一甩',
+  'jangling': 'adj. 刺耳喧闹的，嘎嘎乱叫的',
+  'buzzards': 'n. 秃鹫，兀鹰',
+  'instinctively': 'adv. 本能地，下意识地',
+  'seize': 'v. 抓住，夺取，衔住',
+  'beak': 'n. 鸟喙，鸟嘴'
+};
+
+function stemWord(w) {
+  w = w.toLowerCase().replace(/[^a-z\s-]/g, '').trim();
+  if (w.length <= 4) return w;
+  return w.replace(/(ies)$/,'y').replace(/(ing|ed|es|s|ly)$/,'');
+}
+
+function findVocabItem(kwEl, rawWord) {
+  const norm = rawWord.toLowerCase().trim();
+  const st = stemWord(norm);
+  const scope = kwEl.closest('.subpanel') || document;
+  const searchPools = [scope.querySelectorAll('.col-item'), document.querySelectorAll('.col-item')];
+  // Pass 1: exact match
+  for (const items of searchPools) {
+    for (const item of items) {
+      const strong = item.querySelector('strong');
+      if (!strong) continue;
+      const head = cleanTextForSpeech(strong.innerText).toLowerCase();
+      const parts = head.split(/[,/]+/).map(s => s.trim()).filter(Boolean);
+      if (parts.some(p => p === norm)) return item.innerHTML;
+    }
+  }
+  // Pass 2: stem/prefix match (min length 4 on both sides to avoid short-word false hits)
+  if (st.length >= 4) {
+    for (const items of searchPools) {
+      for (const item of items) {
+        const strong = item.querySelector('strong');
+        if (!strong) continue;
+        const head = cleanTextForSpeech(strong.innerText).toLowerCase();
+        const parts = head.split(/[,/]+/).map(s => s.trim()).filter(Boolean);
+        if (parts.some(p => p.length >= 4 && (p.startsWith(st) || norm.startsWith(p)))) return item.innerHTML;
+      }
+    }
+  }
+  return null;
+}
+
+function showPopover(kwEl, rawWord) {
+  const pop = document.getElementById('kw-pop');
+  const wordEl = document.getElementById('pop-word');
+  const bodyEl = document.getElementById('pop-body');
+  const synEl = document.getElementById('pop-syn');
+  const spkBtn = document.getElementById('pop-speak');
+
+  const cleanW = cleanTextForSpeech(rawWord);
+  wordEl.textContent = rawWord.trim();
+  spkBtn.onclick = (ev) => { ev.stopPropagation(); speakText(cleanW, kwEl, false); };
+
+  // Get adjacent .syn if present
+  let synTxt = '';
+  let sib = kwEl.nextElementSibling;
+  if (sib && sib.classList.contains('syn')) {
+    synTxt = sib.innerText.trim().replace(/^\(|\)$/g, '');
+  }
+
+  // Lookup rich vocab info
+  const norm = cleanW.toLowerCase();
+  const colHtml = findVocabItem(kwEl, cleanW);
+  const bankHit = VOCAB_BANK.find(x => x.w.toLowerCase() === norm || norm.startsWith(stemWord(x.w)) && stemWord(x.w).length >= 4);
+  const extraHit = EXTRA_GLOSS[norm];
+
+  if (colHtml) {
+    bodyEl.innerHTML = colHtml;
+  } else if (extraHit) {
+    bodyEl.innerHTML = `<strong>释义：</strong>${extraHit}`;
+  } else if (bankHit) {
+    bodyEl.innerHTML = `<strong>释义：</strong><em>${bankHit.pos}</em> ${bankHit.zh}`;
+  } else {
+    // Fallback: locate matching sentence or note
+    bodyEl.innerHTML = synTxt ? `<strong>语境释义：</strong>${synTxt}` : '<strong>课本重点词/短语</strong>（可结合下方译文对照理解）';
+  }
+
+  if (synTxt) {
+    synEl.style.display = 'block';
+    synEl.textContent = '同义替换：' + synTxt;
+  } else if (bankHit && bankHit.syn) {
+    synEl.style.display = 'block';
+    synEl.textContent = '同义替换：' + bankHit.syn;
+  } else {
+    synEl.style.display = 'none';
+  }
+
+  // Position cleanly near clicked word, clamped to viewport
+  pop.style.display = 'block';
+  const r = kwEl.getBoundingClientRect();
+  const pw = pop.offsetWidth;
+  const ph = pop.offsetHeight;
+  let left = r.left + r.width / 2 - pw / 2;
+  left = Math.max(12, Math.min(window.innerWidth - pw - 12, left));
+  let top = r.bottom + 8;
+  if (top + ph > window.innerHeight - 12) {
+    top = Math.max(60, r.top - ph - 8);
+  }
+  pop.style.left = left + 'px';
+  pop.style.top = top + 'px';
+}
+
+function closePopover() {
+  document.getElementById('kw-pop').style.display = 'none';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopover(); });
+window.addEventListener('scroll', () => closePopover(), { passive: true });
+
+document.addEventListener('click', e => {
+  if (e.target.closest('#kw-pop')) return;
+  const kw = e.target.closest('.kw');
+  if (kw && !kw.closest('.zh-box')) {
+    const txt = cleanTextForSpeech(kw.innerText);
+    if (/[a-zA-Z]{2,}/.test(txt)) {
+      e.stopPropagation();
+      speakText(txt, kw, false);
+      if (kw.closest('.en-text')) {
+        showPopover(kw, kw.innerText);
+      }
+      return;
+    }
+  }
+  const colStrong = e.target.closest('.col-item strong');
+  if (colStrong) {
+    const txt = cleanTextForSpeech(colStrong.innerText);
+    if (/[a-zA-Z]{2,}/.test(txt)) {
+      e.stopPropagation();
+      speakText(txt, colStrong, false);
+      return;
+    }
+  }
+  closePopover();
+});
+
+// Add a minimalist 🔊 button to every paragraph card with English text (reads pure English without parenthetical synonyms)
+document.querySelectorAll('.para-card, .para-block').forEach(card => {
+  const hdr = card.querySelector('.para-header');
+  const en = card.querySelector('.en-text');
+  if (hdr && en) {
+    const btn = document.createElement('button');
+    btn.className = 'speak-para-btn';
+    btn.textContent = '🔊 朗读';
+    btn.title = '朗读本段纯英文（自动跳过括号同义词）';
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const clone = en.cloneNode(true);
+      clone.querySelectorAll('.syn, sup').forEach(n => n.remove());
+      const pureEn = clone.innerText.replace(/\s+/g, ' ').trim();
+      speakText(pureEn, btn, true);
+    };
+    hdr.appendChild(btn);
+  }
+});
+
 function switchTab(id) {
+  stopSpeech();
+  closePopover();
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   const panel = document.getElementById('tab-' + id);
@@ -1908,6 +2510,8 @@ function switchTab(id) {
 }
 
 function switchSub(group, sub, btn) {
+  stopSpeech();
+  closePopover();
   const wrap = document.getElementById('tab-' + group);
   wrap.querySelectorAll('.subtabs[data-group="' + group + '"] .subtab').forEach(b => b.classList.remove('active'));
   wrap.querySelectorAll('.subpanel').forEach(p => p.classList.remove('active'));
