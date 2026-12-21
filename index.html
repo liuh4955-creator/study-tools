@@ -20,6 +20,8 @@
       --blue-soft: #eff6ff;
       --teal: #0d9488;
       --teal-soft: #f0fdfa;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
       --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
       --shadow-hover: 0 20px 40px -15px rgba(15, 23, 42, 0.18);
     }
@@ -37,6 +39,8 @@
       --blue-soft: rgba(59, 130, 246, 0.15);
       --teal: #2dd4bf;
       --teal-soft: rgba(45, 212, 191, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.15);
       --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
       --shadow-hover: 0 22px 44px -14px rgba(0, 0, 0, 0.6);
     }
@@ -152,6 +156,10 @@
       border-color: var(--teal);
     }
 
+    .card.english:hover {
+      border-color: var(--violet);
+    }
+
     .card-top {
       display: flex;
       align-items: center;
@@ -176,6 +184,10 @@
       background: var(--teal-soft);
     }
 
+    .card.english .icon-badge {
+      background: var(--violet-soft);
+    }
+
     .tag {
       font-size: 0.78rem;
       font-weight: 700;
@@ -191,6 +203,11 @@
     .card.ielts .tag {
       color: var(--teal);
       background: var(--teal-soft);
+    }
+
+    .card.english .tag {
+      color: var(--violet);
+      background: var(--violet-soft);
     }
 
     .card h2 {
@@ -243,6 +260,11 @@
 
     .card.ielts .cta {
       background: var(--teal);
+      color: #ffffff;
+    }
+
+    .card.english .cta {
+      background: var(--violet);
       color: #ffffff;
     }
 
@@ -320,6 +342,24 @@
         </div>
         <div class="cta">
           <span>进入沉浸刷词系统</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a class="card english" href="./graduate_english/index.html">
+        <div class="card-top">
+          <div class="icon-badge" aria-hidden="true">🎓</div>
+          <span class="tag">期末复习</span>
+        </div>
+        <h2>《研究生英语》期末精简复习站</h2>
+        <p>上/下册 5 单元 Reading Focus 词汇与段落填空（30%）+ 3 篇 Reading More 英译汉（15%）+ IELTS 写作急救与机考策略</p>
+        <div class="features">
+          <span class="chip">Reading Focus 填空</span>
+          <span class="chip">Reading More 英译汉</span>
+          <span class="chip">IELTS 写作急救</span>
+        </div>
+        <div class="cta">
+          <span>进入期末精简复习站</span>
           <span class="arrow" aria-hidden="true">→</span>
         </div>
       </a>
