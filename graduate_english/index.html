@@ -475,6 +475,14 @@
   </div>
   <div class="controls">
     <button id="tg-voice" class="pill on" onclick="toggleAccent()" title="点击切换美音/英音；点击任意蓝色词汇或段落右上角按钮即可发音">🔊 美音</button>
+    <select id="tg-rate" class="pill on" onchange="setSpeechRate(this.value)" title="调节朗读语速" style="padding:3px 6px;">
+      <option value="0.65">0.65x 慢速</option>
+      <option value="0.8">0.8x 较慢</option>
+      <option value="0.9" selected>0.9x 舒适</option>
+      <option value="1.0">1.0x 标准</option>
+      <option value="1.2">1.2x 快速</option>
+      <option value="1.4">1.4x 极速</option>
+    </select>
     <button id="tg-topic" class="pill on" onclick="toggleFeat('topic')">主旨句</button>
     <button id="tg-syn" class="pill on" onclick="toggleFeat('syn')">同义替换</button>
     <button id="tg-zh" class="pill on" onclick="toggleFeat('zh')">显示译文</button>
@@ -2271,7 +2279,7 @@ function speakText(text, triggerEl, isParaBtn) {
   u.lang = accent;
   const v = pickVoice(accent);
   if (v) u.voice = v;
-  u.rate = isParaBtn ? 0.94 : 0.9;
+  u.rate = speechRate;
   if (isParaBtn) {
     activeSpeakBtn = triggerEl;
     triggerEl.classList.add('playing');
@@ -2288,6 +2296,23 @@ function speakText(text, triggerEl, isParaBtn) {
     u.onend = u.onerror = () => triggerEl.classList.remove('speaking');
   }
   window.speechSynthesis.speak(u);
+}
+
+let speechRate = 0.9;
+try {
+  const sr = parseFloat(localStorage.getItem('ge_rate'));
+  if (!isNaN(sr) && sr >= 0.5 && sr <= 2.0) {
+    speechRate = sr;
+    const sel = document.getElementById('tg-rate');
+    if (sel) sel.value = String(sr);
+  }
+} catch(e) {}
+
+function setSpeechRate(v) {
+  const r = parseFloat(v);
+  if (isNaN(r)) return;
+  speechRate = r;
+  try { localStorage.setItem('ge_rate', String(r)); } catch(e) {}
 }
 
 function toggleAccent() {
