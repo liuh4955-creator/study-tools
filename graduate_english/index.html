@@ -318,6 +318,22 @@
   .col-item { line-height: 1.55; }
   .col-item strong { color: var(--accent); cursor: pointer; border-radius: 3px; transition: background 0.15s; }
   .col-item strong:hover { background: #dbeafe; }
+  .vocab-sort-bar {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin: 4px 0 8px 0;
+  }
+  .vs-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--sub);
+    padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: 0.15s;
+  }
+  .vs-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .vs-btn.active { background: var(--accent-soft); border-color: #93c5fd; color: var(--accent); font-weight: 700; }
+  .para-ref {
+    display: inline-block; font-size: 10px; font-weight: 700; color: #475569;
+    background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 4px;
+    padding: 0 4px; margin-left: 4px; vertical-align: middle;
+  }
 
   table {
     width: 100%; border-collapse: collapse; background: #fff;
@@ -785,39 +801,40 @@
 
     <!-- RF Sub 1-5: Each Unit's Bold Vocab + Verbatim Text -->
     <div id="sub-rf-b1u1" class="subpanel">
-      <details open><summary>📌 B1U1 教材官方 New Words &amp; Phrases（共 32 条 · 与课文黑体 1:1 对齐）</summary><div class="col-grid">
-  <div class="col-item"><strong>1. academia</strong> <code>/ˌækəˈdiːmiə/</code> <em>n.</em> 学术界，高校圈（与 industry 相对）</div>
-  <div class="col-item"><strong>2. acumen</strong> <code>/əˈkjuːmən/</code> <em>n.</em> 敏锐，洞察力，精明（technical/business acumen）</div>
-  <div class="col-item"><strong>3. ambiguity / ambiguous</strong> <code>/ˌæmbɪˈɡjuːəti/</code> <em>n./adj.</em> 不明确，模糊性（embrace ambiguity）</div>
-  <div class="col-item"><strong>4. brink</strong> <code>/brɪŋk/</code> <em>n.</em> 边缘，始发点（on the brink of；back from the brink）</div>
-  <div class="col-item"><strong>5. collaborative / collaborator</strong> <code>/kəˈlæbəreɪtɪv/</code> <em>adj./n.</em> 协作的，合作的 / 合作者</div>
-  <div class="col-item"><strong>6. contributor</strong> <code>/kənˈtrɪbjʊtə(r)/</code> <em>n.</em> 投稿人，撰稿人，贡献者（contributor to）</div>
-  <div class="col-item"><strong>7. conviction</strong> <code>/kənˈvɪkʃən/</code> <em>n.</em> 坚定的信仰/主张（act on one's convictions）</div>
-  <div class="col-item"><strong>8. expertise</strong> <code>/ˌekspɜːˈtiːz/</code> <em>n.</em> 专门知识，专门技能（不可数；area of expertise） <span class="quiz-tag">小测1篇章</span></div>
-  <div class="col-item"><strong>9. foster</strong> <code>/ˈfɒstə(r)/</code> <em>v.</em> 培养，促进，助长（foster collaborations）</div>
-  <div class="col-item"><strong>10. headhunter</strong> <code>/ˈhedˌhʌntə(r)/</code> <em>n.</em> 猎头，高级人才招聘者</div>
-  <div class="col-item"><strong>11. lone wolf</strong> <code>/ˌləʊn ˈwʊlf/</code> <em>n.</em> 独行侠，自行其是、好独处的人</div>
-  <div class="col-item"><strong>12. mindset</strong> <code>/ˈmaɪndset/</code> <em>n.</em> 思维定式，心态（industry mindset）</div>
-  <div class="col-item"><strong>13. mitigate</strong> <code>/ˈmɪtɪɡeɪt/</code> <em>v.</em> 缓和，减轻（mitigate risk / effects）</div>
-  <div class="col-item"><strong>14. mobilize</strong> <code>/ˈməʊbɪlaɪz/</code> <em>v.</em> 调动，动员，争取支持（mobilize resources）</div>
-  <div class="col-item"><strong>15. newbie</strong> <code>/ˈnjuːbiː/</code> <em>n.</em>（俚）新手，菜鸟（ranks of newbies）</div>
-  <div class="col-item"><strong>16. outshine</strong> <code>/ˌaʊtˈʃaɪn/</code> <em>v.</em> 优于……，使黯然失色（过去式/分词 outshone）</div>
-  <div class="col-item"><strong>17. perception</strong> <code>/pəˈsepʃən/</code> <em>n.</em> 看法，认识，观念（perception of）</div>
-  <div class="col-item"><strong>18. prioritize</strong> <code>/praɪˈɒrɪtaɪz/</code> <em>v.</em> 使……优先（prioritize A above B）</div>
-  <div class="col-item"><strong>19. prospective</strong> <code>/prəˈspektɪv/</code> <em>adj.</em> 预期的，未来的，潜在的（prospective buyers）</div>
-  <div class="col-item"><strong>20. scary</strong> <code>/ˈskeəri/</code> <em>adj.</em> 可怕的，令人畏惧的（scary proposition）</div>
-  <div class="col-item"><strong>21. studied</strong> <code>/ˈstʌdid/</code> <em>adj.</em> 经过深思熟虑的，慎重的（studied research）</div>
-  <div class="col-item"><strong>22. teamwork</strong> <code>/ˈtiːmwɜːk/</code> <em>n.</em> 合作，协作，团队配合</div>
-  <div class="col-item"><strong>23. transition</strong> <code>/trænˈzɪʃən/</code> <em>n./v.</em> 过渡，转变（make the transition to）</div>
-  <div class="col-item"><strong>24. act on 【短语】</strong> <em>phr.</em> 按照……行事，遵照执行（act on advice/convictions）</div>
-  <div class="col-item"><strong>25. count on 【短语】</strong> <em>phr.</em> 指望，依靠（count on sb. to do sth.）</div>
-  <div class="col-item"><strong>26. in pursuit of 【短语】</strong> <em>phr.</em> 追求，寻求（in pursuit of a common goal）</div>
-  <div class="col-item"><strong>27. make up 【短语】</strong> <em>phr.</em> 编造（说法、借口、故事）（made up for interview day）</div>
-  <div class="col-item"><strong>28. pep talk 【短语】</strong> <em>phr.</em> 鼓舞士气的讲话，动员讲话</div>
-  <div class="col-item"><strong>29. place a bet 【短语】</strong> <em>phr.</em> 下赌注，押宝（place a bet on）</div>
-  <div class="col-item"><strong>30. put one's neck on the line 【短语】</strong> <em>phr.</em> 冒极大风险（以自身声誉/前途冒险）</div>
-  <div class="col-item"><strong>31. stick one's neck out 【短语】</strong> <em>phr.</em> 冒风险表态，挺身而出说冒险的话</div>
-  <div class="col-item"><strong>32. stand out 【短语】</strong> <em>phr.</em> 突出，显眼，脱颖而出</div>
+      <details open><summary>📌 B1U1 教材官方 New Words &amp; Phrases（共 32 条 · 与课文黑体 1:1 对齐）</summary><div class="vocab-sort-bar"><span style="font-size:12px;color:var(--muted);">排序方式：</span><button type="button" class="vs-btn active" data-mode="alpha" onclick="setVocabOrder('alpha')">🔤 字母顺序</button><button type="button" class="vs-btn" data-mode="text" onclick="setVocabOrder('text')">📖 文章顺序（按段落）</button></div>
+<div class="col-grid vocab-sortable">
+  <div class="col-item" data-alpha="1" data-pos="1772" data-head="academia"><strong><span class="v-idx">1.</span> academia</strong><span class="para-ref">P4</span> <code>/ˌækəˈdiːmiə/</code> <em>n.</em> 学术界，高校圈（与 industry 相对）</div>
+  <div class="col-item" data-alpha="2" data-pos="6169" data-head="acumen"><strong><span class="v-idx">2.</span> acumen</strong><span class="para-ref">P11</span> <code>/əˈkjuːmən/</code> <em>n.</em> 敏锐，洞察力，精明（technical/business acumen）</div>
+  <div class="col-item" data-alpha="3" data-pos="4195" data-head="ambiguity / ambiguous"><strong><span class="v-idx">3.</span> ambiguity / ambiguous</strong><span class="para-ref">P8</span> <code>/ˌæmbɪˈɡjuːəti/</code> <em>n./adj.</em> 不明确，模糊性（embrace ambiguity）</div>
+  <div class="col-item" data-alpha="4" data-pos="5506" data-head="brink"><strong><span class="v-idx">4.</span> brink</strong><span class="para-ref">P10</span> <code>/brɪŋk/</code> <em>n.</em> 边缘，始发点（on the brink of；back from the brink）</div>
+  <div class="col-item" data-alpha="5" data-pos="1929" data-head="collaborative / collaborator"><strong><span class="v-idx">5.</span> collaborative / collaborator</strong><span class="para-ref">P4</span> <code>/kəˈlæbəreɪtɪv/</code> <em>adj./n.</em> 协作的，合作的 / 合作者</div>
+  <div class="col-item" data-alpha="6" data-pos="3017" data-head="contributor"><strong><span class="v-idx">6.</span> contributor</strong><span class="para-ref">P6</span> <code>/kənˈtrɪbjʊtə(r)/</code> <em>n.</em> 投稿人，撰稿人，贡献者（contributor to）</div>
+  <div class="col-item" data-alpha="7" data-pos="3850" data-head="conviction"><strong><span class="v-idx">7.</span> conviction</strong><span class="para-ref">P7</span> <code>/kənˈvɪkʃən/</code> <em>n.</em> 坚定的信仰/主张（act on one's convictions）</div>
+  <div class="col-item" data-alpha="8" data-pos="323" data-head="expertise"><strong><span class="v-idx">8.</span> expertise</strong><span class="para-ref">P1</span> <code>/ˌekspɜːˈtiːz/</code> <em>n.</em> 专门知识，专门技能（不可数；area of expertise） <span class="quiz-tag">小测1篇章</span></div>
+  <div class="col-item" data-alpha="9" data-pos="2829" data-head="foster"><strong><span class="v-idx">9.</span> foster</strong><span class="para-ref">P5</span> <code>/ˈfɒstə(r)/</code> <em>v.</em> 培养，促进，助长（foster collaborations）</div>
+  <div class="col-item" data-alpha="10" data-pos="837" data-head="headhunter"><strong><span class="v-idx">10.</span> headhunter</strong><span class="para-ref">P2</span> <code>/ˈhedˌhʌntə(r)/</code> <em>n.</em> 猎头，高级人才招聘者</div>
+  <div class="col-item" data-alpha="11" data-pos="2681" data-head="lone wolf"><strong><span class="v-idx">11.</span> lone wolf</strong><span class="para-ref">P5</span> <code>/ˌləʊn ˈwʊlf/</code> <em>n.</em> 独行侠，自行其是、好独处的人</div>
+  <div class="col-item" data-alpha="12" data-pos="2037" data-head="mindset"><strong><span class="v-idx">12.</span> mindset</strong><span class="para-ref">P4</span> <code>/ˈmaɪndset/</code> <em>n.</em> 思维定式，心态（industry mindset）</div>
+  <div class="col-item" data-alpha="13" data-pos="1438" data-head="mitigate"><strong><span class="v-idx">13.</span> mitigate</strong><span class="para-ref">P3</span> <code>/ˈmɪtɪɡeɪt/</code> <em>v.</em> 缓和，减轻（mitigate risk / effects）</div>
+  <div class="col-item" data-alpha="14" data-pos="3576" data-head="mobilize"><strong><span class="v-idx">14.</span> mobilize</strong><span class="para-ref">P7</span> <code>/ˈməʊbɪlaɪz/</code> <em>v.</em> 调动，动员，争取支持（mobilize resources）</div>
+  <div class="col-item" data-alpha="15" data-pos="1054" data-head="newbie"><strong><span class="v-idx">15.</span> newbie</strong><span class="para-ref">P2</span> <code>/ˈnjuːbiː/</code> <em>n.</em>（俚）新手，菜鸟（ranks of newbies）</div>
+  <div class="col-item" data-alpha="16" data-pos="2234" data-head="outshine"><strong><span class="v-idx">16.</span> outshine</strong><span class="para-ref">P5</span> <code>/ˌaʊtˈʃaɪn/</code> <em>v.</em> 优于……，使黯然失色（过去式/分词 outshone）</div>
+  <div class="col-item" data-alpha="17" data-pos="2656" data-head="perception"><strong><span class="v-idx">17.</span> perception</strong><span class="para-ref">P5</span> <code>/pəˈsepʃən/</code> <em>n.</em> 看法，认识，观念（perception of）</div>
+  <div class="col-item" data-alpha="18" data-pos="6346" data-head="prioritize"><strong><span class="v-idx">18.</span> prioritize</strong><span class="para-ref">P11</span> <code>/praɪˈɒrɪtaɪz/</code> <em>v.</em> 使……优先（prioritize A above B）</div>
+  <div class="col-item" data-alpha="19" data-pos="1498" data-head="prospective"><strong><span class="v-idx">19.</span> prospective</strong><span class="para-ref">P3</span> <code>/prəˈspektɪv/</code> <em>adj.</em> 预期的，未来的，潜在的（prospective buyers）</div>
+  <div class="col-item" data-alpha="20" data-pos="6506" data-head="scary"><strong><span class="v-idx">20.</span> scary</strong><span class="para-ref">P11</span> <code>/ˈskeəri/</code> <em>adj.</em> 可怕的，令人畏惧的（scary proposition）</div>
+  <div class="col-item" data-alpha="21" data-pos="4554" data-head="studied"><strong><span class="v-idx">21.</span> studied</strong><span class="para-ref">P9</span> <code>/ˈstʌdid/</code> <em>adj.</em> 经过深思熟虑的，慎重的（studied research）</div>
+  <div class="col-item" data-alpha="22" data-pos="1813" data-head="teamwork"><strong><span class="v-idx">22.</span> teamwork</strong><span class="para-ref">P4</span> <code>/ˈtiːmwɜːk/</code> <em>n.</em> 合作，协作，团队配合</div>
+  <div class="col-item" data-alpha="23" data-pos="2136" data-head="transition"><strong><span class="v-idx">23.</span> transition</strong><span class="para-ref">P5</span> <code>/trænˈzɪʃən/</code> <em>n./v.</em> 过渡，转变（make the transition to）</div>
+  <div class="col-item" data-alpha="24" data-pos="3837" data-head="act on 【短语】"><strong><span class="v-idx">24.</span> act on 【短语】</strong><span class="para-ref">P7</span> <em>phr.</em> 按照……行事，遵照执行（act on advice/convictions）</div>
+  <div class="col-item" data-alpha="25" data-pos="346" data-head="count on 【短语】"><strong><span class="v-idx">25.</span> count on 【短语】</strong><span class="para-ref">P1</span> <em>phr.</em> 指望，依靠（count on sb. to do sth.）</div>
+  <div class="col-item" data-alpha="26" data-pos="2391" data-head="in pursuit of 【短语】"><strong><span class="v-idx">26.</span> in pursuit of 【短语】</strong><span class="para-ref">P5</span> <em>phr.</em> 追求，寻求（in pursuit of a common goal）</div>
+  <div class="col-item" data-alpha="27" data-pos="5665" data-head="make up 【短语】"><strong><span class="v-idx">27.</span> make up 【短语】</strong><span class="para-ref">P10</span> <em>phr.</em> 编造（说法、借口、故事）（made up for interview day）</div>
+  <div class="col-item" data-alpha="28" data-pos="811" data-head="pep talk 【短语】"><strong><span class="v-idx">28.</span> pep talk 【短语】</strong><span class="para-ref">P2</span> <em>phr.</em> 鼓舞士气的讲话，动员讲话</div>
+  <div class="col-item" data-alpha="29" data-pos="1244" data-head="place a bet 【短语】"><strong><span class="v-idx">29.</span> place a bet 【短语】</strong><span class="para-ref">P2</span> <em>phr.</em> 下赌注，押宝（place a bet on）</div>
+  <div class="col-item" data-alpha="30" data-pos="4905" data-head="put one's neck on the line 【短语】"><strong><span class="v-idx">30.</span> put one's neck on the line 【短语】</strong><span class="para-ref">P9</span> <em>phr.</em> 冒极大风险（以自身声誉/前途冒险）</div>
+  <div class="col-item" data-alpha="31" data-pos="4209" data-head="stick one's neck out 【短语】"><strong><span class="v-idx">31.</span> stick one's neck out 【短语】</strong><span class="para-ref">P8</span> <em>phr.</em> 冒风险表态，挺身而出说冒险的话</div>
+  <div class="col-item" data-alpha="32" data-pos="1956" data-head="stand out 【短语】"><strong><span class="v-idx">32.</span> stand out 【短语】</strong><span class="para-ref">P4</span> <em>phr.</em> 突出，显眼，脱颖而出</div>
 </div></details>
       <div class="para-card sum-card">
   <div class="para-header"><span class="sum-badge">英文浓缩版</span><span class="main-idea">~90词速览全文 · Traits of the Key Players（含本课核心词，点词可查、拖选同步高亮）</span></div>
@@ -1005,38 +1022,39 @@
     </div>
 
     <div id="sub-rf-b1u7" class="subpanel">
-      <details open><summary>📌 B1U7 教材官方 New Words &amp; Phrases（共 31 条 · 与课文黑体 1:1 对齐）</summary><div class="col-grid">
-  <div class="col-item"><strong>1. acorn</strong> <code>/ˈeɪkɔːn/</code> <em>n.</em> 橡树果（giant oaks are first little acorns）</div>
-  <div class="col-item"><strong>2. alteration</strong> <code>/ˌɔːltəˈreɪʃən/</code> <em>n.</em> 变动，改变（capable of alteration）</div>
-  <div class="col-item"><strong>3. antiquity</strong> <code>/ænˈtɪkwəti/</code> <em>n.</em> 古代（in antiquity）</div>
-  <div class="col-item"><strong>4. battlefront</strong> <code>/ˈbætlfrʌnt/</code> <em>n.</em> 前线，战场前线（on the battlefront）</div>
-  <div class="col-item"><strong>5. covet</strong> <code>/ˈkʌvɪt/</code> <em>v.</em> 觊觎，垂涎，贪求（covet the position）</div>
-  <div class="col-item"><strong>6. desecrate</strong> <code>/ˈdesɪkreɪt/</code> <em>v.</em> 亵渎（圣物），玷污</div>
-  <div class="col-item"><strong>7. deviate</strong> <code>/ˈdiːvieɪt/</code> <em>v.</em> 背离，偏离（deviate from the normal/plan）</div>
-  <div class="col-item"><strong>8. disposition</strong> <code>/ˌdɪspəˈzɪʃən/</code> <em>n.</em> 性情，性格（cheerful/nervous disposition）</div>
-  <div class="col-item"><strong>9. endeavor</strong> <code>/ɪnˈdevə(r)/</code> <em>v.</em> 尝试，努力（endeavor to do sth.）</div>
-  <div class="col-item"><strong>10. engross</strong> <code>/ɪnˈɡrəʊs/</code> <em>v.</em> 使非常感兴趣，使全神贯注于（be engrossed in）</div>
-  <div class="col-item"><strong>11. germinal / germinally</strong> <code>/ˈdʒɜːmɪnəl/</code> <em>adj./adv.</em> 初级阶段的（地），处于萌芽状态的（地）</div>
-  <div class="col-item"><strong>12. home-front</strong> <code>/ˈhəʊmˈfrʌnt/</code> <em>n.</em>（战时的）大后方，国内战线</div>
-  <div class="col-item"><strong>13. humanitarian</strong> <code>/hjuːˌmænɪˈteəriən/</code> <em>n.</em> 人道主义者</div>
-  <div class="col-item"><strong>14. indestructible</strong> <code>/ˌɪndɪˈstrʌktəbl/</code> <em>adj.</em> 不可摧毁的，坚不可摧的</div>
-  <div class="col-item"><strong>15. knavish</strong> <code>/ˈneɪvɪʃ/</code> <em>adj.</em> 无赖似的，人品不正的，狡诈的</div>
-  <div class="col-item"><strong>16. matrix</strong> <code>/ˈmeɪtrɪks/</code> <em>n.</em>（人或社会的）发源地，摇篮，母体</div>
-  <div class="col-item"><strong>17. miser</strong> <code>/ˈmaɪzə(r)/</code> <em>n.</em> 守财奴，吝啬鬼</div>
-  <div class="col-item"><strong>18. mosaic</strong> <code>/məʊˈzeɪɪk/</code> <em>n.</em> 镶嵌画般的东西，拼合图案</div>
-  <div class="col-item"><strong>19. obliterate</strong> <code>/əˈblɪtəreɪt/</code> <em>v.</em> 忘却，抹去（想法、感情或记忆），彻底毁灭</div>
-  <div class="col-item"><strong>20. philanthropist</strong> <code>/fɪˈlænθrəpɪst/</code> <em>n.</em> 慈善家，乐善好施者</div>
-  <div class="col-item"><strong>21. preacher</strong> <code>/ˈpriːtʃə(r)/</code> <em>n.</em>（本身并非牧师的）说教者，讲道者</div>
-  <div class="col-item"><strong>22. proverbial</strong> <code>/prəˈvɜːbiəl/</code> <em>adj.</em> 众所周知的，尽人皆知的</div>
-  <div class="col-item"><strong>23. temperament</strong> <code>/ˈtempərəmənt/</code> <em>n.</em> 气质，性情，性格（by temperament）</div>
-  <div class="col-item"><strong>24. traitor</strong> <code>/ˈtreɪtə(r)/</code> <em>n.</em> 叛徒，背叛者</div>
-  <div class="col-item"><strong>25. defile / undefiled</strong> <code>/dɪˈfaɪl/</code> <em>v./adj.</em> 污损，亵渎 / 未沾污的，纯洁的</div>
-  <div class="col-item"><strong>26. unfold</strong> <code>/ˌʌnˈfəʊld/</code> <em>v.</em> 展现，逐渐呈现</div>
-  <div class="col-item"><strong>27. unsavory</strong> <code>/ʌnˈseɪvəri/</code> <em>adj.</em> 令人不快的，令人厌恶的，名声不好的</div>
-  <div class="col-item"><strong>28. be a far cry from 【短语】</strong> <em>phr.</em> 与……大不相同，相去甚远</div>
-  <div class="col-item"><strong>29. at the peril of 【短语】</strong> <em>phr.</em> 冒着丧失（或伤害）……的危险（at one's peril）</div>
-  <div class="col-item"><strong>30. be in order 【短语】</strong> <em>phr.</em> 适宜，合适，合时宜（Apologies are in order）</div>
-  <div class="col-item"><strong>31. hold to 【短语】</strong> <em>phr.</em>（使）遵循，坚持（信仰、原则、决定）</div>
+      <details open><summary>📌 B1U7 教材官方 New Words &amp; Phrases（共 31 条 · 与课文黑体 1:1 对齐）</summary><div class="vocab-sort-bar"><span style="font-size:12px;color:var(--muted);">排序方式：</span><button type="button" class="vs-btn active" data-mode="alpha" onclick="setVocabOrder('alpha')">🔤 字母顺序</button><button type="button" class="vs-btn" data-mode="text" onclick="setVocabOrder('text')">📖 文章顺序（按段落）</button></div>
+<div class="col-grid vocab-sortable">
+  <div class="col-item" data-alpha="1" data-pos="2537" data-head="acorn"><strong><span class="v-idx">1.</span> acorn</strong><span class="para-ref">P5</span> <code>/ˈeɪkɔːn/</code> <em>n.</em> 橡树果（giant oaks are first little acorns）</div>
+  <div class="col-item" data-alpha="2" data-pos="338" data-head="alteration"><strong><span class="v-idx">2.</span> alteration</strong><span class="para-ref">P2</span> <code>/ˌɔːltəˈreɪʃən/</code> <em>n.</em> 变动，改变（capable of alteration）</div>
+  <div class="col-item" data-alpha="3" data-pos="516" data-head="antiquity"><strong><span class="v-idx">3.</span> antiquity</strong><span class="para-ref">P2</span> <code>/ænˈtɪkwəti/</code> <em>n.</em> 古代（in antiquity）</div>
+  <div class="col-item" data-alpha="4" data-pos="4503" data-head="battlefront"><strong><span class="v-idx">4.</span> battlefront</strong><span class="para-ref">P9</span> <code>/ˈbætlfrʌnt/</code> <em>n.</em> 前线，战场前线（on the battlefront）</div>
+  <div class="col-item" data-alpha="5" data-pos="781" data-head="covet"><strong><span class="v-idx">5.</span> covet</strong><span class="para-ref">P3</span> <code>/ˈkʌvɪt/</code> <em>v.</em> 觊觎，垂涎，贪求（covet the position）</div>
+  <div class="col-item" data-alpha="6" data-pos="3511" data-head="desecrate"><strong><span class="v-idx">6.</span> desecrate</strong><span class="para-ref">P7</span> <code>/ˈdesɪkreɪt/</code> <em>v.</em> 亵渎（圣物），玷污</div>
+  <div class="col-item" data-alpha="7" data-pos="3738" data-head="deviate"><strong><span class="v-idx">7.</span> deviate</strong><span class="para-ref">P8</span> <code>/ˈdiːvieɪt/</code> <em>v.</em> 背离，偏离（deviate from the normal/plan）</div>
+  <div class="col-item" data-alpha="8" data-pos="60" data-head="disposition"><strong><span class="v-idx">8.</span> disposition</strong><span class="para-ref">P1</span> <code>/ˌdɪspəˈzɪʃən/</code> <em>n.</em> 性情，性格（cheerful/nervous disposition）</div>
+  <div class="col-item" data-alpha="9" data-pos="4676" data-head="endeavor"><strong><span class="v-idx">9.</span> endeavor</strong><span class="para-ref">P10</span> <code>/ɪnˈdevə(r)/</code> <em>v.</em> 尝试，努力（endeavor to do sth.）</div>
+  <div class="col-item" data-alpha="10" data-pos="694" data-head="engross"><strong><span class="v-idx">10.</span> engross</strong><span class="para-ref">P2</span> <code>/ɪnˈɡrəʊs/</code> <em>v.</em> 使非常感兴趣，使全神贯注于（be engrossed in）</div>
+  <div class="col-item" data-alpha="11" data-pos="3000" data-head="germinal / germinally"><strong><span class="v-idx">11.</span> germinal / germinally</strong><span class="para-ref">P7</span> <code>/ˈdʒɜːmɪnəl/</code> <em>adj./adv.</em> 初级阶段的（地），处于萌芽状态的（地）</div>
+  <div class="col-item" data-alpha="12" data-pos="4526" data-head="home-front"><strong><span class="v-idx">12.</span> home-front</strong><span class="para-ref">P9</span> <code>/ˈhəʊmˈfrʌnt/</code> <em>n.</em>（战时的）大后方，国内战线</div>
+  <div class="col-item" data-alpha="13" data-pos="2696" data-head="humanitarian"><strong><span class="v-idx">13.</span> humanitarian</strong><span class="para-ref">P6</span> <code>/hjuːˌmænɪˈteəriən/</code> <em>n.</em> 人道主义者</div>
+  <div class="col-item" data-alpha="14" data-pos="85" data-head="indestructible"><strong><span class="v-idx">14.</span> indestructible</strong><span class="para-ref">P1</span> <code>/ˌɪndɪˈstrʌktəbl/</code> <em>adj.</em> 不可摧毁的，坚不可摧的</div>
+  <div class="col-item" data-alpha="15" data-pos="2165" data-head="knavish"><strong><span class="v-idx">15.</span> knavish</strong><span class="para-ref">P5</span> <code>/ˈneɪvɪʃ/</code> <em>adj.</em> 无赖似的，人品不正的，狡诈的</div>
+  <div class="col-item" data-alpha="16" data-pos="100" data-head="matrix"><strong><span class="v-idx">16.</span> matrix</strong><span class="para-ref">P1</span> <code>/ˈmeɪtrɪks/</code> <em>n.</em>（人或社会的）发源地，摇篮，母体</div>
+  <div class="col-item" data-alpha="17" data-pos="2284" data-head="miser"><strong><span class="v-idx">17.</span> miser</strong><span class="para-ref">P5</span> <code>/ˈmaɪzə(r)/</code> <em>n.</em> 守财奴，吝啬鬼</div>
+  <div class="col-item" data-alpha="18" data-pos="1348" data-head="mosaic"><strong><span class="v-idx">18.</span> mosaic</strong><span class="para-ref">P4</span> <code>/məʊˈzeɪɪk/</code> <em>n.</em> 镶嵌画般的东西，拼合图案</div>
+  <div class="col-item" data-alpha="19" data-pos="1838" data-head="obliterate"><strong><span class="v-idx">19.</span> obliterate</strong><span class="para-ref">P4</span> <code>/əˈblɪtəreɪt/</code> <em>v.</em> 忘却，抹去（想法、感情或记忆），彻底毁灭</div>
+  <div class="col-item" data-alpha="20" data-pos="2292" data-head="philanthropist"><strong><span class="v-idx">20.</span> philanthropist</strong><span class="para-ref">P5</span> <code>/fɪˈlænθrəpɪst/</code> <em>n.</em> 慈善家，乐善好施者</div>
+  <div class="col-item" data-alpha="21" data-pos="2671" data-head="preacher"><strong><span class="v-idx">21.</span> preacher</strong><span class="para-ref">P6</span> <code>/ˈpriːtʃə(r)/</code> <em>n.</em>（本身并非牧师的）说教者，讲道者</div>
+  <div class="col-item" data-alpha="22" data-pos="1888" data-head="proverbial"><strong><span class="v-idx">22.</span> proverbial</strong><span class="para-ref">P5</span> <code>/prəˈvɜːbiəl/</code> <em>adj.</em> 众所周知的，尽人皆知的</div>
+  <div class="col-item" data-alpha="23" data-pos="44" data-head="temperament"><strong><span class="v-idx">23.</span> temperament</strong><span class="para-ref">P1</span> <code>/ˈtempərəmənt/</code> <em>n.</em> 气质，性情，性格（by temperament）</div>
+  <div class="col-item" data-alpha="24" data-pos="2360" data-head="traitor"><strong><span class="v-idx">24.</span> traitor</strong><span class="para-ref">P5</span> <code>/ˈtreɪtə(r)/</code> <em>n.</em> 叛徒，背叛者</div>
+  <div class="col-item" data-alpha="25" data-pos="3276" data-head="defile / undefiled"><strong><span class="v-idx">25.</span> defile / undefiled</strong><span class="para-ref">P7</span> <code>/dɪˈfaɪl/</code> <em>v./adj.</em> 污损，亵渎 / 未沾污的，纯洁的</div>
+  <div class="col-item" data-alpha="26" data-pos="1114" data-head="unfold"><strong><span class="v-idx">26.</span> unfold</strong><span class="para-ref">P4</span> <code>/ˌʌnˈfəʊld/</code> <em>v.</em> 展现，逐渐呈现</div>
+  <div class="col-item" data-alpha="27" data-pos="2027" data-head="unsavory"><strong><span class="v-idx">27.</span> unsavory</strong><span class="para-ref">P5</span> <code>/ʌnˈseɪvəri/</code> <em>adj.</em> 令人不快的，令人厌恶的，名声不好的</div>
+  <div class="col-item" data-alpha="28" data-pos="3550" data-head="be a far cry from 【短语】"><strong><span class="v-idx">28.</span> be a far cry from 【短语】</strong><span class="para-ref">P7</span> <em>phr.</em> 与……大不相同，相去甚远</div>
+  <div class="col-item" data-alpha="29" data-pos="4145" data-head="at the peril of 【短语】"><strong><span class="v-idx">29.</span> at the peril of 【短语】</strong><span class="para-ref">P9</span> <em>phr.</em> 冒着丧失（或伤害）……的危险（at one's peril）</div>
+  <div class="col-item" data-alpha="30" data-pos="1049" data-head="be in order 【短语】"><strong><span class="v-idx">30.</span> be in order 【短语】</strong><span class="para-ref">P3</span> <em>phr.</em> 适宜，合适，合时宜（Apologies are in order）</div>
+  <div class="col-item" data-alpha="31" data-pos="1468" data-head="hold to 【短语】"><strong><span class="v-idx">31.</span> hold to 【短语】</strong><span class="para-ref">P4</span> <em>phr.</em>（使）遵循，坚持（信仰、原则、决定）</div>
 </div></details>
       <div class="para-card sum-card">
   <div class="para-header"><span class="sum-badge">英文浓缩版</span><span class="main-idea">~95词速览全文 · On Human Nature</span></div>
@@ -1188,43 +1206,44 @@
     </div>
 
     <div id="sub-rf-b1u10" class="subpanel">
-      <details open><summary>📌 B1U10 教材官方 New Words &amp; Phrases（共 36 条 · 与课文黑体 1:1 对齐）</summary><div class="col-grid">
-  <div class="col-item"><strong>1. catholic</strong> <code>/ˈkæθəlɪk/</code> <em>adj.</em> 广泛的，普遍的，包容的（熟词僻义！catholic taste）</div>
-  <div class="col-item"><strong>2. collegial</strong> <code>/kəˈliːdʒiəl/</code> <em>adj.</em> 大学的，学院的，同僚合作式的</div>
-  <div class="col-item"><strong>3. consensus</strong> <code>/kənˈsensəs/</code> <em>n.</em> 意见一致，共识（long-standing consensus）</div>
-  <div class="col-item"><strong>4. contemplation</strong> <code>/ˌkɒntemˈpleɪʃən/</code> <em>n.</em> 沉思，冥想（solitary contemplation）</div>
-  <div class="col-item"><strong>5. diffusion</strong> <code>/dɪˈfjuːʒən/</code> <em>n.</em> 传播，散播，扩散（free diffusion） <span class="quiz-tag">小测2单句(考diffused)</span></div>
-  <div class="col-item"><strong>6. discernment</strong> <code>/dɪˈsɜːnmənt/</code> <em>n.</em> 洞察力，敏锐，辨别力</div>
-  <div class="col-item"><strong>7. disseminate</strong> <code>/dɪˈsemɪneɪt/</code> <em>v.</em> 传播，散播（知识、信息等；widely disseminated）</div>
-  <div class="col-item"><strong>8. eloquent</strong> <code>/ˈeləkwənt/</code> <em>adj.</em> 雄辩的，有口才的，富有表现力的 <span class="quiz-tag">小测2单句</span></div>
-  <div class="col-item"><strong>9. embryo</strong> <code>/ˈembriəʊ/</code> <em>n.</em> 胚胎，雏形（fruit fly embryo）</div>
-  <div class="col-item"><strong>10. foremost</strong> <code>/ˈfɔːməʊst/</code> <em>adj.</em> 首要的，第一的（first and foremost） <span class="quiz-tag">小测2单句</span></div>
-  <div class="col-item"><strong>11. illumination</strong> <code>/ɪˌljuːmɪˈneɪʃən/</code> <em>n.</em> 阐明，启发；照明光亮（熟词本义！） <span class="quiz-tag">小测1+2</span></div>
-  <div class="col-item"><strong>12. immunize</strong> <code>/ˈɪmjuːnaɪz/</code> <em>v.</em> 使免疫，赋予免疫性（immunize ... against/from） <span class="quiz-tag">小测1+2</span></div>
-  <div class="col-item"><strong>13. impart</strong> <code>/ɪmˈpɑːt/</code> <em>v.</em> 传授，告知（impart knowledge/spirit） <span class="quiz-tag">小测2单句</span></div>
-  <div class="col-item"><strong>14. imperative</strong> <code>/ɪmˈperətɪv/</code> <em>n.</em> 必要之事，当务之急（moral imperative） <span class="quiz-tag">小测2单句</span></div>
-  <div class="col-item"><strong>15. inaugural</strong> <code>/ɪˈnɔːɡjʊrəl/</code> <em>adj.</em> 就职的，开始的（inaugural address）</div>
-  <div class="col-item"><strong>16. incubator</strong> <code>/ˈɪŋkjʊbeɪtə(r)/</code> <em>n.</em> 孵化器，摇篮（incubators of future health）</div>
-  <div class="col-item"><strong>17. laureate</strong> <code>/ˈlɔːriət/</code> <em>n.</em> 获奖者，桂冠得主（Nobel laureate）</div>
-  <div class="col-item"><strong>18. lavish / lavishly</strong> <code>/ˈlævɪʃli/</code> <em>adj./adv.</em> 过分慷慨的（地），大方地</div>
-  <div class="col-item"><strong>19. long-standing</strong> <code>/ˈlɒŋˈstændɪŋ/</code> <em>adj.</em> 长期存在的，由来已久的</div>
-  <div class="col-item"><strong>20. non-partisan</strong> <code>/ˌnɒnpɑːtɪˈzæn/</code> <em>adj.</em> 无党派的，客观不偏颇的</div>
-  <div class="col-item"><strong>21. porous</strong> <code>/ˈpɔːrəs/</code> <em>adj.</em> 可渗透的，多孔的（porous material）</div>
-  <div class="col-item"><strong>22. predecessor</strong> <code>/ˈpriːdɪsesə(r)/</code> <em>n.</em> 前辈，前任（反义词 successor）</div>
-  <div class="col-item"><strong>23. rigor</strong> <code>/ˈrɪɡə(r)/</code> <em>n.</em> 严密，严谨（intellectual openness and rigor）</div>
-  <div class="col-item"><strong>24. robustness</strong> <code>/rəʊˈbʌstnɪs/</code> <em>n.</em> 健全，稳固，强劲生命力</div>
-  <div class="col-item"><strong>25. scholarly</strong> <code>/ˈskɒləli/</code> <em>adj.</em> 学术性的，博学的（scholarly work）</div>
-  <div class="col-item"><strong>26. serendipity</strong> <code>/ˌserənˈdɪpəti/</code> <em>n.</em> 意外发现珍奇事物的天赋，机缘巧合</div>
-  <div class="col-item"><strong>27. solitary</strong> <code>/ˈsɒlɪtəri/</code> <em>adj.</em> 单独的，独自的（solitary contemplation）</div>
-  <div class="col-item"><strong>28. staggering / staggeringly</strong> <code>/ˈstæɡərɪŋli/</code> <em>adj./adv.</em> 令人吃惊的（地），惊人地</div>
-  <div class="col-item"><strong>29. suffuse</strong> <code>/səˈfjuːz/</code> <em>v.</em> 弥漫，充满，遍布（suffuse the national consciousness） <span class="quiz-tag">小测1篇章</span></div>
-  <div class="col-item"><strong>30. supersede</strong> <code>/ˌsjuːpəˈsiːd/</code> <em>v.</em> 代替，取代（被动 be superseded by） <span class="quiz-tag">小测1+2(考变形)</span></div>
-  <div class="col-item"><strong>31. underlie</strong> <code>/ˌʌndəˈlaɪ/</code> <em>v.</em> 成为……的基础（underlying causes） <span class="quiz-tag">小测2单句</span></div>
-  <div class="col-item"><strong>32. utilitarian</strong> <code>/juːˌtɪlɪˈteəriən/</code> <em>adj.</em> 功利的，实用的（utilitarian concerns）</div>
-  <div class="col-item"><strong>33. vulnerable / vulnerability</strong> <code>/ˌvʌlnərəˈbɪləti/</code> <em>adj./n.</em> 易受伤的 / 脆弱性（vulnerability to） <span class="quiz-tag">小测2单句</span></div>
-  <div class="col-item"><strong>34. call on/upon sb. (to do sth.) 【短语】</strong> <em>phr.</em> 呼吁，号召，要求某人做某事</div>
-  <div class="col-item"><strong>35. couple ... with ... 【短语】</strong> <em>phr.</em> 并提，加上，把……与……结合起来</div>
-  <div class="col-item"><strong>36. live up to 【短语】</strong> <em>phr.</em> 符合（标准），不负（盛名/期望），履行（诺言）</div>
+      <details open><summary>📌 B1U10 教材官方 New Words &amp; Phrases（共 36 条 · 与课文黑体 1:1 对齐）</summary><div class="vocab-sort-bar"><span style="font-size:12px;color:var(--muted);">排序方式：</span><button type="button" class="vs-btn active" data-mode="alpha" onclick="setVocabOrder('alpha')">🔤 字母顺序</button><button type="button" class="vs-btn" data-mode="text" onclick="setVocabOrder('text')">📖 文章顺序（按段落）</button></div>
+<div class="col-grid vocab-sortable">
+  <div class="col-item" data-alpha="1" data-pos="5419" data-head="catholic"><strong><span class="v-idx">1.</span> catholic</strong><span class="para-ref">P6</span> <code>/ˈkæθəlɪk/</code> <em>adj.</em> 广泛的，普遍的，包容的（熟词僻义！catholic taste）</div>
+  <div class="col-item" data-alpha="2" data-pos="1592" data-head="collegial"><strong><span class="v-idx">2.</span> collegial</strong><span class="para-ref">P2</span> <code>/kəˈliːdʒiəl/</code> <em>adj.</em> 大学的，学院的，同僚合作式的</div>
+  <div class="col-item" data-alpha="3" data-pos="106" data-head="consensus"><strong><span class="v-idx">3.</span> consensus</strong><span class="para-ref">P1</span> <code>/kənˈsensəs/</code> <em>n.</em> 意见一致，共识（long-standing consensus）</div>
+  <div class="col-item" data-alpha="4" data-pos="1861" data-head="contemplation"><strong><span class="v-idx">4.</span> contemplation</strong><span class="para-ref">P3</span> <code>/ˌkɒntemˈpleɪʃən/</code> <em>n.</em> 沉思，冥想（solitary contemplation）</div>
+  <div class="col-item" data-alpha="5" data-pos="2056" data-head="diffusion"><strong><span class="v-idx">5.</span> diffusion</strong><span class="para-ref">P3</span> <code>/dɪˈfjuːʒən/</code> <em>n.</em> 传播，散播，扩散（free diffusion） <span class="quiz-tag">小测2单句(考diffused)</span></div>
+  <div class="col-item" data-alpha="6" data-pos="6023" data-head="discernment"><strong><span class="v-idx">6.</span> discernment</strong><span class="para-ref">P7</span> <code>/dɪˈsɜːnmənt/</code> <em>n.</em> 洞察力，敏锐，辨别力</div>
+  <div class="col-item" data-alpha="7" data-pos="4049" data-head="disseminate"><strong><span class="v-idx">7.</span> disseminate</strong><span class="para-ref">P5</span> <code>/dɪˈsemɪneɪt/</code> <em>v.</em> 传播，散播（知识、信息等；widely disseminated）</div>
+  <div class="col-item" data-alpha="8" data-pos="5139" data-head="eloquent"><strong><span class="v-idx">8.</span> eloquent</strong><span class="para-ref">P6</span> <code>/ˈeləkwənt/</code> <em>adj.</em> 雄辩的，有口才的，富有表现力的 <span class="quiz-tag">小测2单句</span></div>
+  <div class="col-item" data-alpha="9" data-pos="3285" data-head="embryo"><strong><span class="v-idx">9.</span> embryo</strong><span class="para-ref">P4</span> <code>/ˈembriəʊ/</code> <em>n.</em> 胚胎，雏形（fruit fly embryo）</div>
+  <div class="col-item" data-alpha="10" data-pos="5975" data-head="foremost"><strong><span class="v-idx">10.</span> foremost</strong><span class="para-ref">P7</span> <code>/ˈfɔːməʊst/</code> <em>adj.</em> 首要的，第一的（first and foremost） <span class="quiz-tag">小测2单句</span></div>
+  <div class="col-item" data-alpha="11" data-pos="2412" data-head="illumination"><strong><span class="v-idx">11.</span> illumination</strong><span class="para-ref">P3</span> <code>/ɪˌljuːmɪˈneɪʃən/</code> <em>n.</em> 阐明，启发；照明光亮（熟词本义！） <span class="quiz-tag">小测1+2</span></div>
+  <div class="col-item" data-alpha="12" data-pos="1877" data-head="immunize"><strong><span class="v-idx">12.</span> immunize</strong><span class="para-ref">P3</span> <code>/ˈɪmjuːnaɪz/</code> <em>v.</em> 使免疫，赋予免疫性（immunize ... against/from） <span class="quiz-tag">小测1+2</span></div>
+  <div class="col-item" data-alpha="13" data-pos="5209" data-head="impart"><strong><span class="v-idx">13.</span> impart</strong><span class="para-ref">P6</span> <code>/ɪmˈpɑːt/</code> <em>v.</em> 传授，告知（impart knowledge/spirit） <span class="quiz-tag">小测2单句</span></div>
+  <div class="col-item" data-alpha="14" data-pos="3856" data-head="imperative"><strong><span class="v-idx">14.</span> imperative</strong><span class="para-ref">P4</span> <code>/ɪmˈperətɪv/</code> <em>n.</em> 必要之事，当务之急（moral imperative） <span class="quiz-tag">小测2单句</span></div>
+  <div class="col-item" data-alpha="15" data-pos="208" data-head="inaugural"><strong><span class="v-idx">15.</span> inaugural</strong><span class="para-ref">P1</span> <code>/ɪˈnɔːɡjʊrəl/</code> <em>adj.</em> 就职的，开始的（inaugural address）</div>
+  <div class="col-item" data-alpha="16" data-pos="1339" data-head="incubator"><strong><span class="v-idx">16.</span> incubator</strong><span class="para-ref">P2</span> <code>/ˈɪŋkjʊbeɪtə(r)/</code> <em>n.</em> 孵化器，摇篮（incubators of future health）</div>
+  <div class="col-item" data-alpha="17" data-pos="2848" data-head="laureate"><strong><span class="v-idx">17.</span> laureate</strong><span class="para-ref">P4</span> <code>/ˈlɔːriət/</code> <em>n.</em> 获奖者，桂冠得主（Nobel laureate）</div>
+  <div class="col-item" data-alpha="18" data-pos="301" data-head="lavish / lavishly"><strong><span class="v-idx">18.</span> lavish / lavishly</strong><span class="para-ref">P1</span> <code>/ˈlævɪʃli/</code> <em>adj./adv.</em> 过分慷慨的（地），大方地</div>
+  <div class="col-item" data-alpha="19" data-pos="83" data-head="long-standing"><strong><span class="v-idx">19.</span> long-standing</strong><span class="para-ref">P1</span> <code>/ˈlɒŋˈstændɪŋ/</code> <em>adj.</em> 长期存在的，由来已久的</div>
+  <div class="col-item" data-alpha="20" data-pos="5465" data-head="non-partisan"><strong><span class="v-idx">20.</span> non-partisan</strong><span class="para-ref">P6</span> <code>/ˌnɒnpɑːtɪˈzæn/</code> <em>adj.</em> 无党派的，客观不偏颇的</div>
+  <div class="col-item" data-alpha="21" data-pos="2018" data-head="porous"><strong><span class="v-idx">21.</span> porous</strong><span class="para-ref">P3</span> <code>/ˈpɔːrəs/</code> <em>adj.</em> 可渗透的，多孔的（porous material）</div>
+  <div class="col-item" data-alpha="22" data-pos="156" data-head="predecessor"><strong><span class="v-idx">22.</span> predecessor</strong><span class="para-ref">P1</span> <code>/ˈpriːdɪsesə(r)/</code> <em>n.</em> 前辈，前任（反义词 successor）</div>
+  <div class="col-item" data-alpha="23" data-pos="6650" data-head="rigor"><strong><span class="v-idx">23.</span> rigor</strong><span class="para-ref">P7</span> <code>/ˈrɪɡə(r)/</code> <em>n.</em> 严密，严谨（intellectual openness and rigor）</div>
+  <div class="col-item" data-alpha="24" data-pos="603" data-head="robustness"><strong><span class="v-idx">24.</span> robustness</strong><span class="para-ref">P1</span> <code>/rəʊˈbʌstnɪs/</code> <em>n.</em> 健全，稳固，强劲生命力</div>
+  <div class="col-item" data-alpha="25" data-pos="4009" data-head="scholarly"><strong><span class="v-idx">25.</span> scholarly</strong><span class="para-ref">P5</span> <code>/ˈskɒləli/</code> <em>adj.</em> 学术性的，博学的（scholarly work）</div>
+  <div class="col-item" data-alpha="26" data-pos="3689" data-head="serendipity"><strong><span class="v-idx">26.</span> serendipity</strong><span class="para-ref">P4</span> <code>/ˌserənˈdɪpəti/</code> <em>n.</em> 意外发现珍奇事物的天赋，机缘巧合</div>
+  <div class="col-item" data-alpha="27" data-pos="1852" data-head="solitary"><strong><span class="v-idx">27.</span> solitary</strong><span class="para-ref">P3</span> <code>/ˈsɒlɪtəri/</code> <em>adj.</em> 单独的，独自的（solitary contemplation）</div>
+  <div class="col-item" data-alpha="28" data-pos="541" data-head="staggering / staggeringly"><strong><span class="v-idx">28.</span> staggering / staggeringly</strong><span class="para-ref">P1</span> <code>/ˈstæɡərɪŋli/</code> <em>adj./adv.</em> 令人吃惊的（地），惊人地</div>
+  <div class="col-item" data-alpha="29" data-pos="2190" data-head="suffuse"><strong><span class="v-idx">29.</span> suffuse</strong><span class="para-ref">P3</span> <code>/səˈfjuːz/</code> <em>v.</em> 弥漫，充满，遍布（suffuse the national consciousness） <span class="quiz-tag">小测1篇章</span></div>
+  <div class="col-item" data-alpha="30" data-pos="1940" data-head="supersede"><strong><span class="v-idx">30.</span> supersede</strong><span class="para-ref">P3</span> <code>/ˌsjuːpəˈsiːd/</code> <em>v.</em> 代替，取代（被动 be superseded by） <span class="quiz-tag">小测1+2(考变形)</span></div>
+  <div class="col-item" data-alpha="31" data-pos="2903" data-head="underlie"><strong><span class="v-idx">31.</span> underlie</strong><span class="para-ref">P4</span> <code>/ˌʌndəˈlaɪ/</code> <em>v.</em> 成为……的基础（underlying causes） <span class="quiz-tag">小测2单句</span></div>
+  <div class="col-item" data-alpha="32" data-pos="2743" data-head="utilitarian"><strong><span class="v-idx">32.</span> utilitarian</strong><span class="para-ref">P4</span> <code>/juːˌtɪlɪˈteəriən/</code> <em>adj.</em> 功利的，实用的（utilitarian concerns）</div>
+  <div class="col-item" data-alpha="33" data-pos="4648" data-head="vulnerable / vulnerability"><strong><span class="v-idx">33.</span> vulnerable / vulnerability</strong><span class="para-ref">P5</span> <code>/ˌvʌlnərəˈbɪləti/</code> <em>adj./n.</em> 易受伤的 / 脆弱性（vulnerability to） <span class="quiz-tag">小测2单句</span></div>
+  <div class="col-item" data-alpha="34" data-pos="6788" data-head="call on/upon sb. (to do sth.) 【短语】"><strong><span class="v-idx">34.</span> call on/upon sb. (to do sth.) 【短语】</strong><span class="para-ref">P7</span> <em>phr.</em> 呼吁，号召，要求某人做某事</div>
+  <div class="col-item" data-alpha="35" data-pos="909" data-head="couple ... with ... 【短语】"><strong><span class="v-idx">35.</span> couple ... with ... 【短语】</strong><span class="para-ref">P2</span> <em>phr.</em> 并提，加上，把……与……结合起来</div>
+  <div class="col-item" data-alpha="36" data-pos="1733" data-head="live up to 【短语】"><strong><span class="v-idx">36.</span> live up to 【短语】</strong><span class="para-ref">P2</span> <em>phr.</em> 符合（标准），不负（盛名/期望），履行（诺言）</div>
 </div></details>
       <div class="para-card sum-card">
   <div class="para-header"><span class="sum-badge">英文浓缩版</span><span class="main-idea">~95词速览全文 · The Role of the Academy in Times of Crisis</span></div>
@@ -1343,49 +1362,50 @@
     </div>
 
     <div id="sub-rf-b2u1" class="subpanel">
-      <details open><summary>📌 B2U1 教材官方 New Words &amp; Phrases（共 42 条 · 与原书 P.7–9 1:1 严格对齐）</summary><div class="col-grid">
-  <div class="col-item"><strong>1. adversity</strong> <code>/ədˈvɜːsəti/</code> <em>n.</em> 逆境，不幸，厄运（in the face of adversity） <span class="quiz-tag">小测1单句</span></div>
-  <div class="col-item"><strong>2. aftermath</strong> <code>/ˈɑːftəmæθ/</code> <em>n.</em> 后果，余殃，余波（in the aftermath of） <span class="quiz-tag">小测1单句</span></div>
-  <div class="col-item"><strong>3. alleyway</strong> <code>/ˈæliwei/</code> <em>n.</em> 小巷，胡同</div>
-  <div class="col-item"><strong>4. altruism</strong> <code>/ˈæltruɪzəm/</code> <em>n.</em> 利他主义，无私</div>
-  <div class="col-item"><strong>5. anodyne</strong> <code>/ˈænəʊdaɪn/</code> <em>adj.</em> 不冒犯他人的，四平八稳的，平淡无奇的</div>
-  <div class="col-item"><strong>6. aspire</strong> <code>/əˈspaɪə/</code> <em>v.</em> 追求，渴望，有志于（aspire to） <span class="quiz-tag">小测1单句(考aspires)</span></div>
-  <div class="col-item"><strong>7. bliss</strong> <code>/blɪs/</code> <em>n.</em> 极乐，无上幸福，福佑，至福</div>
-  <div class="col-item"><strong>8. bona fide</strong> <code>/ˌbəʊnə ˈfaɪdi/</code> <em>adj.</em> 真正的，真实的，真诚的</div>
-  <div class="col-item"><strong>9. bromide</strong> <code>/ˈbrəʊmaɪd/</code> <em>n.</em> 意在使人消气却没有效果的话，陈词滥调</div>
-  <div class="col-item"><strong>10. dazed</strong> <code>/deɪzd/</code> <em>adj.</em> 茫然的，迷乱的，恍惚的 <span class="quiz-tag">小测1单句</span></div>
-  <div class="col-item"><strong>11. encompass</strong> <code>/ɪnˈkʌmpəs/</code> <em>v.</em> 覆盖，围住（文中 all-encompassing 包罗万象的）</div>
-  <div class="col-item"><strong>12. excruciating</strong> <code>/ɪkˈskruːʃieɪtɪŋ/</code> <em>adj.</em> 剧烈疼痛的，极其痛苦的</div>
-  <div class="col-item"><strong>13. gratifying</strong> <code>/ˈɡrætɪfaɪɪŋ/</code> <em>adj.</em> 令人高兴的，使人满足的 <span class="quiz-tag">小测1单句</span></div>
-  <div class="col-item"><strong>14. hallucinate</strong> <code>/həˈluːsɪneɪt/</code> <em>v.</em> 产生幻觉</div>
-  <div class="col-item"><strong>15. harrowing</strong> <code>/ˈhærəʊɪŋ/</code> <em>adj.</em> 折磨人的，可怕的，令人痛苦的</div>
-  <div class="col-item"><strong>16. ineffable</strong> <code>/ɪnˈefəbl/</code> <em>adj.</em> （好或美得）难以名状的，不可言喻的</div>
-  <div class="col-item"><strong>17. legacy</strong> <code>/ˈleɡəsi/</code> <em>n.</em> 遗留下来的状况，遗产（leave a legacy of） <span class="quiz-tag">小测1单句</span></div>
-  <div class="col-item"><strong>18. mind-blowing</strong> <code>/ˈmaɪndˌbləʊɪŋ/</code> <em>adj.</em> 令人极度兴奋（震惊）的，非常奇怪的</div>
-  <div class="col-item"><strong>19. neurological</strong> <code>/ˌnjʊərəˈlɒdʒɪkəl/</code> <em>adj.</em> 神经的，神经系统的</div>
-  <div class="col-item"><strong>20. nostalgia</strong> <code>/nɒˈstældʒə/</code> <em>n.</em> 对往昔事物的留恋，怀旧情绪（nostalgia for） <span class="quiz-tag">小测1单句</span></div>
-  <div class="col-item"><strong>21. ordeal</strong> <code>/ɔːˈdiːl/</code> <em>n.</em> 可怕的经历，痛苦的折磨</div>
-  <div class="col-item"><strong>22. paramount</strong> <code>/ˈpærəmaʊnt/</code> <em>adj.</em> 至高无上的，最重要的（of paramount importance） <span class="quiz-tag">小测1单句</span></div>
-  <div class="col-item"><strong>23. province</strong> <code>/ˈprɒvɪns/</code> <em>n.</em>（知识、研究的）范围、领域，职责范围</div>
-  <div class="col-item"><strong>24. preoccupied</strong> <code>/priːˈɒkjʊpaɪd/</code> <em>adj.</em> 全神贯注的，入神的（preoccupied with） <span class="quiz-tag">小测1单句</span></div>
-  <div class="col-item"><strong>25. refrain</strong> <code>/rɪˈfreɪn/</code> <em>n.</em>【正式】一再重复的话（想法）</div>
-  <div class="col-item"><strong>26. rheumatoid arthritis</strong> <code>/ˈruːmətɔɪd ɑːˈθraɪtɪs/</code> <em>n.</em> 类风湿性关节炎</div>
-  <div class="col-item"><strong>27. shrivel</strong> <code>/ˈʃrɪvl/</code> <em>v.</em>（使）皱缩，（使）干枯，（使）干瘪</div>
-  <div class="col-item"><strong>28. steroid</strong> <code>/ˈstɪərəɪd/</code> <em>n.</em> 类固醇，甾族化合物</div>
-  <div class="col-item"><strong>29. tranquil</strong> <code>/ˈtræŋkwɪl/</code> <em>adj.</em> 平静的，宁静的，安谧的 <span class="quiz-tag">小测1单句</span></div>
-  <div class="col-item"><strong>30. trauma</strong> <code>/ˈtrɔːmə/</code> <em>n.</em> 痛苦的经历，精神创伤</div>
-  <div class="col-item"><strong>31. traumatic</strong> <code>/trɔːˈmætɪk/</code> <em>adj.</em>（经历）痛苦难忘的，造成精神创伤的（post-traumatic）</div>
-  <div class="col-item"><strong>32. tribulation</strong> <code>/ˌtrɪbjʊˈleɪʃən/</code> <em>n.</em> 苦难，艰难（常用复数 tribulations）</div>
-  <div class="col-item"><strong>33. ultramarathoner</strong> <code>/ˌʌltrəˈmærəθənə/</code> <em>n.</em> 超级马拉松运动员</div>
-  <div class="col-item"><strong>34. vomit</strong> <code>/ˈvɒmɪt/</code> <em>v.</em> 呕吐，呕出，吐出</div>
-  <div class="col-item"><strong>35. wimp</strong> <code>/wɪmp/</code> <em>n.</em> 懦弱无用的人</div>
-  <div class="col-item"><strong>36. (be) on the rocks 【短语】</strong> <em>phr.</em> 困难重重，濒临失败（marriage is on the rocks）</div>
-  <div class="col-item"><strong>37. cancel out 【短语】</strong> <em>phr.</em> 抵消（cancel out profits/pain）</div>
-  <div class="col-item"><strong>38. come to terms with 【短语】</strong> <em>phr.</em> 妥协，接受（come to terms with grief/new reality）</div>
-  <div class="col-item"><strong>39. for the better 【短语】</strong> <em>phr.</em> 好转（take a turn for the better）</div>
-  <div class="col-item"><strong>40. in line with 【短语】</strong> <em>phr.</em> 与……一致（符合）（in line with inflation/priorities）</div>
-  <div class="col-item"><strong>41. in the wake of sth. 【短语】</strong> <em>phr.</em>（尤指不好的事）紧随……而来，作为……的后果</div>
-  <div class="col-item"><strong>42. keep ... in check 【短语】</strong> <em>phr.</em> 控制某人（物）（keep emotions/arthritis in check）</div>
+      <details open><summary>📌 B2U1 教材官方 New Words &amp; Phrases（共 42 条 · 与原书 P.7–9 1:1 严格对齐）</summary><div class="vocab-sort-bar"><span style="font-size:12px;color:var(--muted);">排序方式：</span><button type="button" class="vs-btn active" data-mode="alpha" onclick="setVocabOrder('alpha')">🔤 字母顺序</button><button type="button" class="vs-btn" data-mode="text" onclick="setVocabOrder('text')">📖 文章顺序（按段落）</button></div>
+<div class="col-grid vocab-sortable">
+  <div class="col-item" data-alpha="1" data-pos="840" data-head="adversity"><strong><span class="v-idx">1.</span> adversity</strong><span class="para-ref">P2</span> <code>/ədˈvɜːsəti/</code> <em>n.</em> 逆境，不幸，厄运（in the face of adversity） <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item" data-alpha="2" data-pos="5022" data-head="aftermath"><strong><span class="v-idx">2.</span> aftermath</strong><span class="para-ref">P11</span> <code>/ˈɑːftəmæθ/</code> <em>n.</em> 后果，余殃，余波（in the aftermath of） <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item" data-alpha="3" data-pos="102" data-head="alleyway"><strong><span class="v-idx">3.</span> alleyway</strong><span class="para-ref">P1</span> <code>/ˈæliwei/</code> <em>n.</em> 小巷，胡同</div>
+  <div class="col-item" data-alpha="4" data-pos="2637" data-head="altruism"><strong><span class="v-idx">4.</span> altruism</strong><span class="para-ref">P6</span> <code>/ˈæltruɪzəm/</code> <em>n.</em> 利他主义，无私</div>
+  <div class="col-item" data-alpha="5" data-pos="1705" data-head="anodyne"><strong><span class="v-idx">5.</span> anodyne</strong><span class="para-ref">P5</span> <code>/ˈænəʊdaɪn/</code> <em>adj.</em> 不冒犯他人的，四平八稳的，平淡无奇的</div>
+  <div class="col-item" data-alpha="6" data-pos="1927" data-head="aspire"><strong><span class="v-idx">6.</span> aspire</strong><span class="para-ref">P5</span> <code>/əˈspaɪə/</code> <em>v.</em> 追求，渴望，有志于（aspire to） <span class="quiz-tag">小测1单句(考aspires)</span></div>
+  <div class="col-item" data-alpha="7" data-pos="1627" data-head="bliss"><strong><span class="v-idx">7.</span> bliss</strong><span class="para-ref">P4</span> <code>/blɪs/</code> <em>n.</em> 极乐，无上幸福，福佑，至福</div>
+  <div class="col-item" data-alpha="8" data-pos="487" data-head="bona fide"><strong><span class="v-idx">8.</span> bona fide</strong><span class="para-ref">P2</span> <code>/ˌbəʊnə ˈfaɪdi/</code> <em>adj.</em> 真正的，真实的，真诚的</div>
+  <div class="col-item" data-alpha="9" data-pos="1124" data-head="bromide"><strong><span class="v-idx">9.</span> bromide</strong><span class="para-ref">P3</span> <code>/ˈbrəʊmaɪd/</code> <em>n.</em> 意在使人消气却没有效果的话，陈词滥调</div>
+  <div class="col-item" data-alpha="10" data-pos="4987" data-head="dazed"><strong><span class="v-idx">10.</span> dazed</strong><span class="para-ref">P11</span> <code>/deɪzd/</code> <em>adj.</em> 茫然的，迷乱的，恍惚的 <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item" data-alpha="11" data-pos="4041" data-head="encompass"><strong><span class="v-idx">11.</span> encompass</strong><span class="para-ref">P9</span> <code>/ɪnˈkʌmpəs/</code> <em>v.</em> 覆盖，围住（文中 all-encompassing 包罗万象的）</div>
+  <div class="col-item" data-alpha="12" data-pos="3365" data-head="excruciating"><strong><span class="v-idx">12.</span> excruciating</strong><span class="para-ref">P7</span> <code>/ɪkˈskruːʃieɪtɪŋ/</code> <em>adj.</em> 剧烈疼痛的，极其痛苦的</div>
+  <div class="col-item" data-alpha="13" data-pos="5352" data-head="gratifying"><strong><span class="v-idx">13.</span> gratifying</strong><span class="para-ref">P11</span> <code>/ˈɡrætɪfaɪɪŋ/</code> <em>adj.</em> 令人高兴的，使人满足的 <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item" data-alpha="14" data-pos="7504" data-head="hallucinate"><strong><span class="v-idx">14.</span> hallucinate</strong><span class="para-ref">P16</span> <code>/həˈluːsɪneɪt/</code> <em>v.</em> 产生幻觉</div>
+  <div class="col-item" data-alpha="15" data-pos="202" data-head="harrowing"><strong><span class="v-idx">15.</span> harrowing</strong><span class="para-ref">P1</span> <code>/ˈhærəʊɪŋ/</code> <em>adj.</em> 折磨人的，可怕的，令人痛苦的</div>
+  <div class="col-item" data-alpha="16" data-pos="1873" data-head="ineffable"><strong><span class="v-idx">16.</span> ineffable</strong><span class="para-ref">P5</span> <code>/ɪnˈefəbl/</code> <em>adj.</em> （好或美得）难以名状的，不可言喻的</div>
+  <div class="col-item" data-alpha="17" data-pos="8293" data-head="legacy"><strong><span class="v-idx">17.</span> legacy</strong><span class="para-ref">P17</span> <code>/ˈleɡəsi/</code> <em>n.</em> 遗留下来的状况，遗产（leave a legacy of） <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item" data-alpha="18" data-pos="4609" data-head="mind-blowing"><strong><span class="v-idx">18.</span> mind-blowing</strong><span class="para-ref">P11</span> <code>/ˈmaɪndˌbləʊɪŋ/</code> <em>adj.</em> 令人极度兴奋（震惊）的，非常奇怪的</div>
+  <div class="col-item" data-alpha="19" data-pos="3284" data-head="neurological"><strong><span class="v-idx">19.</span> neurological</strong><span class="para-ref">P7</span> <code>/ˌnjʊərəˈlɒdʒɪkəl/</code> <em>adj.</em> 神经的，神经系统的</div>
+  <div class="col-item" data-alpha="20" data-pos="2459" data-head="nostalgia"><strong><span class="v-idx">20.</span> nostalgia</strong><span class="para-ref">P6</span> <code>/nɒˈstældʒə/</code> <em>n.</em> 对往昔事物的留恋，怀旧情绪（nostalgia for） <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item" data-alpha="21" data-pos="212" data-head="ordeal"><strong><span class="v-idx">21.</span> ordeal</strong><span class="para-ref">P1</span> <code>/ɔːˈdiːl/</code> <em>n.</em> 可怕的经历，痛苦的折磨</div>
+  <div class="col-item" data-alpha="22" data-pos="6545" data-head="paramount"><strong><span class="v-idx">22.</span> paramount</strong><span class="para-ref">P14</span> <code>/ˈpærəmaʊnt/</code> <em>adj.</em> 至高无上的，最重要的（of paramount importance） <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item" data-alpha="23" data-pos="996" data-head="province"><strong><span class="v-idx">23.</span> province</strong><span class="para-ref">P3</span> <code>/ˈprɒvɪns/</code> <em>n.</em>（知识、研究的）范围、领域，职责范围</div>
+  <div class="col-item" data-alpha="24" data-pos="5043" data-head="preoccupied"><strong><span class="v-idx">24.</span> preoccupied</strong><span class="para-ref">P11</span> <code>/priːˈɒkjʊpaɪd/</code> <em>adj.</em> 全神贯注的，入神的（preoccupied with） <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item" data-alpha="25" data-pos="266" data-head="refrain"><strong><span class="v-idx">25.</span> refrain</strong><span class="para-ref">P1</span> <code>/rɪˈfreɪn/</code> <em>n.</em>【正式】一再重复的话（想法）</div>
+  <div class="col-item" data-alpha="26" data-pos="3488" data-head="rheumatoid arthritis"><strong><span class="v-idx">26.</span> rheumatoid arthritis</strong><span class="para-ref">P8</span> <code>/ˈruːmətɔɪd ɑːˈθraɪtɪs/</code> <em>n.</em> 类风湿性关节炎</div>
+  <div class="col-item" data-alpha="27" data-pos="1603" data-head="shrivel"><strong><span class="v-idx">27.</span> shrivel</strong><span class="para-ref">P4</span> <code>/ˈʃrɪvl/</code> <em>v.</em>（使）皱缩，（使）干枯，（使）干瘪</div>
+  <div class="col-item" data-alpha="28" data-pos="4399" data-head="steroid"><strong><span class="v-idx">28.</span> steroid</strong><span class="para-ref">P10</span> <code>/ˈstɪərəɪd/</code> <em>n.</em> 类固醇，甾族化合物</div>
+  <div class="col-item" data-alpha="29" data-pos="2861" data-head="tranquil"><strong><span class="v-idx">29.</span> tranquil</strong><span class="para-ref">P6</span> <code>/ˈtræŋkwɪl/</code> <em>adj.</em> 平静的，宁静的，安谧的 <span class="quiz-tag">小测1单句</span></div>
+  <div class="col-item" data-alpha="30" data-pos="7328" data-head="trauma"><strong><span class="v-idx">30.</span> trauma</strong><span class="para-ref">P16</span> <code>/ˈtrɔːmə/</code> <em>n.</em> 痛苦的经历，精神创伤</div>
+  <div class="col-item" data-alpha="31" data-pos="1033" data-head="traumatic"><strong><span class="v-idx">31.</span> traumatic</strong><span class="para-ref">P3</span> <code>/trɔːˈmætɪk/</code> <em>adj.</em>（经历）痛苦难忘的，造成精神创伤的（post-traumatic）</div>
+  <div class="col-item" data-alpha="32" data-pos="438" data-head="tribulation"><strong><span class="v-idx">32.</span> tribulation</strong><span class="para-ref">P2</span> <code>/ˌtrɪbjʊˈleɪʃən/</code> <em>n.</em> 苦难，艰难（常用复数 tribulations）</div>
+  <div class="col-item" data-alpha="33" data-pos="7409" data-head="ultramarathoner"><strong><span class="v-idx">33.</span> ultramarathoner</strong><span class="para-ref">P16</span> <code>/ˌʌltrəˈmærəθənə/</code> <em>n.</em> 超级马拉松运动员</div>
+  <div class="col-item" data-alpha="34" data-pos="7491" data-head="vomit"><strong><span class="v-idx">34.</span> vomit</strong><span class="para-ref">P16</span> <code>/ˈvɒmɪt/</code> <em>v.</em> 呕吐，呕出，吐出</div>
+  <div class="col-item" data-alpha="35" data-pos="3458" data-head="wimp"><strong><span class="v-idx">35.</span> wimp</strong><span class="para-ref">P8</span> <code>/wɪmp/</code> <em>n.</em> 懦弱无用的人</div>
+  <div class="col-item" data-alpha="36" data-pos="8023" data-head="(be) on the rocks 【短语】"><strong><span class="v-idx">36.</span> (be) on the rocks 【短语】</strong><span class="para-ref">P17</span> <em>phr.</em> 困难重重，濒临失败（marriage is on the rocks）</div>
+  <div class="col-item" data-alpha="37" data-pos="8418" data-head="cancel out 【短语】"><strong><span class="v-idx">37.</span> cancel out 【短语】</strong><span class="para-ref">P18</span> <em>phr.</em> 抵消（cancel out profits/pain）</div>
+  <div class="col-item" data-alpha="38" data-pos="5827" data-head="come to terms with 【短语】"><strong><span class="v-idx">38.</span> come to terms with 【短语】</strong><span class="para-ref">P13</span> <em>phr.</em> 妥协，接受（come to terms with grief/new reality）</div>
+  <div class="col-item" data-alpha="39" data-pos="243" data-head="for the better 【短语】"><strong><span class="v-idx">39.</span> for the better 【短语】</strong><span class="para-ref">P1</span> <em>phr.</em> 好转（take a turn for the better）</div>
+  <div class="col-item" data-alpha="40" data-pos="6607" data-head="in line with 【短语】"><strong><span class="v-idx">40.</span> in line with 【短语】</strong><span class="para-ref">P14</span> <em>phr.</em> 与……一致（符合）（in line with inflation/priorities）</div>
+  <div class="col-item" data-alpha="41" data-pos="1249" data-head="in the wake of sth. 【短语】"><strong><span class="v-idx">41.</span> in the wake of sth. 【短语】</strong><span class="para-ref">P3</span> <em>phr.</em>（尤指不好的事）紧随……而来，作为……的后果</div>
+  <div class="col-item" data-alpha="42" data-pos="3142" data-head="keep ... in check 【短语】"><strong><span class="v-idx">42.</span> keep ... in check 【短语】</strong><span class="para-ref">P7</span> <em>phr.</em> 控制某人（物）（keep emotions/arthritis in check）</div>
 </div></details>
       <div class="para-card sum-card">
   <div class="para-header"><span class="sum-badge">英文浓缩版</span><span class="main-idea">~100词速览全文 · The Hidden Side of Happiness</span></div>
@@ -1486,49 +1506,50 @@
     </div>
 
     <div id="sub-rf-b2u4" class="subpanel">
-      <details open><summary>📌 B2U4 教材官方 New Words &amp; Phrases（共 42 条 · 与原书 P.100–102 1:1 严格对齐）</summary><div class="col-grid">
-  <div class="col-item"><strong>1. anecdote</strong> <code>/ˈænɪkdəʊt/</code> <em>n.</em> 趣闻，轶事</div>
-  <div class="col-item"><strong>2. auditory</strong> <code>/ˈɔːdɪtəri/</code> <em>adj.</em> 听觉的（visual and auditory stimuli）</div>
-  <div class="col-item"><strong>3. boon</strong> <code>/buːn/</code> <em>n.</em> 裨益，恩物，有用之物（an enormous boon to）</div>
-  <div class="col-item"><strong>4. circuitry</strong> <code>/ˈsɜːkɪtri/</code> <em>n.</em> 电路系统（文中 neural circuitry 神经回路）</div>
-  <div class="col-item"><strong>5. conduit</strong> <code>/ˈkɒndɪt/</code> <em>n.</em> 渠道，通道（a conduit for）</div>
-  <div class="col-item"><strong>6. consortium</strong> <code>/kənˈsɔːtjəm/</code> <em>n.</em> 财团，联合企业，联盟</div>
-  <div class="col-item"><strong>7. curtail</strong> <code>/kɜːˈteɪl/</code> <em>v.</em> 缩减，削减，减少（curtail writing/powers）</div>
-  <div class="col-item"><strong>8. decoder</strong> <code>/ˌdiːˈkəʊdə(r)/</code> <em>n.</em> 解码器（mere decoders of information）</div>
-  <div class="col-item"><strong>9. disengaged</strong> <code>/ˌdɪsɪnˈɡeɪdʒd/</code> <em>adj.</em> 自由的，未约束的，空闲的，脱离的</div>
-  <div class="col-item"><strong>10. duly</strong> <code>/ˈdjuːli/</code> <em>adv.</em> 适当地，恰当地，应当的（duly applauded）</div>
-  <div class="col-item"><strong>11. etch</strong> <code>/etʃ/</code> <em>v.</em> 蚀刻，凿刻（etched into our genes）</div>
-  <div class="col-item"><strong>12. fidgety</strong> <code>/ˈfɪdʒɪti/</code> <em>adj.</em> 烦躁的，坐立不安的</div>
-  <div class="col-item"><strong>13. footnote</strong> <code>/ˈfʊtnəʊt/</code> <em>n.</em>（书里的）脚注</div>
-  <div class="col-item"><strong>14. forage</strong> <code>/ˈfɒrɪdʒ/</code> <em>v.</em> 四处搜寻（forage for food / in info-thickets）</div>
-  <div class="col-item"><strong>15. godsend</strong> <code>/ˈɡɒdsend/</code> <em>n.</em> 天赐之物，及时雨（a godsend to）</div>
-  <div class="col-item"><strong>16. hyperlink</strong> <code>/ˈhaɪpəlɪŋk/</code> <em>n.</em> 超（文本）链接</div>
-  <div class="col-item"><strong>17. ideogram</strong> <code>/ˈɪdiəʊɡræm/</code> <em>n.</em> 表意文字（如汉字），表意符号</div>
-  <div class="col-item"><strong>18. longish</strong> <code>/ˈlɒŋɪʃ/</code> <em>adj.</em> 略长的，相当长的</div>
-  <div class="col-item"><strong>19. neural</strong> <code>/ˈnjʊərəl/</code> <em>adj.</em> 神经的，神经系统的（neural circuitry）</div>
-  <div class="col-item"><strong>20. pithy</strong> <code>/ˈpɪθi/</code> <em>adj.</em>（评论/谚语/忠告等）精辟的（pithy quote）</div>
-  <div class="col-item"><strong>21. remap</strong> <code>/riːˈmæp/</code> <em>v.</em> 重新绘制……的地图，重新筹划</div>
-  <div class="col-item"><strong>22. staccato</strong> <code>/stəˈkɑːtəʊ/</code> <em>adj.</em> 断音的，断奏的，断断续续的，不连贯的</div>
-  <div class="col-item"><strong>23. telltale</strong> <code>/ˈtelteɪl/</code> <em>adj.</em> 暴露真相的（telltale fact）</div>
-  <div class="col-item"><strong>24. terse</strong> <code>/tɜːs/</code> <em>adj.</em>（回答、电文等）简短的（常表示厌烦等）</div>
-  <div class="col-item"><strong>25. thicket</strong> <code>/ˈθɪkɪt/</code> <em>n.</em> 灌木丛，小树丛（info-thickets 信息丛林）</div>
-  <div class="col-item"><strong>26. thread</strong> <code>/θred/</code> <em>n.</em> 思路，头绪，贯穿的主线（lose the thread）</div>
-  <div class="col-item"><strong>27. tinker</strong> <code>/ˈtɪŋkə(r)/</code> <em>v.</em>（随便马虎地）修理，修补，摆弄（tinker with）</div>
-  <div class="col-item"><strong>28. voracious</strong> <code>/vɒˈreɪʃəs/</code> <em>adj.</em> 贪吃的，食量大的（voracious book reader）</div>
-  <div class="col-item"><strong>29. wayward</strong> <code>/ˈweɪwəd/</code> <em>adj.</em> 倔强的，任性的，反复无常的</div>
-  <div class="col-item"><strong>30. (as) likely as not 【短语】</strong> <em>phr.</em> 很可能</div>
-  <div class="col-item"><strong>31. be/get caught up in sth. 【短语】</strong> <em>phr.</em> 陷入（get caught up in the narrative）</div>
-  <div class="col-item"><strong>32. bring on 【短语】</strong> <em>phr.</em> 引起，招来，惹来（bring on headaches）</div>
-  <div class="col-item"><strong>33. chip away at 【短语】</strong> <em>phr.</em>（逐步）削弱，破坏（chip away at concentration）</div>
-  <div class="col-item"><strong>34. elaborate on 【短语】</strong> <em>phr.</em> 详细说明，阐述（elaborate on comments/reasons）</div>
-  <div class="col-item"><strong>35. immerse oneself in 【短语】</strong> <em>phr.</em> 潜心于，专心于（immerse oneself in work/a book）</div>
-  <div class="col-item"><strong>36. liken ... to ... 【短语】</strong> <em>phr.</em> 把……比作（be likened to）</div>
-  <div class="col-item"><strong>37. not to mention 【短语】</strong> <em>phr.</em> 更不必说</div>
-  <div class="col-item"><strong>38. scuba diver 【短语】</strong> <em>n.</em> 深水潜水员</div>
-  <div class="col-item"><strong>39. sea change 【短语】</strong> <em>n.</em> 巨变（a sea change in public attitudes）</div>
-  <div class="col-item"><strong>40. speculate on/about 【短语】</strong> <em>phr.</em> 猜测，推测</div>
-  <div class="col-item"><strong>41. take to 【短语】</strong> <em>phr.</em> 喜欢上……，对……产生好感，养成习惯</div>
-  <div class="col-item"><strong>42. zip through/past/along 【短语】</strong> <em>phr.</em> 飞速地做某事（到某地）</div>
+      <details open><summary>📌 B2U4 教材官方 New Words &amp; Phrases（共 42 条 · 与原书 P.100–102 1:1 严格对齐）</summary><div class="vocab-sort-bar"><span style="font-size:12px;color:var(--muted);">排序方式：</span><button type="button" class="vs-btn active" data-mode="alpha" onclick="setVocabOrder('alpha')">🔤 字母顺序</button><button type="button" class="vs-btn" data-mode="text" onclick="setVocabOrder('text')">📖 文章顺序（按段落）</button></div>
+<div class="col-grid vocab-sortable">
+  <div class="col-item" data-alpha="1" data-pos="4141" data-head="anecdote"><strong><span class="v-idx">1.</span> anecdote</strong><span class="para-ref">P6</span> <code>/ˈænɪkdəʊt/</code> <em>n.</em> 趣闻，轶事</div>
+  <div class="col-item" data-alpha="2" data-pos="7109" data-head="auditory"><strong><span class="v-idx">2.</span> auditory</strong><span class="para-ref">P8</span> <code>/ˈɔːdɪtəri/</code> <em>adj.</em> 听觉的（visual and auditory stimuli）</div>
+  <div class="col-item" data-alpha="3" data-pos="2069" data-head="boon"><strong><span class="v-idx">3.</span> boon</strong><span class="para-ref">P3</span> <code>/buːn/</code> <em>n.</em> 裨益，恩物，有用之物（an enormous boon to）</div>
+  <div class="col-item" data-alpha="4" data-pos="139" data-head="circuitry"><strong><span class="v-idx">4.</span> circuitry</strong><span class="para-ref">P1</span> <code>/ˈsɜːkɪtri/</code> <em>n.</em> 电路系统（文中 neural circuitry 神经回路）</div>
+  <div class="col-item" data-alpha="5" data-pos="1728" data-head="conduit"><strong><span class="v-idx">5.</span> conduit</strong><span class="para-ref">P3</span> <code>/ˈkɒndɪt/</code> <em>n.</em> 渠道，通道（a conduit for）</div>
+  <div class="col-item" data-alpha="6" data-pos="4744" data-head="consortium"><strong><span class="v-idx">6.</span> consortium</strong><span class="para-ref">P6</span> <code>/kənˈsɔːtjəm/</code> <em>n.</em> 财团，联合企业，联盟</div>
+  <div class="col-item" data-alpha="7" data-pos="7496" data-head="curtail"><strong><span class="v-idx">7.</span> curtail</strong><span class="para-ref">P9</span> <code>/kɜːˈteɪl/</code> <em>v.</em> 缩减，削减，减少（curtail writing/powers）</div>
+  <div class="col-item" data-alpha="8" data-pos="6155" data-head="decoder"><strong><span class="v-idx">8.</span> decoder</strong><span class="para-ref">P7</span> <code>/ˌdiːˈkəʊdə(r)/</code> <em>n.</em> 解码器（mere decoders of information）</div>
+  <div class="col-item" data-alpha="9" data-pos="6319" data-head="disengaged"><strong><span class="v-idx">9.</span> disengaged</strong><span class="para-ref">P7</span> <code>/ˌdɪsɪnˈɡeɪdʒd/</code> <em>adj.</em> 自由的，未约束的，空闲的，脱离的</div>
+  <div class="col-item" data-alpha="10" data-pos="1956" data-head="duly"><strong><span class="v-idx">10.</span> duly</strong><span class="para-ref">P3</span> <code>/ˈdjuːli/</code> <em>adv.</em> 适当地，恰当地，应当的（duly applauded）</div>
+  <div class="col-item" data-alpha="11" data-pos="6411" data-head="etch"><strong><span class="v-idx">11.</span> etch</strong><span class="para-ref">P8</span> <code>/etʃ/</code> <em>v.</em> 蚀刻，凿刻（etched into our genes）</div>
+  <div class="col-item" data-alpha="12" data-pos="634" data-head="fidgety"><strong><span class="v-idx">12.</span> fidgety</strong><span class="para-ref">P1</span> <code>/ˈfɪdʒɪti/</code> <em>adj.</em> 烦躁的，坐立不安的</div>
+  <div class="col-item" data-alpha="13" data-pos="1534" data-head="footnote"><strong><span class="v-idx">13.</span> footnote</strong><span class="para-ref">P2</span> <code>/ˈfʊtnəʊt/</code> <em>n.</em>（书里的）脚注</div>
+  <div class="col-item" data-alpha="14" data-pos="1346" data-head="forage"><strong><span class="v-idx">14.</span> forage</strong><span class="para-ref">P2</span> <code>/ˈfɒrɪdʒ/</code> <em>v.</em> 四处搜寻（forage for food / in info-thickets）</div>
+  <div class="col-item" data-alpha="15" data-pos="1041" data-head="godsend"><strong><span class="v-idx">15.</span> godsend</strong><span class="para-ref">P2</span> <code>/ˈɡɒdsend/</code> <em>n.</em> 天赐之物，及时雨（a godsend to）</div>
+  <div class="col-item" data-alpha="16" data-pos="1220" data-head="hyperlink"><strong><span class="v-idx">16.</span> hyperlink</strong><span class="para-ref">P2</span> <code>/ˈhaɪpəlɪŋk/</code> <em>n.</em> 超（文本）链接</div>
+  <div class="col-item" data-alpha="17" data-pos="6764" data-head="ideogram"><strong><span class="v-idx">17.</span> ideogram</strong><span class="para-ref">P8</span> <code>/ˈɪdiəʊɡræm/</code> <em>n.</em> 表意文字（如汉字），表意符号</div>
+  <div class="col-item" data-alpha="18" data-pos="3586" data-head="longish"><strong><span class="v-idx">18.</span> longish</strong><span class="para-ref">P5</span> <code>/ˈlɒŋɪʃ/</code> <em>adj.</em> 略长的，相当长的</div>
+  <div class="col-item" data-alpha="19" data-pos="132" data-head="neural"><strong><span class="v-idx">19.</span> neural</strong><span class="para-ref">P1</span> <code>/ˈnjʊərəl/</code> <em>adj.</em> 神经的，神经系统的（neural circuitry）</div>
+  <div class="col-item" data-alpha="20" data-pos="1267" data-head="pithy"><strong><span class="v-idx">20.</span> pithy</strong><span class="para-ref">P2</span> <code>/ˈpɪθi/</code> <em>adj.</em>（评论/谚语/忠告等）精辟的（pithy quote）</div>
+  <div class="col-item" data-alpha="21" data-pos="118" data-head="remap"><strong><span class="v-idx">21.</span> remap</strong><span class="para-ref">P1</span> <code>/riːˈmæp/</code> <em>v.</em> 重新绘制……的地图，重新筹划</div>
+  <div class="col-item" data-alpha="22" data-pos="3860" data-head="staccato"><strong><span class="v-idx">22.</span> staccato</strong><span class="para-ref">P5</span> <code>/stəˈkɑːtəʊ/</code> <em>adj.</em> 断音的，断奏的，断断续续的，不连贯的</div>
+  <div class="col-item" data-alpha="23" data-pos="1250" data-head="telltale"><strong><span class="v-idx">23.</span> telltale</strong><span class="para-ref">P2</span> <code>/ˈtelteɪl/</code> <em>adj.</em> 暴露真相的（telltale fact）</div>
+  <div class="col-item" data-alpha="24" data-pos="7936" data-head="terse"><strong><span class="v-idx">24.</span> terse</strong><span class="para-ref">P10</span> <code>/tɜːs/</code> <em>adj.</em>（回答、电文等）简短的（常表示厌烦等）</div>
+  <div class="col-item" data-alpha="25" data-pos="1374" data-head="thicket"><strong><span class="v-idx">25.</span> thicket</strong><span class="para-ref">P2</span> <code>/ˈθɪkɪt/</code> <em>n.</em> 灌木丛，小树丛（info-thickets 信息丛林）</div>
+  <div class="col-item" data-alpha="26" data-pos="653" data-head="thread"><strong><span class="v-idx">26.</span> thread</strong><span class="para-ref">P1</span> <code>/θred/</code> <em>n.</em> 思路，头绪，贯穿的主线（lose the thread）</div>
+  <div class="col-item" data-alpha="27" data-pos="93" data-head="tinker"><strong><span class="v-idx">27.</span> tinker</strong><span class="para-ref">P1</span> <code>/ˈtɪŋkə(r)/</code> <em>v.</em>（随便马虎地）修理，修补，摆弄（tinker with）</div>
+  <div class="col-item" data-alpha="28" data-pos="3133" data-head="voracious"><strong><span class="v-idx">28.</span> voracious</strong><span class="para-ref">P4</span> <code>/vɒˈreɪʃəs/</code> <em>adj.</em> 贪吃的，食量大的（voracious book reader）</div>
+  <div class="col-item" data-alpha="29" data-pos="738" data-head="wayward"><strong><span class="v-idx">29.</span> wayward</strong><span class="para-ref">P1</span> <code>/ˈweɪwəd/</code> <em>adj.</em> 倔强的，任性的，反复无常的</div>
+  <div class="col-item" data-alpha="30" data-pos="1323" data-head="(as) likely as not 【短语】"><strong><span class="v-idx">30.</span> (as) likely as not 【短语】</strong><span class="para-ref">P2</span> <em>phr.</em> 很可能</div>
+  <div class="col-item" data-alpha="31" data-pos="407" data-head="be/get caught up in sth. 【短语】"><strong><span class="v-idx">31.</span> be/get caught up in sth. 【短语】</strong><span class="para-ref">P1</span> <em>phr.</em> 陷入（get caught up in the narrative）</div>
+  <div class="col-item" data-alpha="32" data-pos="7442" data-head="bring on 【短语】"><strong><span class="v-idx">32.</span> bring on 【短语】</strong><span class="para-ref">P9</span> <em>phr.</em> 引起，招来，惹来（bring on headaches）</div>
+  <div class="col-item" data-alpha="33" data-pos="2353" data-head="chip away at 【短语】"><strong><span class="v-idx">33.</span> chip away at 【短语】</strong><span class="para-ref">P3</span> <em>phr.</em>（逐步）削弱，破坏（chip away at concentration）</div>
+  <div class="col-item" data-alpha="34" data-pos="3757" data-head="elaborate on 【短语】"><strong><span class="v-idx">34.</span> elaborate on 【短语】</strong><span class="para-ref">P5</span> <em>phr.</em> 详细说明，阐述（elaborate on comments/reasons）</div>
+  <div class="col-item" data-alpha="35" data-pos="324" data-head="immerse oneself in 【短语】"><strong><span class="v-idx">35.</span> immerse oneself in 【短语】</strong><span class="para-ref">P1</span> <em>phr.</em> 潜心于，专心于（immerse oneself in work/a book）</div>
+  <div class="col-item" data-alpha="36" data-pos="1573" data-head="liken ... to ... 【短语】"><strong><span class="v-idx">36.</span> liken ... to ... 【短语】</strong><span class="para-ref">P2</span> <em>phr.</em> 把……比作（be likened to）</div>
+  <div class="col-item" data-alpha="37" data-pos="5300" data-head="not to mention 【短语】"><strong><span class="v-idx">37.</span> not to mention 【短语】</strong><span class="para-ref">P7</span> <em>phr.</em> 更不必说</div>
+  <div class="col-item" data-alpha="38" data-pos="2548" data-head="scuba diver 【短语】"><strong><span class="v-idx">38.</span> scuba diver 【短语】</strong><span class="para-ref">P3</span> <em>n.</em> 深水潜水员</div>
+  <div class="col-item" data-alpha="39" data-pos="4492" data-head="sea change 【短语】"><strong><span class="v-idx">39.</span> sea change 【短语】</strong><span class="para-ref">P6</span> <em>n.</em> 巨变（a sea change in public attitudes）</div>
+  <div class="col-item" data-alpha="40" data-pos="3187" data-head="speculate on/about 【短语】"><strong><span class="v-idx">40.</span> speculate on/about 【短语】</strong><span class="para-ref">P4</span> <em>phr.</em> 猜测，推测</div>
+  <div class="col-item" data-alpha="41" data-pos="8038" data-head="take to 【短语】"><strong><span class="v-idx">41.</span> take to 【短语】</strong><span class="para-ref">P10</span> <em>phr.</em> 喜欢上……，对……产生好感，养成习惯</div>
+  <div class="col-item" data-alpha="42" data-pos="2587" data-head="zip through/past/along 【短语】"><strong><span class="v-idx">42.</span> zip through/past/along 【短语】</strong><span class="para-ref">P3</span> <em>phr.</em> 飞速地做某事（到某地）</div>
 </div></details>
       <div class="para-card sum-card">
   <div class="para-header"><span class="sum-badge">英文浓缩版</span><span class="main-idea">~95词速览全文 · Is Google Making Us Stupid?</span></div>
@@ -3591,6 +3612,34 @@ function revealBankedSet() {
   fb.innerHTML = '<strong>逐空答案与解析：</strong><br>' + notes.join('<br>');
   fb.style.display = 'block';
 }
+
+function setVocabOrder(mode) {
+  document.querySelectorAll('.vocab-sortable').forEach(grid => {
+    const items = Array.from(grid.querySelectorAll('.col-item'));
+    items.sort((a, b) => {
+      if (mode === 'text') {
+        const pa = parseInt(a.dataset.pos || '0', 10);
+        const pb = parseInt(b.dataset.pos || '0', 10);
+        if (pa !== pb) return pa - pb;
+      }
+      return parseInt(a.dataset.alpha || '0', 10) - parseInt(b.dataset.alpha || '0', 10);
+    });
+    items.forEach((el, idx) => {
+      const num = el.querySelector('.v-idx');
+      if (num) num.textContent = (idx + 1) + '.';
+      grid.appendChild(el);
+    });
+  });
+  document.querySelectorAll('.vs-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  try { localStorage.setItem('ge_vocab_order', mode); } catch(e) {}
+}
+
+try {
+  const savedOrder = localStorage.getItem('ge_vocab_order');
+  if (savedOrder === 'text' || savedOrder === 'alpha') setVocabOrder(savedOrder);
+} catch(e) {}
 
 initPracticePills();
 renderSentenceSet(0);
