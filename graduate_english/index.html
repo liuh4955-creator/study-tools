@@ -160,11 +160,13 @@
   }
   .para-num { font-weight: 800; color: var(--accent); font-size: 12.5px; white-space: nowrap; }
   .en-gist {
-    background: #f5f7ff; border-left: 3px solid #6366f1;
-    padding: 5px 9px; border-radius: 0 6px 6px 0; margin: 2px 0 7px 0;
+    display: none;
+    background: #f5f7ff; border: 1px solid #c7d2fe; border-left: 3.5px solid #4f46e5;
+    padding: 7px 10px; border-radius: 0 7px 7px 0; margin: 2px 0 8px 0;
     font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
-    font-size: 13.2px; line-height: 1.55; color: #312e81;
+    font-size: 14px; line-height: 1.65; color: #1e1b4b;
   }
+  .en-gist.open { display: block; }
   .gist-tag {
     display: inline-block; background: #e0e7ff; color: #3730a3;
     font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
@@ -214,13 +216,18 @@
   .kw:hover { background: #dbeafe; }
   .kw.speaking, .col-item strong.speaking { background: #bfdbfe; color: #1e3a8a; }
   .syn { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 12px; color: var(--teal); }
-  .speak-para-btn {
-    margin-left: auto; border: 1px solid var(--line); background: #fff; color: var(--sub);
+  .para-tools {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  }
+  .speak-para-btn, .skel-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--sub);
     border-radius: 5px; padding: 1px 7px; font-size: 11.5px; font-weight: 600;
     cursor: pointer; font-family: inherit; transition: 0.15s; white-space: nowrap;
   }
   .speak-para-btn:hover { border-color: var(--accent); color: var(--accent); }
   .speak-para-btn.playing { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .skel-btn:hover { border-color: #6366f1; color: #4338ca; }
+  .skel-btn.open { background: #eef2ff; border-color: #818cf8; color: #3730a3; }
 
   /* Minimalist Word Popover (Official Exam Word - Blue Accent) */
   #kw-pop {
@@ -849,7 +856,7 @@
       <span class="para-num">Paragraph 1</span>
       <span class="main-idea">【段落主旨】借客户（招聘经理）之口界定“关键人物”（key player）的内涵：某专业领域中不可或缺、能独当一面且竞争对手绝不愿放走的核心骨干。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Key players are indispensable experts that every company wants to keep and competitors want to recruit.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> What is a key player? Employers use this phrase. Every company has staff with <span class="kw">expertise</span> you can <span class="kw">count on</span>. Key players are essential; we recruit only key players.</div>
   <div class="en-text">
       What exactly is a key player? A &ldquo;Key Player&rdquo; is a phrase that I&rsquo;ve heard about from employers during just about every search I&rsquo;ve conducted. I asked a client&mdash;a hiring manager involved in a recent search&mdash;to define it for me. <span class="topic-sent">&ldquo;Every company has a handful of staff in a given area of <span class="kw">expertise</span> <span class="syn">(specialized knowledge / proficiency)</span> that you can <span class="kw">count on</span> <span class="syn">(rely on / depend on)</span> to get the job done.</span> On my team of seven process engineers and biologists, I&rsquo;ve got two or three whom I just couldn&rsquo;t live without,&rdquo; he said. <span class="topic-sent">&ldquo;Key players are essential to my organization.</span> And when we hire your company to recruit for us, we expect that you&rsquo;ll be going into other companies and finding just that: the staff that another manager will not want to see leave. We recruit <em>only</em> key players.&rdquo;
     </div>
@@ -864,7 +871,7 @@
       <span class="para-num">Paragraph 2</span>
       <span class="main-idea">【段落主旨】指出企业招聘的两条路径（从竞争对手挖猎资深人才或从新人中选拔），强调选拔新人的标准与顶尖核心员工完全一致，只是风险略高。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Companies hire either experienced stars from rivals or promising newbies judged by the same top standards.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> This <span class="kw">pep talk</span> sends <span class="kw">headhunters</span> to competitors to hire key players. Companies also hire <span class="kw">newbies</span> using the same standards: if they show these traits, we <span class="kw">place a bet</span> on them.</div>
   <div class="en-text">
       This is part of a <span class="kw">pep talk</span> <span class="syn">(motivational speech / rally talk)</span> intended to send <span class="kw">headhunters</span> <span class="syn">(executive recruiters / talent scouts)</span> into competitor&rsquo;s companies to talk to the most experienced staff about making a change. They want to hire a &ldquo;key player&rdquo; from another company. <span class="topic-sent">Every company also hires from the ranks of <span class="kw">newbies</span> <span class="syn">(novices / rookies)</span>, and what they&rsquo;re looking for is exactly the same.</span> &ldquo;We hold them up to the standards we see in our top people. If it looks like they have these same traits, we&rsquo;ll <span class="kw">place a bet</span> <span class="syn">(take a gamble / take a risk)</span> on them.&rdquo; It&rsquo;s just a bit riskier.
     </div>
@@ -879,7 +886,7 @@
       <span class="para-num">Paragraph 3</span>
       <span class="main-idea">【段落主旨】点明全文写作意图（过渡段）：求职者的核心任务是帮助招聘经理降低录用风险，证明自己是未来的“关键人物”。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> A job seeker’s main goal is to lower hiring risk and prove they are a prospective key player.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Hiring is an educated guess. Your job is to help managers <span class="kw">mitigate</span> that risk and identify you as a <span class="kw">prospective</span> key player.</div>
   <div class="en-text">
       &ldquo;It&rsquo;s an educated guess,&rdquo; says my hiring manager client. <span class="topic-sent">Your job as a future employee is to help the hiring manager <span class="kw">mitigate</span> <span class="syn">(alleviate / reduce)</span> that risk. You need to help them identify you as a <span class="kw">prospective</span> <span class="syn">(potential / expected)</span> &ldquo;key player&rdquo;.</span>
     </div>
@@ -894,7 +901,7 @@
       <span class="para-num">Paragraph 4</span>
       <span class="main-idea">【段落主旨】阐述特质一“无私的协作者”：对比学术界与工业界最显著的差异，指出团队协作与无私心态是在工业界立足的必备条件。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Unlike competitive academia, industry demands selfless collaborators who value teamwork above all.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Trait 1: The selfless <span class="kw">collaborator</span> — the biggest difference between <span class="kw">academia</span> and industry is <span class="kw">teamwork</span>. Being <span class="kw">collaborative</span> and selfless makes you <span class="kw">stand out</span>; you cannot succeed without this <span class="kw">mindset</span>.</div>
   <div class="en-text">
       <p><strong>Trait 1: The selfless <span class="kw">collaborator</span> <span class="syn">(cooperator / team player)</span></strong></p>
       John Fetzer, career consultant and chemist, first suggested this trait, which has already been written about a great deal. <span class="topic-sent">It deserves repeating because it is the single most public difference between <span class="kw">academia</span> <span class="syn">(the academic world / universities)</span> and industry.</span> &ldquo;It&rsquo;s <span class="kw">teamwork</span> <span class="syn">(cooperation / collective effort)</span>,&rdquo; says Fetzer. <span class="topic-sent">&ldquo;The business environment is less lone-wolf and competitive, so signs of being <span class="kw">collaborative</span> <span class="syn">(cooperative / team-oriented)</span> and selfless <span class="kw">stand out</span> <span class="syn">(are prominent / catch attention)</span>. You just can&rsquo;t succeed in an industry environment without this <span class="kw">mindset</span> <span class="syn">(mentality / way of thinking)</span>.&rdquo;</span>
@@ -911,7 +918,7 @@
       <span class="para-num">Paragraph 5</span>
       <span class="main-idea">【段落主旨】针对博士后与研究生从“独行侠”向“协作者”转型的痛点，提出三条具体可行的职场塑造策略（跨界合作留证、善用“我们”、建立协作口碑并体现于背景调查中）。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Grad students can show teamwork by collaborating across labs, using “we” freely, and building a collaborative reputation.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Students struggle to make this <span class="kw">transition</span> after <span class="kw">outshining</span> others alone. Work across labs <span class="kw">in pursuit of</span> a common goal and use “we” to shift <span class="kw">perception</span> from a <span class="kw">lone wolf</span> to someone who <span class="kw">fosters</span> collaborations.</div>
   <div class="en-text">
       Many postdocs and grad students have a tough time showing that they can make this <span class="kw">transition</span> <span class="syn">(shift / transformation)</span> because so much of their life has involved playing the independent-researcher role and <span class="kw">outshining</span> <span class="syn">(surpassing / eclipsing)</span> other young stars. <span class="topic-sent">You can make yourself more attractive to companies by working together with scientists from other laboratories and disciplines <span class="kw">in pursuit of</span> <span class="syn">(seeking / striving for)</span> a common goal&mdash;and documenting the results on your r&eacute;sum&eacute;.</span> This approach, combined with a liberal use of the pronoun &ldquo;we&rdquo; and not just &ldquo;I&rdquo; when describing your accomplishments, can change the company&rsquo;s <span class="kw">perception</span> <span class="syn">(impression / view)</span> of you from a <span class="kw">lone wolf</span> <span class="syn">(loner / individualist)</span> to a selfless collaborator. <span class="topic-sent">Better still, develop a reputation inside your lab and with people your lab collaborates with as a person who <span class="kw">fosters</span> <span class="syn">(encourages / nurtures)</span> and initiates collaborations&mdash;and make sure this quality gets mentioned by those who will take those reference phone calls.</span>
     </div>
@@ -926,7 +933,7 @@
       <span class="para-num">Paragraph 6</span>
       <span class="main-idea">【段落主旨】引出特质二“紧迫感”，通过介绍成功从科学家转型为3M高管的唐·豪特（Don Haut）增强下文观点的权威性。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Former scientist turned 3M executive Don Haut exemplifies the second key trait: a sense of urgency.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Trait 2: A sense of urgency — Don Haut, a forum <span class="kw">contributor</span>, <span class="kw">transitioned</span> from science to senior management at 3M and values urgency.</div>
   <div class="en-text">
       <p><strong>Trait 2: A sense of urgency</strong></p>
       Don Haut is a frequent <span class="kw">contributor</span> <span class="syn">(writer / correspondent)</span> to the aaas.sciencecareers.org discussion forum. He is a former scientist who <span class="kw">transitioned</span> <span class="syn">(transferred / shifted)</span> to industry many years ago and then on to a senior management position. Haut heads strategy and business development for a division of 3M with more than $2.4 billion in annual revenues. <span class="topic-sent">He is among those who value a sense of urgency.</span>
@@ -943,7 +950,7 @@
       <span class="para-num">Paragraph 7</span>
       <span class="main-idea">【段落主旨】阐释紧迫感在全天候商业竞争中的核心价值：企业全员（而非仅管理层）都需快速反应、找准方向并有勇气按信念迅速行动。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Because business runs 24/7, everyone—not just managers—must mobilize fast and act boldly on convictions.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Business and competition happen 24/7. Companies win by getting there faster: you must <span class="kw">mobilize</span> functions quickly and <span class="kw">act on</span> <span class="kw">convictions</span> across the whole organization.</div>
   <div class="en-text">
       &ldquo;Business happens 24/7/365, which means that competition happens 24/7/365, as well,&rdquo; says Haut. &ldquo;One way that companies win is by getting &lsquo;there&rsquo; faster, which means that you not only have to <span class="kw">mobilize</span> <span class="syn">(organize / rally)</span> all of the functions that support a business to move quickly, but you have to know how to decide where &lsquo;there&rsquo; is! <span class="topic-sent">This creates a requirement not only for people who can act quickly, but for those who can think fast and have the courage to <span class="kw">act on</span> <span class="syn">(follow / carry out)</span> their <span class="kw">convictions</span> <span class="syn">(firm beliefs / principles)</span>. This requirement needs to run throughout an organization and is not exclusive to management.&rdquo;</span>
     </div>
@@ -958,7 +965,7 @@
       <span class="para-num">Paragraph 8</span>
       <span class="main-idea">【段落主旨】引出特质三“风险承受力”：工业界要求应聘者能在信息不完整的情况下直面模糊性、敢于承担风险并推动得出结论。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Industry looks for candidates who embrace ambiguity and dare to stick their necks out with incomplete data.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Trait 3: Risk tolerance — industry demands decisions with incomplete data. Candidates must embrace <span class="kw">ambiguity</span> and <span class="kw">stick his or her neck out</span> to reach a conclusion.</div>
   <div class="en-text">
       <p><strong>Trait 3: Risk tolerance</strong></p>
       <span class="topic-sent">Being OK with risk is something that industry demands.</span> &ldquo;A candidate needs to have demonstrated the ability to make decisions with imperfect or incomplete information. <span class="topic-sent">He or she must be able to embrace <span class="kw">ambiguity</span> <span class="syn">(vagueness / uncertainty)</span> and <span class="kw">stick his or her neck out</span> <span class="syn">(take a risk / venture boldly)</span> to drive to a conclusion,&rdquo; wrote one of my clients in a job description.</span>
@@ -975,7 +982,7 @@
       <span class="para-num">Paragraph 9</span>
       <span class="main-idea">【段落主旨】深度剖析科学家在风险承受方面产生脱节的根源：学术界重“过程”与审慎研究，而商界重“结果”及基于结果果断担责。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> While academia rewards careful, studied processes, business rewards decisive action and putting one’s neck on the line.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Business success requires comfort with ambiguity and risk. Academia values <span class="kw">studied</span> process, whereas business rewards acting on the answer. <span class="kw">Putting your neck on the line</span> is what employers seek.</div>
   <div class="en-text">
       Haut agrees. <span class="topic-sent">&ldquo;Business success is often defined by comfort with ambiguity and risk&mdash;personal, organizational, and financial. This creates a disconnect for many scientists because success in academia is really more about careful, <span class="kw">studied</span> <span class="syn">(deliberate / methodical)</span> research.</span> Further, great science is often defined by how one gets to the answer as much as by the answer itself, so scientists often fall in love with the process. In a business, you need to understand the process, but you end up falling in love with the answer and then take a risk based on what you think that answer means to your business. <span class="topic-sent"><span class="kw">Putting your neck on the line</span> <span class="syn">(taking serious risks / jeopardizing oneself)</span> like this is a skill set that all employers look for in their best people.&rdquo;</span>
     </div>
@@ -990,7 +997,7 @@
       <span class="para-num">Paragraph 10</span>
       <span class="main-idea">【段落主旨】补充风险承受力的另一关键维度——坦然面对并复盘真实失败，指出能否从失败边缘汲取教训是检验求职者是否勇于冒险的重要标尺。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Employers also value candidates who openly admit real failures and bring back lessons from the brink.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Risk tolerance includes comfort with failure. Companies want people who admit mistakes and bring lessons back from the <span class="kw">brink</span> — real failures, not something <span class="kw">made up</span>.</div>
   <div class="en-text">
       <span class="topic-sent">Another important piece of risk tolerance is a candidate&rsquo;s degree of comfort with failure.</span> Failure is important because it shows that you were not afraid to take chances. So companies consistently look for candidates who can be wrong and admit it. Everyone knows how to talk about successes&mdash;or they should if they&rsquo;re in a job search&mdash;but far fewer people are comfortable talking about failures, and fewer still know how to bring lessons and advantages back from the <span class="kw">brink</span> <span class="syn">(verge / edge)</span>. <span class="topic-sent">&ldquo;For my organization, a candidate needs to have comfort discussing his or her failures, and he or she needs to have real failures, not something <span class="kw">made up</span> <span class="syn">(fabricated / invented)</span> for interview day. If not, that person has not taken enough risk.&rdquo; says Haut.</span>
     </div>
@@ -1005,7 +1012,7 @@
       <span class="para-num">Paragraph 11</span>
       <span class="main-idea">【段落主旨】阐述特质四“人际关系优势”：借瑞克·李奇（Rick Leach）的转型经历强调，从科研迈向商界必须将“人际资产”置于“技术资产”之上。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Moving from science into business requires prioritizing interpersonal relationships over technical acumen.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Trait 4: Interpersonal strength — scientists build technical <span class="kw">acumen</span>, but business requires people skills. You must <span class="kw">prioritize</span> relationships over technical assets, which feels <span class="kw">scary</span> at first.</div>
   <div class="en-text">
       <p><strong>Trait 4: Strength in interpersonal relationships</strong></p>
       Rick Leach is in business development for deCODE Genetics. Leach made the transition to industry recently, on the business side of things. I asked him about this key trait because in his new business role, interpersonal abilities make the difference between success and failure. &ldquo;Scientists spend their lives accumulating knowledge and developing technical <span class="kw">acumen</span> <span class="syn">(sharpness / keen insight)</span>,&rdquo; he says, &ldquo;but working for a business requires something else entirely&mdash;people skills. <span class="topic-sent">The scientist who is transitioning into the business world must <span class="kw">prioritize</span> <span class="syn">(give top priority to / rank first)</span> his or her relationship assets above their technical assets.</span> To suddenly be valued and measured by your mastery of human relationships can be a very <span class="kw">scary</span> <span class="syn">(frightening / daunting)</span> proposition for a person who has been valued and measured only by his mastery of things,&rdquo; says Rick.
@@ -1022,7 +1029,7 @@
       <span class="para-num">Paragraph 12</span>
       <span class="main-idea">【段落主旨】驳斥“只有商务岗才需要人际技能”的误区，指出即便是工业界的一线研发人员，其成功也在很大程度上归功于跨层级、跨性格的协作沟通能力。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Even bench scientists succeed largely by working smoothly with diverse personalities across the whole organization.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> People skills are not only for business roles. Bench scientists also succeed by working with diverse personalities across the organization.</div>
   <div class="en-text">
       <span class="topic-sent">It would be a mistake, however, to assume that strong people skills are required only for business people like Leach. Indeed, the key players I&rsquo;ve met who work at the bench in industry have succeeded in great measure because they&rsquo;ve been able to work with a broad variety of personalities, up and down the organization.</span>
     </div>
@@ -1077,7 +1084,7 @@
       <span class="para-num">Paragraph 1</span>
       <span class="main-idea">【段落主旨】定义人性：人性是品格的根基与不可摧毁的母体，决定并贯穿人一生的性格形态。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Human nature is the indestructible core of temperament and disposition on which character is built.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Human nature is the basis of character — <span class="kw">temperament</span> and <span class="kw">disposition</span>; it is the <span class="kw">indestructible</span> <span class="kw">matrix</span> that shapes life.</div>
   <div class="en-text">
       <span class="topic-sent">Human nature is the basis of character, the <span class="kw">temperament</span> <span class="syn">(nature / emotional makeup)</span> and <span class="kw">disposition</span> <span class="syn">(inclination / character)</span>; it is that <span class="kw">indestructible</span> <span class="syn">(unbreakable / imperishable)</span> <span class="kw">matrix</span> <span class="syn">(mold / foundation / womb)</span> upon which the character is built, and whose shape it must take and keep throughout life.</span> This we call a person&rsquo;s nature.
     </div>
@@ -1092,7 +1099,7 @@
       <span class="para-num">Paragraph 2</span>
       <span class="main-idea">【段落主旨】人性恒常不变：能改变的只是习俗仪态等表象，古今人类的根本驱动力、激情与追求幸福的渴望始终如一。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Only surface habits can change; people’s deepest passions and pursuit of happiness stay the same across history.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Human nature cannot change; only surface habits allow <span class="kw">alteration</span>. People in <span class="kw">antiquity</span> shared today’s passions, and pursuing happiness still <span class="kw">engrosses</span> mankind.</div>
   <div class="en-text">
       <span class="topic-sent">The basic nature of human beings does not and cannot change.</span> It is only the surface that is capable of <span class="kw">alteration</span> <span class="syn">(modification / adjustment)</span>, improvement and refinement; we can alter only people&rsquo;s customs, manners, dress and habits. A study of history reveals that the people who walked this earth in <span class="kw">antiquity</span> <span class="syn">(ancient times / remote past)</span> were moved by the same fundamental forces, were swayed by the same passions, and had the same aspirations as the men and women of today. The pursuit of happiness still <span class="kw">engrosses</span> <span class="syn">(absorbs / preoccupies)</span> mankind the world over.
     </div>
@@ -1107,7 +1114,7 @@
       <span class="para-num">Paragraph 3</span>
       <span class="main-idea">【段落主旨】人性的自我认同与独特性：无人愿改变自身本性，每个人都将自己视为独一无二的宇宙中心。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> No one wants to change their own nature, because every person views themselves as uniquely central.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> No one wishes his nature to change. One may <span class="kw">covet</span> high position, yet keeps his own identity. Each sees himself as unique; apologies <span class="kw">are in order</span> when mistaken for another.</div>
   <div class="en-text">
       <span class="topic-sent">Moreover no one wishes his nature to change.</span> One may <span class="kw">covet</span> <span class="syn">(crave / envy / desire eagerly)</span> the position of President or King, but would not change places with them unless it meant the continuance of his own identity. <span class="topic-sent">Each man sees himself as unique, and so far as he is concerned, the hub of the universe, different from any other individual.</span> Apologies <span class="kw">are in order</span> <span class="syn">(are appropriate / are called for)</span> when Mr. Smith is mistaken for Mr. Jones.
     </div>
@@ -1122,7 +1129,7 @@
       <span class="para-num">Paragraph 4</span>
       <span class="main-idea">【段落主旨】环境与教育对人性的控制极为有限：人只忠于自身天性，与生俱来的潜质可能暂时隐匿，但永不可被永久篡改或抹去。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Circumstances and education have little control over innate character, which pressure can hide but never obliterate.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Every man <span class="kw">unfolds</span> a character beyond environment or education, fitting events into his life’s <span class="kw">mosaic</span>. Each <span class="kw">holds to</span> his soul’s mold; pressure may hide traits, but nothing can <span class="kw">obliterate</span> them.</div>
   <div class="en-text">
       <span class="topic-sent">Every man <span class="kw">unfolds</span> <span class="syn">(reveals / develops)</span> a distinct character over which circumstances and education have only the most limited control.</span> No two people will ever draw the same conclusions from the same experiences, but each must interpret events and fit them into the <span class="kw">mosaic</span> <span class="syn">(patchwork / intricate pattern)</span> of his own life&rsquo;s pattern. Human nature is ever true to itself, not to systems of faith or education. Each <span class="kw">holds to</span> <span class="syn">(adheres to / sticks to)</span> the structure of the mold into which the soul was cast at the time of its individualization. The qualities born in one remain as potentials whether they have a chance to develop or not. Under pressure, or change of interest, they can partially or wholly disappear from view for considerable periods of time; <span class="topic-sent">but nothing can permanently modify them, nothing can <span class="kw">obliterate</span> <span class="syn">(erase / wipe out)</span> them.</span>
     </div>
@@ -1137,7 +1144,7 @@
       <span class="para-num">Paragraph 5</span>
       <span class="main-idea">【段落主旨】人性恒常性众所周知：社会共识印证&ldquo;江山易改，本性难移&rdquo;，恶行与品格皆早在成形之初便已注定。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Everyone knows human nature is constant—character traits and flaws take root early like acorns before oaks.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Human constancy is <span class="kw">proverbial</span>, so an <span class="kw">unsavory</span> reputation lasts. A <span class="kw">knavish</span> man rarely changes; neither does a <span class="kw">miser</span> become a <span class="kw">philanthropist</span>, nor a man suddenly turn <span class="kw">traitor</span> — giant oaks start as <span class="kw">acorns</span>.</div>
   <div class="en-text">
       <span class="topic-sent">The constancy of human nature is <span class="kw">proverbial</span> <span class="syn">(well-known / notorious / legendary)</span>, as no one believes that a man can fundamentally change his nature.</span> This is why it is so difficult for one who has acquired an <span class="kw">unsavory</span> <span class="syn">(disreputable / unpleasant / shady)</span> reputation to re-establish himself in public confidence. People know from experience that an individual who in one year displays <span class="kw">knavish</span> <span class="syn">(dishonest / roguish / unscrupulous)</span> characteristics seldom in the next becomes any different. Nor does a thief become a trustworthy employee, or a <span class="kw">miser</span> <span class="syn">(penny-pincher / skinflint)</span> a <span class="kw">philanthropist</span> <span class="syn">(benefactor / donor)</span>. Nor does a man change and become a liar, coward or <span class="kw">traitor</span> <span class="syn">(betrayer / turncoat)</span> at fifty or sixty; if he is one then, he has been one ever since his character was formed. Big criminals are first little criminals, just as giant oaks are first little <span class="kw">acorns</span> <span class="syn">(oak nuts / seeds)</span>.
     </div>
@@ -1152,7 +1159,7 @@
       <span class="para-num">Paragraph 6</span>
       <span class="main-idea">【段落主旨】人性虽不可改但可被引导：人类潜藏完美却尚未完美，研究、节制并引导人性正是宗教、教育与社会机构的最高使命。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Though humans are far from perfect, studying and guiding human nature is the supreme duty of social institutions.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Man is potentially perfect, not actually so — otherwise <span class="kw">preachers</span> and <span class="kw">humanitarians</span> would have no work. Human nature cannot change, but institutions can study and direct it.</div>
   <div class="en-text">
       Although man is potentially perfect he is far from being actually so. If he were actually perfect there would be nothing for <span class="kw">preachers</span> <span class="syn">(sermonizers / evangelists)</span>, teachers and <span class="kw">humanitarians</span> <span class="syn">(altruists / social reformers)</span> to do; no use for churches, schools, courts and prisons. <span class="topic-sent">Therefore while it is impossible to change human nature, it can be studied, controlled and directed, and this should be the supreme function of our religious, educational and social institutions.</span>
     </div>
@@ -1167,7 +1174,7 @@
       <span class="para-num">Paragraph 7</span>
       <span class="main-idea">【段落主旨】内在精神与外在肉身的二分：内在精神如种子般萌芽完美且不受玷污，唯外在人格与躯体因无知与滥用而堕落失真。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> The inner spirit stays pure like a perfect seed, while only the outer self becomes corrupted by ignorance.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Man is <span class="kw">germinally</span> perfect like a seed. The inner spirit stays <span class="kw">undefiled</span>, while man has <span class="kw">desecrated</span> the outer self so it <span class="kw">is a far cry from</span> the original model.</div>
   <div class="en-text">
       <span class="topic-sent">Man is perfect as a seed is perfect, <span class="kw">germinally</span> <span class="syn">(embryonically / in embryo)</span>.</span> The spirit is perfect, but when it inhabits human structures, it participates in the imperfections of the latter; and during its association with matter takes on the mortal weaknesses, desires and limitations. <span class="topic-sent">But the spirit, the inner man, remains untouched and <span class="kw">undefiled</span> <span class="syn">(uncorrupted / pure / unsullied)</span> by evil. Only the outer man&mdash;the personality and the physical body&mdash;becomes imperfect, due to ignorance, wrong thinking and violation of the laws of being.</span> The outer man, too, was originally perfect, but man has so <span class="kw">desecrated</span> <span class="syn">(profaned / defiled)</span> and abused it that today it <span class="kw">is a far cry from</span> <span class="syn">(is vastly different from / bears little resemblance to)</span> the original model.
     </div>
@@ -1182,7 +1189,7 @@
       <span class="para-num">Paragraph 8</span>
       <span class="main-idea">【段落主旨】善为常态、恶因反常而引人注目：人类的尊严与高贵常被视为理所当然，唯有偏离常态的恶行才会成为舆论焦点。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Human goodness is taken for granted; only unusual behavior that deviates from the norm draws public attention.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Man’s nobility is taken for granted while faults are paraded. Behavior attracts attention only when it <span class="kw">deviates</span> from the normal.</div>
   <div class="en-text">
       <span class="topic-sent">Man&rsquo;s majesty and nobility are taken for granted, although his faults and weaknesses are constantly paraded before our eyes. Only when behavior <span class="kw">deviates</span> <span class="syn">(strays / diverges / departs)</span> from the normal does it attract attention.</span> The good neighbor, the conscientious citizen, the kind father and faithful husband pass unnoticed. But the murderer, robber or wife beater is singled out for publicity, because such conduct is unusual.
     </div>
@@ -1197,7 +1204,7 @@
       <span class="para-num">Paragraph 9</span>
       <span class="main-idea">【段落主旨】人性固有的善良：日常生活中无数舍己救人、无私奉献的英勇之举有力证明了人类与生俱来的善意。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Countless everyday acts of heroism and self-sacrifice prove the inherent goodness of human nature.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Inherent goodness appears in heroism and sacrifice. Men save others <span class="kw">at the peril of</span> their lives, both on the <span class="kw">battlefront</span> and on the <span class="kw">home-front</span>.</div>
   <div class="en-text">
       <span class="topic-sent">Man&rsquo;s inherent goodness, moreover, is revealed by his countless acts of heroism, unselfishness and sacrifice.</span> Daily one reads of men saving others <span class="kw">at the peril of</span> <span class="syn">(at the risk of / endangering)</span> their own lives. One plunges into the surf and rescues a swimmer from drowning; another dashes into a burning house and carries a stranger to safety; others snatch a child from the wheels of death; many give their blood so that others may live. Countless unnamed and unrecorded men have given their lives for their fellowmen, not only on the <span class="kw">battlefront</span> <span class="syn">(frontline / war zone)</span> but on the <span class="kw">home-front</span> <span class="syn">(civilian rear / domestic sphere)</span> as well.
     </div>
@@ -1212,7 +1219,7 @@
       <span class="para-num">Paragraph 10</span>
       <span class="main-idea">【段落主旨】全文总结：人性不可改变，只会依其固有规律展开；我们唯一能做的，是努力如实理解人本身。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> We cannot change human nature; we can only endeavor to understand its unchanging laws.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Human nature cannot change; it <span class="kw">unfolds</span> its pattern. We can only <span class="kw">endeavor</span> to understand man.</div>
   <div class="en-text">
       <span class="topic-sent">Human nature does not and cannot change but <span class="kw">unfolds</span> <span class="syn">(develops / reveals)</span> its inherent pattern. Man has a nature and its laws can be known. We can only <span class="kw">endeavor</span> <span class="syn">(strive / attempt / make great efforts)</span> to understand man as he is.</span>
     </div>
@@ -1270,7 +1277,7 @@
       <span class="para-num">Paragraph 1</span>
       <span class="main-idea">【段落主旨】美国社会对教育的价值存在长期共识，认为国家活力、经济创新、国家安全与民主稳固皆高度依赖于高等教育的质量。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> America values higher education deeply, believing national vitality, security, and democracy depend on it.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> The academy holds a privileged place due to a <span class="kw">long-standing</span> <span class="kw">consensus</span> on education. One of my <span class="kw">predecessors</span> noted in his <span class="kw">inaugural</span> address that America spends <span class="kw">lavishly</span> on education, believing its <span class="kw">staggeringly</span> inventive economy and democratic <span class="kw">robustness</span> depend on it.</div>
   <div class="en-text">
       <span class="topic-sent">Today the academy<sup>2</sup> holds a highly privileged place in American society because of a <span class="kw">long-standing</span> <span class="syn">(enduring / long-established)</span> national <span class="kw">consensus</span> <span class="syn">(agreement / unanimity)</span> about the value of education.</span> One of my <span class="kw">predecessors</span> <span class="syn">(forerunners / former holders)</span>, President Harold Dodds<sup>3</sup>, said in his <span class="kw">inaugural</span> <span class="syn">(opening / induction)</span> address<sup>4</sup> in 1933 that “No country spends money for education, public or private, so <span class="kw">lavishly</span> <span class="syn">(generously / extravagantly)</span> as does the United States. Americans have an almost childlike faith in what formal education can do for them.” That faith is based on a conviction that the vitality of the United States, its creative and diverse cultural life, its <span class="kw">staggeringly</span> <span class="syn">(amazingly / astonishingly)</span> inventive economy, its national security and the <span class="kw">robustness</span> <span class="syn">(strength / soundness)</span> of its democratic institutions owe much to the quality of institutions of higher education.
     </div>
@@ -1286,7 +1293,7 @@
       <span class="para-num">Paragraph 2</span>
       <span class="main-idea">【段落主旨】社会通过政府、慈善机构、个人与私营部门的慷慨投资表达对高校的信心；作为回报，高校须履行创造新知、开放研讨与培养未来公民及领袖三大期望，在危机时刻尤甚。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Society invests generously in universities and expects new knowledge, open inquiry, and future leaders in return.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Society shows confidence through investments that <span class="kw">couple</span> research <span class="kw">with</span> graduate education, seeing universities as <span class="kw">incubators</span> of prosperity. In return, society expects new knowledge, <span class="kw">collegial</span> inquiry, and future leaders; we must <span class="kw">live up to</span> these expectations.</div>
   <div class="en-text">
       Our society’s confidence in its institutions of higher education is expressed through the generous investments of the federal and state governments in basic and applied research, investments that wisely <span class="kw">couple</span> <span class="syn">(combine / pair)</span> support for research <span class="kw">with</span> support for graduate education. It is also expressed through federal and state investments that subsidize the cost of higher education for those who cannot afford to pay, investments by private foundations and charities who see colleges and universities as the best routes for achieving their strategic goals, and investments by individuals and by the private sector<sup>5</sup>, who see universities as the <span class="kw">incubators</span> <span class="syn">(cradles / breeding grounds)</span> of future health and prosperity. <span class="topic-sent">In return for this broad support, society rightfully expects certain things from us. It expects the generation of new ideas and the discovery of new knowledge, the exploration of complex issues in an open and <span class="kw">collegial</span> <span class="syn">(cooperative / collaborative)</span> manner and the preparation of the next generation of citizens and leaders. In times of trouble, it is especially important that we <span class="kw">live up to</span> <span class="syn">(fulfill / meet)</span> these expectations.</span>
     </div>
@@ -1302,7 +1309,7 @@
       <span class="para-num">Paragraph 3</span><span class="quiz-tag">小测1篇章原段</span>
       <span class="main-idea">【段落主旨】现代大学已取代与世隔绝的中世纪“象牙塔”，成为与社会双向渗透、积极投身公共服务与公民责任的开放机构。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Today’s open, porous university has replaced the isolated ivory tower to serve and enrich public life.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> The medieval ivory tower (<span class="kw">solitary</span> <span class="kw">contemplation</span>, <span class="kw">immunized</span> from cares) has been <span class="kw">superseded</span> by a <span class="kw">porous</span> university allowing free <span class="kw">diffusion</span>. Its ideals <span class="kw">suffuse</span> national consciousness, while scholars provide <span class="kw">illumination</span> and turn discoveries into useful things.</div>
   <div class="en-text">
       <span class="topic-sent">The medieval image of the university as an ivory tower<sup>6</sup> <span class="syn">(isolated academic retreat)</span>, with scholars turned inward in <span class="kw">solitary</span> <span class="syn">(alone / secluded)</span> <span class="kw">contemplation</span> <span class="syn">(deep thinking / meditation)</span>, <span class="kw">immunized</span> <span class="syn">(shielded / protected)</span> from the cares of the day, is an image that has been <span class="kw">superseded</span> <span class="syn">(replaced / displaced)</span> by the modern university constructed not of ivory, but of a highly <span class="kw">porous</span> <span class="syn">(permeable / open)</span> material, one that allows free <span class="kw">diffusion</span> <span class="syn">(spread / circulation)</span> in both directions. The academy is of the world, not apart from it.</span> Its ideals, crafted over many generations, are meant to <span class="kw">suffuse</span> <span class="syn">(permeate / pervade)</span> the national consciousness. Its scholars and teachers are meant to move in and out of the academy in pursuit of opportunities to use their expertise in public service, in pursuit of creative work that will give us <span class="kw">illumination</span> <span class="syn">(enlightenment / clarification)</span> and insight and in pursuit of ways to turn laboratory discoveries into useful things. Our students engage the world with a strong sense of civic responsibility, and when they graduate they become alumni who do the same. This is as it should be.
     </div>
@@ -1318,7 +1325,7 @@
       <span class="para-num">Paragraph 4</span>
       <span class="main-idea">【段落主旨】探索新思想与新知识不能受功利考量驱动，而依赖于创造性思维、机缘巧合与探索自由——探索自由既是道德要求，也是现实必需。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> True discovery relies on creativity, serendipity, and freedom of inquiry rather than short-term utilitarian goals.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Discovery cannot be driven by <span class="kw">utilitarian</span> aims. Nobel <span class="kw">laureate</span> Nash’s math <span class="kw">underlying</span> game theory and Wieschaus’s fruit-fly <span class="kw">embryo</span> work prove impacts are unpredictable; <span class="kw">serendipity</span> and free inquiry are a moral <span class="kw">imperative</span>.</div>
   <div class="en-text">
       <span class="topic-sent">The search for new ideas and knowledge is not and cannot be motivated by <span class="kw">utilitarian</span> <span class="syn">(practical / pragmatic)</span> concerns.</span> Rather it depends on the ability to think in new and creative ways. When the Nobel <span class="kw">laureate</span> <span class="syn">(prize winner / honoree)</span> John Nash<sup>7</sup> developed the mathematical concepts <span class="kw">underlying</span> <span class="syn">(forming the basis of / foundational to)</span> non-cooperative game theory<sup>8</sup> as a graduate student at Princeton, he could not foresee that those concepts would be used today to analyze election strategies and the causes of war and to make predictions about how people will act. When Professor of Molecular Biology Eric Wieschaus<sup>9</sup> set out as a young scientist to identify genes that pattern the body plan of the fruit fly <span class="kw">embryo</span> <span class="syn">(developing organism / germ)</span>, he could not know that he would identify genes that play a central role in the development of human cancer. We have learned that we cannot predict with any accuracy how discoveries and scholarship will influence future generations. We also have learned that it is unwise to search only in predictable places, for new knowledge often depends upon preparing fertile ground in obscure places where <span class="kw">serendipity</span> <span class="syn">(fortunate accident / happy chance)</span> and good luck, as well as deep intelligence, can sprout. <span class="topic-sent">Freedom of inquiry, which is one of our most cherished organizing principles, is not just a moral <span class="kw">imperative</span> <span class="syn">(essential duty / urgent necessity)</span>, it is a practical necessity.</span>
     </div>
@@ -1334,7 +1341,7 @@
       <span class="para-num">Paragraph 5</span>
       <span class="main-idea">【段落主旨】高校不仅有义务广泛求知，更有义务广泛传播学术成果，供国家决策者在危机时刻借助各学科专业智慧应对挑战。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Universities must disseminate scholarly work widely so leaders can draw on campus wisdom during crises.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> We must ensure <span class="kw">scholarly</span> work is widely <span class="kw">disseminated</span>. Leaders can draw on campus experts — including scientists analyzing our <span class="kw">vulnerabilities</span> to attack.</div>
   <div class="en-text">
       <span class="topic-sent">Just as we have an obligation to search widely for knowledge, so we also have an obligation to insure that the <span class="kw">scholarly</span> <span class="syn">(academic / learned)</span> work of the academy is widely <span class="kw">disseminated</span> <span class="syn">(spread / circulated)</span>, so that others can correct it when necessary, or build on it, or use it to make better decisions, develop better products or construct better plans.</span> In the days ahead, I hope that our country’s decision-makers will draw on the knowledge that resides on our campuses, on historians who can inform the present through deep understanding of the past, philosophers who can provide frameworks for working through issues of right and wrong, economists whose insights can help to get the economy back on track, engineers who know how to build safer buildings, scientists who can analyze our <span class="kw">vulnerabilities</span> <span class="syn">(weaknesses / susceptibilities)</span> to future attack and develop strategies for reducing those vulnerabilities, and scholars in many fields who can help us understand the motivations of those who would commit acts of terrorism here and throughout the world.
     </div>
@@ -1350,7 +1357,7 @@
       <span class="para-num">Paragraph 6</span>
       <span class="main-idea">【段落主旨】高校对社会的第三项义务是培养下一代公民与领袖；引用伍德罗·威尔逊名言，阐明博雅教育核心在于传授“求知精神”而非单纯的知识本身。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Liberal arts education aims to impart the spirit of learning—critical, broad-minded, and non-partisan reasoning.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Our third obligation is educating citizens. Woodrow Wilson’s <span class="kw">eloquent</span> words define liberal arts: we seek to <span class="kw">impart</span> the spirit of learning — <span class="kw">catholic</span> observation and a <span class="kw">non-partisan</span> point of view.</div>
   <div class="en-text">
       <span class="topic-sent">Let me now turn to the third obligation that we have to society: the education of the next generation of citizens and leaders.</span> Princeton’s view of what constitutes a liberal arts education was expressed well by Woodrow Wilson, our 13th President, whose <span class="kw">eloquent</span> <span class="syn">(articulate / persuasive)</span> words I read at Opening Exercises<sup>10</sup>:<br><br>
       “<span class="topic-sent">What we should seek to <span class="kw">impart</span> <span class="syn">(convey / instill)</span> in our colleges, is not so much learning itself as the spirit of learning.</span> It consists in the power to distinguish good reasoning from bad, in the power to digest and interpret evidence, in the habit of <span class="kw">catholic</span> <span class="syn">(broad / wide-ranging)</span> observation and a preference for the <span class="kw">non-partisan</span> <span class="syn">(impartial / unbiased)</span> point of view, in an addiction to clear and logical processes of thought and yet an instinctive desire to interpret rather than to stick to the letter of reasoning, in a taste for knowledge and a deep respect for the integrity of the human mind.”
@@ -1368,7 +1375,7 @@
       <span class="para-num">Paragraph 7</span>
       <span class="main-idea">【段落主旨】博雅教育绝非狭隘的职业预备训练，而重在培养思维品质、洞察力、学术严谨与公民责任，使师生与校友在危机中践行“为国家与全人类服务”的校训。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Rather than narrow job training, universities cultivate discernment, rigor, and civic duty to serve all nations.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Universities reject narrow job training and first and <span class="kw">foremost</span> cultivate thought and <span class="kw">discernment</span>. Students gain openness and <span class="kw">rigor</span>, and are <span class="kw">called upon</span> to serve the nation and all nations.</div>
   <div class="en-text">
       <span class="topic-sent">Wilson, and the presidents who followed him, rejected the narrow idea of a liberal arts education as preparation for a profession. While understanding the importance of professional education, they made it clear that at Princeton we should first and <span class="kw">foremost</span> <span class="syn">(above all / primarily)</span> cultivate the qualities of thought and <span class="kw">discernment</span> <span class="syn">(insight / keen judgment)</span> in our students in the belief that this will be most conducive to the health of our society.</span> Thus we distinguish between the acquisition of information, something that is essential for professional training, and the development of habits of mind that can be applied in any profession. Consequently we celebrate when the classics scholar goes to medical school, the physicist becomes a member of Congress, or the historian teaches primary school. If we do our job well as educators, each of our students will take from a Princeton education a respect and appreciation for ideas and values, intellectual openness and <span class="kw">rigor</span> <span class="syn">(strictness / thoroughness)</span>, practice in civil discourse and a sense of civic responsibility. During these troubled times, our students and our alumni will be <span class="kw">called upon</span> <span class="syn">(urged / summoned)</span> to exercise these qualities in their professions, their communities and their daily lives. By so doing, and through their leadership, their vision and their courage, they will help to fulfill Princeton’s obligation to society and bring true meaning to our motto, “Princeton in the nation’s service and in the service of all nations.”
     </div>
@@ -1431,109 +1438,109 @@
       <div class="sec-h">课文原文 · The Hidden Side of Happiness（18 段完整英文 + 官方译文）</div>
       <div class="para-card">
   <div class="para-header"><span class="para-num">Para 1</span><span class="main-idea">【段落主旨】引出反常现象：虽无人愿遭逢灾难，但许多人在经历痛苦磨难后反而变得更好。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Though nobody asks for disaster, enduring a harrowing ordeal often changes people for the better.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Disasters and attacks in <span class="kw">alleyways</span> happen; nobody asks for them. Yet enduring a <span class="kw">harrowing</span> <span class="kw">ordeal</span> often changes people <span class="kw">for the better</span>. Their <span class="kw">refrain</span>: “I’m a better person for it.”</div>
   <div class="en-text">Hurricanes, house fires, cancer, whitewater rafting accidents, plane crashes, vicious attacks in dark <span class="kw">alleyways</span> <span class="syn">(narrow lanes)</span>. Nobody asks for any of it. <span class="topic-sent">But to their surprise, many people find that enduring such a <span class="kw">harrowing</span> <span class="syn">(agonizing / distressing)</span> <span class="kw">ordeal</span> <span class="syn">(painful trial)</span> ultimately changes them <span class="kw">for the better</span> <span class="syn">(positively)</span>.</span> Their <span class="kw">refrain</span> <span class="syn">(repeated remark)</span> might go something like this: “I wish it hadn’t happened, but I’m a better person for it.”</div>
   <div class="zh-box">飓风、房屋失火、癌症、激流漂筏失事、坠机、昏暗小巷遭歹徒袭击，没人想找上这些事儿。<span class="topic-sent-zh">但出人意料的是，很多人发现遭受这样一次痛苦的磨难最终会使他们向好的方面转变。</span>他们可能都会这样说：“我希望这事没发生，但因为它我变得更完美了。”</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 2</span><span class="main-idea">【段落主旨】揭示心理学真理：人内在具有在逆境中奋发向上的能力，约半数抗争逆境者生活得到改善。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Humans have a built-in ability to grow through hardship—about half of adversity survivors say life improved.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Stories of people transformed by <span class="kw">tribulations</span> testify to a <span class="kw">bona fide</span> truth: humans can flourish in hardship. Half the people struggling with <span class="kw">adversity</span> say their lives improved.</div>
   <div class="en-text">We love to hear the stories of people who have been transformed by their <span class="kw">tribulations</span> <span class="syn">(hardships / trials)</span>, perhaps because they testify to a <span class="kw">bona fide</span> <span class="syn">(genuine / real)</span> type of psychological truth, one that sometimes gets lost amid endless reports of disaster: <span class="topic-sent">There seems to be a built-in human capacity to flourish under the most difficult circumstances.</span> Positive responses to profoundly disturbing experiences are not limited to the toughest or the bravest. In fact, roughly half the people who struggle with <span class="kw">adversity</span> <span class="syn">(misfortune / hardship)</span> say that their lives have subsequently in some ways improved.</div>
   <div class="zh-box">我们都爱听人们经历苦难后发生转变的故事，可能是因为这些故事证实了一条真正的心理学上的真理，这条真理有时会湮没在无数关于灾难的报道中：<span class="topic-sent-zh">在最困难的境况中，人所具有的一种内在的奋发向上的能力会迸发出来。</span>对那些令人极度恐慌的经历作出积极回应的并不仅仅限于最坚强或最勇敢的人。实际上，大约半数与逆境抗争过的人都说他们的生活从此在某些方面有了改善。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 3</span><span class="main-idea">【段落主旨】介绍“创伤后成长”这一新兴学科：创伤后压力绝非唯一结果，多数人能恢复甚至更加成功。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> The new field of post-traumatic growth shows that most people rebound or even thrive after severe crises.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> These findings belong to the <span class="kw">province</span> of post-<span class="kw">traumatic</span> growth, proving the old <span class="kw">bromide</span>: what doesn’t kill you makes you stronger. <span class="kw">In the wake of</span> terror, few stay troubled; most rebound.</div>
   <div class="en-text">This and other promising findings about the life-changing effects of crises are the <span class="kw">province</span> <span class="syn">(domain / field)</span> of the new science of post-<span class="kw">traumatic</span> <span class="syn">(painful / shocking)</span> growth. <span class="topic-sent">This fledgling field has already proved the truth of what once passed as <span class="kw">bromide</span> <span class="syn">(cliché / platitude)</span>: What doesn’t kill you can actually make you stronger. Post-traumatic stress is far from the only possible outcome.</span> <span class="kw">In the wake of</span> <span class="syn">(following / after)</span> even the most terrifying experiences, only a small proportion of adults become chronically troubled. More commonly, people rebound—or even eventually thrive.</div>
   <div class="zh-box">诸如此类有关危机改变一生的发现有着可观的研究前景，这正是创伤后成长这一新学科的研究领域。<span class="topic-sent-zh">这一新兴领域已经证实了曾经被视为陈词滥调的一个真理：大难不死，意志弥坚。创伤后压力绝不是唯一可能的结果。</span>在遭遇了即使最可怕的经历之后，也只有一小部分成年人会受到长期的心理折磨。更常见的情况是，人们会恢复过来——甚至最终会成功发达。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 4</span><span class="main-idea">【段落主旨】指出“幸福悖论”：现代人把幸福狭隘地等同于无忧无痛的愉悦，而最好的人生远不止于此。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> True happiness is paradoxical: chasing painless bliss alone is never enough for the best possible life.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Survivors prove happiness’s paradoxes: we need more than pleasure. Our quest for happiness has <span class="kw">shriveled</span> to a hunt for painless <span class="kw">bliss</span>.</div>
   <div class="en-text"><span class="topic-sent">Those who weather adversity well are living proof of the paradoxes of happiness. We need more than pleasure to live the best possible life.</span> Our contemporary quest for happiness has <span class="kw">shriveled</span> <span class="syn">(shrunk / withered)</span> to a hunt for <span class="kw">bliss</span> <span class="syn">(pure joy / ecstasy)</span>—a life protected from bad feelings, free from pain and confusion.</div>
   <div class="zh-box"><span class="topic-sent-zh">那些经受住苦难打击的人是有关幸福悖论的生动例证：为了尽可能地过上最好的生活，我们所需要的不仅仅是愉悦的感受。</span>我们这个时代的人对幸福的追求已经缩小到只追求福气：一生没有烦恼，没有痛苦和困惑。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 5</span><span class="main-idea">【段落主旨】点明全文核心论点：平淡定义忽略了有意义人生的完整愉悦，饱经苦难者对“美好生活”最有发言权。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> A shallow, pain-free view of well-being misses the deeper joy found by those who overcome great suffering.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> This <span class="kw">anodyne</span> view leaves out joy from a meaningful life — the <span class="kw">ineffable</span> quality we <span class="kw">aspire</span> to cultivate. Those who suffered most understand “the good life.”</div>
   <div class="en-text">This <span class="kw">anodyne</span> <span class="syn">(bland / uninspiring)</span> definition of well-being leaves out the better half of the story, the rich, full joy that comes from a meaningful life. It is the dark matter of happiness, the <span class="kw">ineffable</span> <span class="syn">(indescribable)</span> quality we admire in wise men and women and <span class="kw">aspire</span> <span class="syn">(yearn / strive)</span> to cultivate in our own lives. <span class="topic-sent">It turns out that some of the people who have suffered the most, who have been forced to contend with shocks they never anticipated and to rethink the meaning of their lives, may have the most to tell us about that profound and intensely fulfilling journey that philosophers used to call the search for “the good life”.</span></div>
   <div class="zh-box">这种对幸福的平淡定义忽略了问题的主要方面——一种富有意义的生活所带来的那种丰富、完整的愉悦。那就是幸福背后隐藏的那种本质——是我们在明智的男男女女身上所欣赏到并渴望在我们自己生活中培育的那种不可言喻的品质。<span class="topic-sent-zh">事实证明，一些遭受苦难最多的人——他们被迫全力应付他们未曾预料到的打击，并重新思考他们生活的意义——或许对那种深刻的、给人以强烈满足感的人生经历（哲学家们过去称之为对“美好生活”的探寻）最有发言权。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 6</span><span class="main-idea">【段落主旨】阐释广义“美好生活”与逆境价值：慈悲、智慧、无私等高尚品质往往需经极端考验与痛苦成长方能培育。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> A full life requires painful growth that builds compassion, wisdom, altruism, and empathy through adversity.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Good living blends satisfaction, empathy, <span class="kw">nostalgia</span>, and regret. Adversity fosters wisdom and <span class="kw">altruism</span>; a <span class="kw">tranquil</span> life is not enough — we must grow, and growing hurts.</div>
   <div class="en-text">This broader definition of good living blends deep satisfaction and a profound connection to others through empathy. It is dominated by happy feelings but seasoned also with <span class="kw">nostalgia</span> <span class="syn">(wistfulness / longing)</span> and regret. “Happiness is only one among many values in human life,” contends Laura King, a psychologist at the University of Missouri in Columbia. <span class="topic-sent">Compassion, wisdom, <span class="kw">altruism</span> <span class="syn">(selflessness)</span>, insight, creativity—sometimes only the trials of adversity can foster these qualities, because sometimes only drastic situations can force us to take on the painful process of change. To live a full human life, a <span class="kw">tranquil</span> <span class="syn">(peaceful / serene)</span>, carefree existence is not enough. We also need to grow—and sometimes growing hurts.</span></div>
   <div class="zh-box">这种对美好生活的更为广泛的定义把深深的满足感和一种通过移情与他人建立的深切联系融合在一起。它主要受愉悦情感的支配，但同时也夹杂着惆怅和悔恨。密苏里大学哥伦比亚分校的心理学家劳拉·金认为：“幸福仅仅是许许多多人生价值中的一种。”<span class="topic-sent-zh">慈悲、智慧、无私、洞察力及创造力——有时只有经历逆境的考验才能培育这些品质，因为有时只有极端的情形才能迫使我们去承受痛苦的改变过程。只过安宁的、无忧无虑的生活是不足以体验一段完整的人生的。我们也需要成长——尽管有时成长是痛苦的。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 7</span><span class="main-idea">【段落主旨】引入典型个案：时装设计师特蕾西·塞尔停用关节炎免疫抑制药后陷入全身剧痛与濒死绝境。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> After stopping arthritis drugs, designer Tracy Cyr suffered a severe withdrawal that left her in unbearable pain.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Tracy Cyr believed she was dying after stopping drugs that <span class="kw">kept</span> her arthritis <span class="kw">in check</span>. Withdrawal caused agony and <span class="kw">neurological</span> meltdown; even swallowing was <span class="kw">excruciating</span>.</div>
   <div class="en-text"><span class="topic-sent">In a dark room in Queens, New York, 31-year-old fashion designer Tracy Cyr believed she was dying.</span> A few months before, she had stopped taking the powerful immune-suppressing drugs that <span class="kw">kept</span> her arthritis <span class="kw">in check</span> <span class="syn">(under control)</span>. She never anticipated what would happen: a withdrawal reaction that eventually left her in total body agony and <span class="kw">neurological</span> <span class="syn">(nervous-system)</span> meltdown. The slightest movement—trying to swallow, for example—was <span class="kw">excruciating</span> <span class="syn">(agonizing / unbearable)</span>. Even the pressure of her cheek on the pillow was almost unbearable.</div>
   <div class="zh-box"><span class="topic-sent-zh">在纽约市皇后区一间漆黑的房间里，31岁的时装设计师特蕾西·塞尔感到自己奄奄一息。</span>就在几个月前，她已经停止服用控制她关节炎的强效免疫抑制药。她从没预见到接下来将要发生的事：停药之后的反应最终使她全身剧烈疼痛，神经系统出现严重问题。最轻微的动作——比如说试着吞咽——对她来说也痛苦不堪。甚至将脸压在枕头上也几乎难以忍受。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 8</span><span class="main-idea">【段落主旨】交代塞尔的坚韧病史与此时彻底绝望的处境：一生抗争疾病，但此次却面临生死抉择。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Despite lifelong toughness against rheumatoid arthritis, Cyr hit her breaking point and felt close to suicide.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Cyr is no <span class="kw">wimp</span>: diagnosed with <span class="kw">rheumatoid arthritis</span> at two, she endured lifelong treatment. This time, past her limits, she felt disease would kill her or she might kill herself.</div>
   <div class="en-text">Cyr is no <span class="kw">wimp</span> <span class="syn">(weakling / coward)</span>—diagnosed with juvenile <span class="kw">rheumatoid arthritis</span> <span class="syn">(类风湿关节炎)</span> at the age of two, she had endured the symptoms and the treatments (drugs, surgery) her whole life. <span class="topic-sent">But this time, she was way past her limits, and nothing her doctors did seemed to help. Either the disease was going to kill her or, pretty soon, she felt she might have to kill herself.</span></div>
   <div class="zh-box">塞尔并不是懦弱的人。她在两岁时就被诊断得了幼年型类风湿性关节炎，一生都在忍受着病症和治疗（药物、手术）的折磨。<span class="topic-sent-zh">但是这一次，她实在不堪忍受了，她的医生所做的一切似乎都不起作用。要么让疾病结束她的生命，要么她就得很快了结自己的生命了。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 9</span><span class="main-idea">【段落主旨】转折升华：在剥离外在身份与执念后，塞尔生发出惊叹的解脱感与包容一切的同情之心。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Stripped of ego and possessions during sleepless agony, she discovered liberating gratitude and deep compassion.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Sleepless nights brought gratitude instead of suicide. A new consciousness grew: liberation plus all-<span class="kw">encompassing</span> compassion. Stripped of possessions and ego, she felt free.</div>
   <div class="en-text"><span class="topic-sent">As her sleepless nights wore on, though, her suicidal thoughts began to be interrupted by new feelings of gratitude. She was still in agony, but a new consciousness grew stronger each night: an awesome sense of liberation, combined with an all-<span class="kw">encompassing</span> <span class="syn">(comprehensive / all-embracing)</span> feeling of sympathy and compassion.</span> “I felt stripped of everything I’d ever identified myself with,” she said six months later. “Everything I thought I’d known or believed in was useless—time, money, self-image, perception. Recognizing that was so freeing.”</div>
   <div class="zh-box"><span class="topic-sent-zh">然而，在经历了若干个不眠之夜后，她想自杀的念头开始被新的感激之情所打断。虽然她仍然感到痛苦，但一种新的意识每一夜都变得更加强烈：一种令人惊叹的解脱感，结合着一种包容一切的同情和怜悯的情感。</span>“我感到一切我曾经用来认同自己身份的东西都被剥夺了，”六个月后她这样说道，“一切我认为我知道或相信的事物——时间、金钱、自我形象、对事物的看法——都毫无价值了。意识到这一点真是让我感到解脱。”</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 10</span><span class="main-idea">【段落主旨】塞尔康复后领悟生命的真谛：快乐地生活，同时扶持他人。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> After recovering with medication, Cyr realized life’s simple secret: to be happy and nurture others.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Months later, <span class="kw">steroids</span> helped her move freely. She says her life is better — shown life’s secret: be happy and nurture others.</div>
   <div class="en-text">Within a few months, she began to be able to move more freely, thanks to a cocktail of <span class="kw">steroids</span> <span class="syn">(类固醇)</span> and other drugs. <span class="topic-sent">She says now there’s no question that her life is better. “I felt I had been shown the secret of life and why we’re here: to be happy and to nurture other life. It’s that simple.”</span></div>
   <div class="zh-box">在几个月内，得益于类固醇加其他药物的鸡尾酒疗法，她开始能够更加自如地活动了。<span class="topic-sent-zh">她说，毫无疑问她现在的生活状况有了好转。“我感觉我窥探到了生命的秘密以及我们生存的意义，那就是快乐地生活，同时扶持他人。就这么简单！”</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 11</span><span class="main-idea">【段落主旨】学术验证：“创伤后成长”提出者特德斯基的研究表明，多数经历极端事件的人最终生活更丰富满足。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Psychologist Rich Tedeschi confirms that while trauma leaves people dazed at first, most later find life more gratifying.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Her <span class="kw">mind-blowing</span> change is typical, says Tedeschi. Trauma leaves people <span class="kw">dazed</span> in the <span class="kw">aftermath</span> and <span class="kw">preoccupied</span> with loss, yet for most, life ultimately becomes richer and more <span class="kw">gratifying</span>.</div>
   <div class="en-text">Her <span class="kw">mind-blowing</span> <span class="syn">(astonishing / overwhelming)</span> experience came as a total surprise. But that feeling of transformation is in some ways typical, says Rich Tedeschi, a professor of psychology at the University of North Carolina in Charlotte who coined the term “post-traumatic growth”. His studies of people who have endured extreme events, like combat, violent crime or sudden serious illness show that most feel <span class="kw">dazed</span> <span class="syn">(stunned / bewildered)</span> and anxious in the immediate <span class="kw">aftermath</span> <span class="syn">(consequence / wake)</span>; they are <span class="kw">preoccupied</span> <span class="syn">(obsessed / absorbed)</span> with the idea that their lives have been shattered. A few are haunted long afterward by memory problems, sleep trouble and similar symptoms of post-traumatic stress disorder. <span class="topic-sent">But Tedeschi and others have found that for many people—perhaps even the majority—life ultimately becomes richer and more <span class="kw">gratifying</span> <span class="syn">(satisfying / rewarding)</span>.</span></div>
   <div class="zh-box">她这种不可思议的经历完全是个惊喜。但是北卡罗来纳大学夏洛特分校心理学教授里奇·特德斯基认为，这种转变的感觉从某些方面看却是很典型的。里奇·特德斯基教授首创了“创伤后成长”一词。他对那些经历了诸如搏斗、暴力犯罪、突患重病等极端事件的人群进行了研究，这些研究表明，在刚经历不幸后大多数人随即都会感到茫然和焦虑。他们一心想的就是，自己的生活完全被毁了。有少部分人事后很久了还不断被记忆问题、失眠以及类似的创伤后应激障碍所折磨。<span class="topic-sent-zh">但特德斯基和其他学者发现，对很多人（可能甚至是绝大多数人）来说，生活最终会变得更加丰富和更加令人满足。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 12</span><span class="main-idea">【段落主旨】剖析创伤触发转变的心理机制：安全感与精神盔甲被击碎，只剩下对世界的原始体验。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> A terrifying threat shatters our mental armor and everyday habits, exposing us to raw reality.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Physical threat pierces invulnerability and tears away mental armor. Everyday habits and assumptions vanish, leaving raw experience.</div>
   <div class="en-text">Something similar happens to many people who experience a terrifying physical threat. <span class="topic-sent">In that moment, our sense of invulnerability is pierced, and the self-protective mental armor that normally stands between us and our perceptions of the world is torn away.</span> Our everyday life scripts—our habits, self-perceptions and assumptions—go out the window, and we are left with a raw experience of the world.</div>
   <div class="zh-box">许多经历过恐怖的人身威胁的人会遇到类似的情况。<span class="topic-sent-zh">在事情发生的那一瞬间，我们的安全感被冲破了，平时处于我们与我们对世界的种种看法之间的自我保护的精神盔甲被剥离了。</span>我们的日常生活轨迹（我们的习惯、自我认识和主观意念）全部被抛到九霄云外，只剩下对世界的原始体验。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 13</span><span class="main-idea">【段落主旨】阐明成长的关键条件：转变需要有意识地付出努力，能否将灾难融入人生历程是成长与被毁的分水岭。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Turning crisis into growth takes conscious effort—weaving what happened into one’s own life story.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Implementing change and <span class="kw">coming to terms with</span> reality takes effort. Those who grow aren’t toughest — they incorporate crisis into their life story.</div>
   <div class="en-text"><span class="topic-sent">Still, actually implementing these changes, as well as fully <span class="kw">coming to terms with</span> <span class="syn">(accepting / reconciling to)</span> a new reality, usually takes conscious effort. Being willing and able to take on this process is one of the major differences between those who grow through adversity and those who are destroyed by it.</span> The people who find value in adversity aren’t the toughest or the most rational. What makes them different is that they are able to incorporate what happened into the story of their own life.</div>
   <div class="zh-box"><span class="topic-sent-zh">尽管如此，要实际实现这些转变并完全接受新的现实，通常需要有意识地付出努力。是否愿意并有能力承担这个过程，就是那些在灾难中成长和那些被灾难所摧毁的人之间主要的区别之一。</span>认为灾难有价值的人并不是最坚强或最理性的人。使他们与众不同的是他们能够将所遭遇的事融入他们自己的人生历程中。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 14</span><span class="main-idea">【段落主旨】列举创伤后成长的具体收获：更宽容、修复关系、看淡物质、重塑家庭与友情的优先次序。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Survivors often become more forgiving, value friends and family above wealth, and align life with new priorities.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Survivors feel freed, forgive others, and heal relationships. Wealth seems silly while family becomes <span class="kw">paramount</span>, letting them live <span class="kw">in line with</span> new priorities.</div>
   <div class="en-text"><span class="topic-sent">Eventually, they may find themselves freed in ways they never imagined.</span> Survivors often say they have become more tolerant and forgiving of others, capable of bringing peace to formerly troubled relationships. They say that material ambitions suddenly seem silly and the pleasures of friends and family <span class="kw">paramount</span> <span class="syn">(supreme / foremost)</span>—and that the crisis allowed them to recognize life <span class="kw">in line with</span> <span class="syn">(consistent with / aligned with)</span> their new priorities.</div>
   <div class="zh-box"><span class="topic-sent-zh">最终，他们可能会发现自己以从未想到过的方式获得了解脱。</span>幸存者往往说他们变得更加宽容，也更能原谅别人，能够缓和原本糟糕的关系。他们说物质追求突然间变得很无聊，而朋友和家庭带来的快乐变得极为重要，他们还说危机使他们能够按照这些新的优先之事来重新认识生活。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 15</span><span class="main-idea">【段落主旨】逆境成长者的心理蜕变：恐惧大减、发现自身力量，回首往事收获远超预期。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Having survived the worst, people feel less fear, trust their inner strength, and see unexpected gains in retrospect.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> People who grew from adversity feel less fear and trust their strength. They didn’t seek growth, yet in retrospect gained more than expected.</div>
   <div class="en-text"><span class="topic-sent">People who have grown from adversity often feel much less fear, despite the frightening things they’ve been through. They are surprised by their own strength, confident that they can handle whatever else life throws at them.</span> “People don’t say that what they went through was wonderful,” says Tedeschi. “They weren’t meaning to grow from it. They were just trying to survive. But in retrospect, what they gained was more than they ever anticipated.”</div>
   <div class="zh-box"><span class="topic-sent-zh">从灾难中成长起来的人尽管经历过恐怖的事情，但他们的恐惧感往往大为减少。他们对自己的力量感到吃惊，相信不管今后生活中将要遭遇什么，他们都能应付。</span>特德斯基说：“人们不会说他们所经历的是美好的。他们并不是特意要通过这样的经历来成长。他们只是尽其所能生存下来。但回顾起来，他们的收获远远大于他们所预料的。”</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 16</span><span class="main-idea">【段落主旨】拓展例证一：极限耐力运动员主动挑战身体极限，经历与创伤幸存者相似的“失落—困惑—驾驭”过程。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Extreme endurance athletes similarly pass through pain and confusion before reaching a new sense of mastery.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Endurance athletes cycle through the same stages as <span class="kw">trauma</span> survivors: self-loss, confusion, mastery. For <span class="kw">ultramarathoners</span>, <span class="kw">vomiting</span> and <span class="kw">hallucinating</span> are normal.</div>
   <div class="en-text"><span class="topic-sent">In his recent book <em>Satisfaction</em>, Emory University psychiatrist Gregory Berns points to extreme endurance athletes who push themselves to their physical limits for days at a time. They cycle through the same sequence of sensations as do <span class="kw">trauma</span> <span class="syn">(severe shock)</span> survivors: self-loss, confusion and, finally, a new sense of mastery.</span> For <span class="kw">ultramarathoners</span> <span class="syn">(超级马拉松选手)</span>, who regularly run 100-mile races that last more than 24 hours, <span class="kw">vomiting</span> <span class="syn">(throwing up)</span> and <span class="kw">hallucinating</span> <span class="syn">(having delusions)</span> are normal. After a day and night of running without stopping or sleeping, competitors sometimes forget who they are and what they are doing.</div>
   <div class="zh-box"><span class="topic-sent-zh">埃默里大学精神病学家格列高利·伯恩斯在他的近作《满足》中指出，极限耐力运动员每次训练都要使自己的身体连续数天处于极限状态。他们和经历创伤的幸存者所经历的感觉过程一样：自我失落，困惑，最后获得一种新的驾驭感。</span>对于经常跑超过24小时的100英里比赛的超级马拉松运动员来说，呕吐和产生幻觉是常事。在一昼夜不停歇不睡觉地跑步之后，竞赛者有时会忘了自己是谁，忘了自己在干什么。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 17</span><span class="main-idea">【段落主旨】拓展例证二：为人父母是更普遍的逆境成长——短期牺牲享乐与睡眠，长期收获满足、无私与深远遗产。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Parenting lowers short-term pleasure and stresses marriages, yet yields lasting fulfillment, altruism, and legacy.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Parenting shows common growth through hardship: sleep loss makes new parents depressed and puts marriage <span class="kw">on the rocks</span>. Yet long-term rewards — fulfillment, altruism, and a meaningful <span class="kw">legacy</span> — outweigh sacrifice.</div>
   <div class="en-text"><span class="topic-sent">For a more common example of growth through adversity, look to one of life’s biggest challenges: parenting.</span> Having a baby has been shown to decrease levels of happiness. The sleep deprivation and the necessity of putting aside personal pleasure in order to care for an infant mean that people with newborns are more likely to be depressed and find their marriage <span class="kw">on the rocks</span> <span class="syn">(in crisis / failing)</span>. <span class="topic-sent">Nonetheless, over the long haul, raising a child is one of the most rewarding and meaningful of all human undertakings. The short-term sacrifice of happiness is outweighed by other benefits, like fulfillment, altruism and the chance to leave a meaningful <span class="kw">legacy</span> <span class="syn">(heritage / bequest)</span>.</span></div>
   <div class="zh-box"><span class="topic-sent-zh">更普遍的在逆境中成长的例子要数生命中最大的挑战之一：为人父母。</span>生育孩子一直被认为会降低幸福程度。为了照顾婴儿而睡眠不足并且必须将自己的消遣撇到一边，意味着有了新生儿的人更有可能感到抑郁并且面临婚姻的危机。<span class="topic-sent-zh">然而，长远看来，养育孩子是所有人类活动中最有意义、最值得去做的一件事情。短时间内牺牲了幸福，却有了更多的收获，比如满足感、无私以及有机会留下一笔意义深远的遗产。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 18</span><span class="main-idea">【段落主旨】总结全文：情感回报虽不能抵消苦难，却能重塑生命视角——即便在约束与挣扎中，人生依然可以极有价值且非常美好。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Emotional rewards cannot cancel out pain, but they prove a deeply rewarding life is possible amid struggle.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Emotional rewards compensate for adversity. This doesn’t <span class="kw">cancel out</span> pain, but reframes it: a rewarding life is possible amid struggle.</div>
   <div class="en-text"><span class="topic-sent">Ultimately, the emotional reward can compensate for the pain and difficulty of adversity. This perspective does not <span class="kw">cancel out</span> <span class="syn">(offset / neutralize)</span> what happened, but it puts it all in a different context: that it’s possible to live an extraordinary rewarding life even within the constraints and struggles we face.</span> In some form or other, says King, we all must go through this realization. “You’re not going to be the person you thought you were, but here’s who you are going to be instead—and that turns out to be a pretty great life.”</div>
   <div class="zh-box"><span class="topic-sent-zh">总之，情感上的回报可以弥补灾难带来的痛苦和艰难。这种精神收获并不能抵消所发生的苦难，但是它可以把这些苦难全部放在另一个不同的背景中来看待，那就是即使我们面临约束和挣扎，我们仍然可以生存得极有价值。</span>金指出，我们所有的人都必须以这样或那样的形式经历这种觉悟。“你将不再是自己心目中曾经的你，取而代之的是一个新的你——而事实会证明生活从此将非常美好。”</div>
 </div>
@@ -1591,7 +1598,7 @@
       <span class="para-num">Paragraph 1</span>
       <span class="main-idea">【段落主旨】作者的切身感受：近年来感觉大脑正在被改变，过去轻而易举的“深度阅读”如今变得举步维艰。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> The author feels the Internet is rewiring his brain, making deep, sustained reading feel like a struggle.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Something has been <span class="kw">tinkering</span> with my brain and <span class="kw">remapping</span> my <span class="kw">neural circuitry</span>. <span class="kw">Immersing myself in</span> a book and letting my mind <span class="kw">get caught up in</span> arguments used to be easy. Now I get <span class="kw">fidgety</span>, lose the <span class="kw">thread</span>, and drag my <span class="kw">wayward</span> brain back; deep reading is a struggle.</div>
   <div class="en-text">Over the past few years I've had an uncomfortable sense that someone, or something, has been <span class="kw">tinkering</span> <span class="syn">(fiddling / tampering / meddling)</span> with my brain, <span class="kw">remapping</span> <span class="syn">(reorganizing / restructuring)</span> the <span class="kw">neural circuitry</span> <span class="syn">(brain networks / neural pathways)</span>, reprograming the memory. <span class="topic-sent">My mind isn't going—so far as I can tell—but it's changing. I'm not thinking the way I used to think.</span> I can feel it most strongly when I'm reading. <span class="kw">Immersing myself in</span> <span class="syn">(absorbing myself in / losing myself in)</span> a book or a lengthy article used to be easy. My mind would <span class="kw">get caught up in</span> <span class="syn">(be engrossed in / become absorbed in)</span> the narrative or the turns of the argument, and I'd spend hours strolling through long stretches of prose. That's rarely the case anymore. Now my concentration often starts to drift after two or three pages. I get <span class="kw">fidgety</span> <span class="syn">(restless / uneasy / impatient)</span>, lose the <span class="kw">thread</span> <span class="syn">(train of thought / main line of argument)</span>, begin looking for something else to do. I feel as if I'm always dragging my <span class="kw">wayward</span> <span class="syn">(unruly / wandering / distracted)</span> brain back to the text. <span class="topic-sent">The deep reading that used to come naturally has become a struggle.</span></div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span>在过去的几年里，我老有一种不祥之感，觉得有什么人，或什么东西，一直在我脑袋里捣鼓个不停，重绘我的脑电图，重写我的脑内存。<span class="topic-sent-zh">我的思想倒没跑掉——到目前为止我还能这么说，但它正在改变。我的思维方式在变。</span>这种感觉在我阅读的时候尤为强烈。过去总是不费什么劲儿就能让自己沉浸在一本书或一篇长文章中，被其中的叙述或不同的论点深深吸引。我还会花数小时徜徉在长篇散文中。可如今这都不灵了。现在，我翻上两三页书，注意力就开始不集中了。我会变得烦躁，抓不住重点，开始想找点其他的事情做。我感觉我似乎要硬拖着我任性的大脑才能回到文章中。<span class="topic-sent-zh">原本轻松自然的深度阅读，已然成了痛苦挣扎。</span></div>
   </div>
@@ -1600,7 +1607,7 @@
       <span class="para-num">Paragraph 2</span>
       <span class="main-idea">【段落主旨】追溯原因：十余年的高频上网习惯（搜索、点击超链接、碎片化浏览）虽极大提高了研究效率，却让作者沉溺于跳跃式的信息丛林。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Over a decade of online searching and clicking hyperlinks speeds up research but keeps his mind jumping restlessly.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Over a decade online, the Web has been a <span class="kw">godsend</span>: Google and <span class="kw">hyperlinks</span> deliver a <span class="kw">telltale</span> fact or <span class="kw">pithy</span> quote in minutes. Off work, I am <span class="kw">as likely as not</span> <span class="kw">foraging</span> in info-<span class="kw">thickets</span>. Unlike <span class="kw">footnotes</span> <span class="kw">to</span> which they’re <span class="kw">likened</span>, links propel you onward.</div>
   <div class="en-text">I think I know what's going on. <span class="topic-sent">For more than a decade now, I've been spending a lot of time online, searching and surfing and sometimes adding to the great databases of the Internet.</span> The Web has been a <span class="kw">godsend</span> <span class="syn">(blessing / boon / gift from heaven)</span> to me as a writer. Research that once required days in the stacks or periodical rooms of libraries can now be done in minutes. A few Google searches, some quick clicks on <span class="kw">hyperlinks</span> <span class="syn">(web links / clickable links)</span>, and I've got the <span class="kw">telltale</span> <span class="syn">(revealing / indicative)</span> fact or <span class="kw">pithy</span> <span class="syn">(concise / succinct / terse)</span> quote I was after. <span class="topic-sent">Even when I'm not working, I'm <span class="kw">as likely as not</span> <span class="syn">(probably / very likely)</span> to be <span class="kw">foraging</span> <span class="syn">(searching / rummaging / hunting)</span> in the Web's info-<span class="kw">thickets</span> <span class="syn">(dense clusters / jungles)</span>—reading and writing emails, scanning headlines and blog posts, watching videos and listening to podcasts, or just tripping from link to link.</span> (Unlike <span class="kw">footnotes</span> <span class="syn">(annotations / endnotes)</span>, <span class="kw">to</span> which they're sometimes <span class="kw">likened</span> <span class="syn">(compared / equated)</span>, hyperlinks don't merely point to related works; they propel you toward them.)</div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span>我想我知道到底是怎么一回事了。<span class="topic-sent-zh">十多年来，我在网上花了好多时间，在因特网的信息汪洋中冲浪、搜寻、添加。</span>对作家而言，网络像个天上掉下来的聚宝盆。过去要在书堆里或图书馆的期刊阅览室中花上好几天做的研究，现在几分钟就齐活。“谷歌”几下，快速点开几个链接，就可以找到我所需要的事实或者精炼的引证。<span class="topic-sent-zh">即使在工作之余，我也很有可能在信息丰富的网络里遨游——收发电子邮件、浏览头条新闻、点击博客、看视频、听播客或者只是从一个链接跳转到另一个链接。</span>（超链接常被比作脚注，但是和脚注不一样，超链接不仅仅链接到相关作品；它们还驱使你去点击它们。）</div>
   </div>
@@ -1609,7 +1616,7 @@
       <span class="para-num">Paragraph 3</span>
       <span class="main-idea">【段落主旨】核心论点（麦克卢汉媒介观）：网络并非被动的信息管道，它正在重塑我们的思维方式、削弱专注与沉思能力，使阅读从“深潜”变成“水上疾驰”。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Media shape how we think: the Net is eroding deep concentration, turning scuba-diving readers into surface skimmers.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> The Net is our <span class="kw">conduit</span> for information, <span class="kw">duly</span> applauded as a <span class="kw">boon</span> to thinking — yet at a price. Media shape thought; the Net is <span class="kw">chipping away at</span> concentration. Once a <span class="kw">scuba diver</span> in words, I now <span class="kw">zip along</span> the surface.</div>
   <div class="en-text">For me, as for others, the Net is becoming a universal medium, the <span class="kw">conduit</span> <span class="syn">(channel / pipeline / medium)</span> for most of the information that flows through my eyes and ears and into my mind. The advantages of having immediate access to such an incredibly rich store of information are many, and they've been widely described and <span class="kw">duly</span> <span class="syn">(appropriately / properly / deservedly)</span> applauded. "The perfect recall of silicon memory," <em>Wired</em>'s Clive Thompson has written, "can be an enormous <span class="kw">boon</span> <span class="syn">(benefit / advantage / blessing)</span> to thinking." But that boon comes at a price. As the media theorist Marshall McLuhan pointed out in the 1960s, media are not just passive channels of information. <span class="topic-sent">They supply the stuff of thought, but they also shape the process of thought. And what the Net seems to be doing is <span class="kw">chipping away at</span> <span class="syn">(eroding / gradually weakening / undermining)</span> my capacity for concentration and contemplation.</span> My mind now expects to take in information the way the Net distributes it: in a swiftly moving stream of particles. Once I was a <span class="kw">scuba diver</span> <span class="syn">(deep-sea diver)</span> in the sea of words. Now I <span class="kw">zip along</span> <span class="syn">(speed along / skim rapidly)</span> the surface like a guy on a Jet Ski.</div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span>对我来说，像对其他人也一样，网络已经成为了一种通用的媒介，大部分信息都通过这个渠道进入我们的眼、耳，最后进入我们的大脑。能从这样一个异常丰富的信息库中直接获取信息，其优点是很多的，而且也得到了广泛的描述和适当的赞誉。“硅存储器的完美记忆性，”《连线》杂志的克莱夫·汤普森写道，“对于思想来说是一个大实惠。”但是这个实惠是要付出代价的。就像媒体理论家马歇尔·麦克卢恩在上世纪60年代所指出的那样，媒体可不只是被动的信息渠道。<span class="topic-sent-zh">它们不但提供了思想的源泉，也塑造了思想的进程。网络似乎粉碎了我专注与沉思的能力。</span>现如今，我的脑袋就盼着以网络提供信息的方式来获取信息：飞快的微粒运动。曾经我是文字海洋中的潜水者，现在我则像是摩托艇骑手在海面上风驰电掣。</div>
   </div>
@@ -1618,7 +1625,7 @@
       <span class="para-num">Paragraph 4</span>
       <span class="main-idea">【段落主旨】普遍现象与例证一（Scott Karp）：这并非作者个例，许多文学界友人及博主（如曾经嗜书如命的斯科特·卡普）都出现了无法专注读长文甚至彻底放弃读书的现象。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Literary friends and blogger Scott Karp report the same change—even voracious book lovers struggle to stay focused.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Literary friends share my trouble staying focused. Blogger Scott Karp, once a <span class="kw">voracious</span> reader, stopped reading books and <span class="kw">speculates on</span> why: not just how he reads, but how he thinks has changed.</div>
   <div class="en-text"><span class="topic-sent">I'm not the only one.</span> When I mention my troubles with reading to friends and acquaintances—literary types, most of them—many say they're having similar experiences. <span class="topic-sent">The more they use the Web, the more they have to fight to stay focused on long pieces of writing.</span> Some of the bloggers I follow have also begun mentioning the phenomenon. Scott Karp, who writes a blog about online media, recently confessed that he has stopped reading books altogether. "I was a lit major in college, and used to be a <span class="kw">voracious</span> <span class="syn">(avid / insatiable / eager)</span> book reader," he wrote. "What happened?" He <span class="kw">speculates on</span> <span class="syn">(ponders / guesses about / reflects on)</span> the answer: "What if I do all my reading on the web not so much because the way I read has changed, i.e. I'm just seeking convenience, but because the way I think has changed?"</div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span><span class="topic-sent-zh">我并不是唯一一个有此感觉的人。</span>当我向文学界的朋友和熟人提到我在阅读方面的困扰，许多人说他们也有同样的感受。<span class="topic-sent-zh">他们上网越多，在阅读长文章时，就越难集中精力。</span>我所关注的一些博主也提到了类似的现象。斯科特·卡普开了一个有关在线媒体的博客，最近他承认自己已经完全不读书了。“我大学读的是文学专业，曾经是一个嗜书如命的人，”他写道。“到底发生了什么事呢？”他推测出了一个答案：“如果对我来说，通过网络来阅读的真正理由与其说是我的阅读方式发生了改变，比如，我只是图个方便，不如说是我的思维方式在发生变化，那么我该怎么办呢？”</div>
   </div>
@@ -1627,7 +1634,7 @@
       <span class="para-num">Paragraph 5</span>
       <span class="main-idea">【段落主旨】例证二（Bruce Friedman）：医学教授布鲁斯·弗里德曼同样丧失了深度阅读能力，其思维呈现出“断奏式”的碎片化特征，连几段话的博客都只能略读。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Pathologist Bruce Friedman says his thinking has become choppy and “staccato,” leaving him unable to read long works.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Bruce Friedman lost the ability to absorb a <span class="kw">longish</span> article. He <span class="kw">elaborated on</span> this: his thinking turned “<span class="kw">staccato</span>,” scanning short passages and skimming even brief posts.</div>
   <div class="en-text"><span class="topic-sent">Bruce Friedman, who blogs regularly about the use of computers in medicine, also has described how the Internet has altered his mental habits.</span> "I now have almost totally lost the ability to read and absorb a <span class="kw">longish</span> <span class="syn">(fairly long / somewhat lengthy)</span> article on the web or in print," he wrote earlier this year. A pathologist who has long been on the faculty of the University of Michigan Medical School, Friedman <span class="kw">elaborated on</span> <span class="syn">(expanded on / explained in detail)</span> his comment in a telephone conversation with me. <span class="topic-sent">His thinking, he said, has taken on a "<span class="kw">staccato</span>" <span class="syn">(choppy / disconnected / fragmented)</span> quality, reflecting the way he quickly scans short passages of text from many sources online.</span> "I can't read <em>War and Peace</em> anymore," he admitted. "I've lost the ability to do that. Even a blog post of more than three or four paragraphs is too much to absorb. I skim it."</div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span><span class="topic-sent-zh">布鲁斯·弗里德曼经常撰写有关电脑在医学领域应用的文章。他在早些时候同样提到因特网如何改变了他的思维习惯。</span>“稍长些的文章，不管是网上的还是已经出版的，我现在几乎已经完全丧失了阅读它们的能力。”在密歇根大学医学院长期任教的病理学家布鲁斯·弗里德曼在电话里告诉我，<span class="topic-sent-zh">由于上网快速浏览文章的习惯，他的思维呈现出一种“碎读”特性。</span>“我再也读不了《战争与和平》了。”弗里德曼承认，“我失去了这个本事。即便是一篇长达三四段的博客也难以消化。我只能略微浏览一下。”</div>
   </div>
@@ -1636,7 +1643,7 @@
       <span class="para-num">Paragraph 6</span>
       <span class="main-idea">【段落主旨】实证研究支撑（伦敦大学学院研究）：个人轶事不足为凭，但一项历时五年的学术研究表明，人们在线研究时普遍呈现“浅尝辄止、频繁跳出”的浏览模式，阅读和思考方式正经历巨变。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> A five-year UCL study confirms a sea change: online readers mostly skim briefly and bounce between pages.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> <span class="kw">Anecdotes</span> prove little, yet a UCL study signals a <span class="kw">sea change</span> in reading. Examining logs from the British Library and a UK <span class="kw">consortium</span>, scholars found visitors skim, bounce after two pages, and rarely return.</div>
   <div class="en-text"><span class="kw">Anecdotes</span> <span class="syn">(personal stories / accounts)</span> alone don't prove much. And we still await the long-term neurological and psychological experiments that will provide a definitive picture of how the Internet use affects cognition. <span class="topic-sent">But a recently published study of online research habits, conducted by scholars from University College London, suggests that we may well be in the midst of a <span class="kw">sea change</span> <span class="syn">(profound transformation / radical shift)</span> in the way we read and think.</span> As part of the five-year research program, the scholars examined computer logs documenting the behavior of visitors to two popular research sites, one operated by the British Library and one by a UK educational <span class="kw">consortium</span> <span class="syn">(alliance / association / union)</span>, that provide access to journal articles, e-books, and other sources of written information. <span class="topic-sent">They found that people using the sites exhibited "a form of skimming activity", hopping from one source to another and rarely returning to any source they'd already visited.</span> They typically read no more than one or two pages of an article or book before they would "bounce" out to another site. Sometimes they'd save a long article, but there's no evidence that they ever went back and actually read it.</div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span>仅仅是趣闻轶事还不能证明什么。我们仍在等待长期的神经学和心理学的实验，这将给因特网如何影响到我们的认识一个权威的定论。<span class="topic-sent-zh">伦敦大学学院的学者做了一个网络研读习惯的研究并发表了研究结果。该研究指出，我们可能已经彻底置身于阅读与思考方式的巨变之中了。</span>作为五年研究计划的一部分，学者们检测了计算机日志，它跟踪记录了两个流行的搜索网站的用户行为。其中一个网站是英国图书馆的，另一个是英国教育社团的，他们提供了期刊论文、电子书以及其他一些文献资源。<span class="topic-sent-zh">他们发现，人们上网时呈现出“一种浮光掠影般的形式”，总是从一个资源跳到另一个资源，并且很少返回他们之前访问过的资源。</span>他们常常还没读完一两页文章或书籍，就“弹”出来转到另一个网页去了。有时候他们会保存一个篇幅长的文章，但没有任何证据表明他们曾经返回去认真阅读。</div>
   </div>
@@ -1645,7 +1652,7 @@
       <span class="para-num">Paragraph 7</span>
       <span class="main-idea">【段落主旨】专家观点（玛丽安·沃尔夫）：互联网虽增加了阅读总量，却推崇“效率与即时性”，削弱了深度阅读能力，使我们沦为“单纯的信息解码器”，丧失了深度诠释与联结的能力。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Psychologist Maryanne Wolf warns that fast online reading weakens deep interpretation, reducing us to mere decoders.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Thanks to online text, <span class="kw">not to mention</span> texting, we read more — but differently. Wolf warns Net efficiency weakens deep reading: we become mere <span class="kw">decoders</span>, while deep interpretation stays <span class="kw">disengaged</span>.</div>
   <div class="en-text">Thanks to the ubiquity of text on the Internet, <span class="kw">not to mention</span> <span class="syn">(let alone / to say nothing of / besides)</span> the popularity of text-messaging on cell phones, we may well be reading more today than we did in the 1970s or 1980s, when television was our medium of choice. <span class="topic-sent">But it's a different kind of reading, and behind it lies a different kind of thinking—perhaps even a new sense of the self.</span> "We are not only what we read," says Maryanne Wolf, a developmental psychologist at Tufts University and the author of <em>Proust and the Squid: The Story and Science of the Reading Brain</em>, "We are how we read." <span class="topic-sent">Wolf worries that the style of reading promoted by the Net, a style that puts "efficiency" and "immediacy" above all else, may be weakening our capacity for the kind of deep reading that emerged when an earlier technology, the printing press, made long and complex works of prose commonplace.</span> When we read online, she says, we tend to become "mere <span class="kw">decoders</span> <span class="syn">(interpreters / parsers / processors)</span> of information". Our ability to interpret text, to make the rich mental connections that form when we read deeply and without distraction, remains largely <span class="kw">disengaged</span> <span class="syn">(inactive / detached / unused)</span>.</div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span>多亏铺天盖地的网络文本，更别说当下时兴的手机短信，可供我们阅读的东西很可能比上世纪七八十年代要多了，那时，我们选择的媒体还是电视。<span class="topic-sent-zh">但是，这已是另一种阅读模式，背后隐藏的是另一种思考方式——也许甚至是一种全新的自我意识。</span>“不仅阅读的内容塑造了我们，”塔夫茨大学的发展心理学家、《普鲁斯特与鱿鱼：阅读思维的科学与故事》的作者玛丽安娜·沃尔夫说，“阅读方式也体现了我们自身。”<span class="topic-sent-zh">沃尔夫担忧，网络所倡导的将“丰富”与“时效性”置于首位的阅读方式可能已经削弱了那种深度阅读能力。</span>深度阅读能力的形成应归功于早期印刷术的发明，有了它，长而复杂的散文作品也相当普遍了。然而，她说，当我们在线阅读时，我们往往只是“信息解码器”而已。我们对文句的诠释，心无旁骛、深度阅读时形成的丰富的精神联系，这些能力很大程度上已经消失了。</div>
   </div>
@@ -1654,7 +1661,7 @@
       <span class="para-num">Paragraph 8</span>
       <span class="main-idea">【段落主旨】脑科学原理：阅读并非人类本能，而是后天习得的技能；不同的文字体系（如表意文字与拼音文字）及阅读媒介都会塑造出截然不同的大脑神经回路。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Because reading is a learned skill rather than an instinct, different scripts and media weave different brain circuits.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Reading is not <span class="kw">etched</span> into genes; media shape neural circuits. Readers of <span class="kw">ideograms</span> form different circuits affecting visual and <span class="kw">auditory</span> processing — so Net reading weaves different circuits from books.</div>
   <div class="en-text"><span class="topic-sent">Reading, explains Wolf, is not an instinctive skill for human beings.</span> It's not <span class="kw">etched</span> <span class="syn">(engraved / imprinted / carved)</span> into our genes the way speech is. We have to teach our minds how to translate the symbolic characters we see into the language we understand. <span class="topic-sent">And the media or other technologies we use in learning and practicing the craft of reading play an important part in shaping the neural circuits inside our brains.</span> Experiments demonstrate that readers of <span class="kw">ideograms</span> <span class="syn">(pictographs / logograms / character-based scripts)</span>, such as the Chinese, develop a mental circuitry for reading that is very different from the circuitry found in those of us whose written language employs an alphabet. The variations extend across many regions of the brain, including those that govern such essential cognitive functions as memory and the interpretation of visual and <span class="kw">auditory</span> <span class="syn">(hearing / acoustic)</span> stimuli. We can expect as well that the circuits woven by our use of the Net will be different from those woven by our reading of books and other printed works.</div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span><span class="topic-sent-zh">沃尔夫认为，阅读并非人类与生俱来的技巧，它不像说话那样融入了我们的基因。</span>我们得训练自己的大脑，让它学会如何将我们所看到的字符译解成自己可以理解的语言。<span class="topic-sent-zh">而媒体或其他我们用于学习和练习阅读的技术在塑造我们大脑的神经电路中扮演着重要角色。</span>实验表明，表意字读者（如中国人）为阅读所创建的神经电路和我们这些用字母语言的人有很大的区别。这种变化延伸到大脑的多个区域，包括那些支配诸如记忆、视觉诠释和听觉刺激这样的关键认知功能的部位。我们可以预料，使用网络阅读形成的思维，一定也和通过阅读书籍及其他印刷品形成的思维不一样。</div>
   </div>
@@ -1663,7 +1670,7 @@
       <span class="para-num">Paragraph 9</span>
       <span class="main-idea">【段落主旨】历史典故引入（尼采与打字机）：1882年，视力衰退、饱受头痛折磨的尼采买了一台打字机，通过盲打得以重新继续写作。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> When failing eyesight nearly ended Nietzsche’s writing in 1882, buying a typewriter rescued him through touch-typing.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> In 1882, Nietzsche bought a typewriter as failing vision kept <span class="kw">bringing on</span> headaches and forced him to <span class="kw">curtail</span> writing. Touch-typing rescued him so words could flow again.</div>
   <div class="en-text"><span class="topic-sent">Sometime in 1882, Friedrich Nietzsche bought a typewriter.</span> His vision was failing, and keeping his eyes focused on a page had become exhausting and painful, often <span class="kw">bringing on</span> <span class="syn">(causing / triggering / inducing)</span> crushing headaches. He had been forced to <span class="kw">curtail</span> <span class="syn">(cut back / reduce / restrict)</span> his writing, and he feared that he would soon have to give it up. <span class="topic-sent">The typewriter rescued him, at least for a time.</span> Once he had mastered touch-typing, he was able to write with his eyes closed, using only the tips of his fingers. Words could once again flow from his mind to the page.</div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span><span class="topic-sent-zh">1882年，弗里德里希·尼采买了台打字机。</span>此时的他，视力下降得厉害，长时间盯着一张纸会令他感觉疲惫、疼痛，还常常引起剧烈的头痛。他只得被迫缩减他的写作时间，并担心自己今后恐怕不得不放弃写作了。<span class="topic-sent-zh">但打字机救了他，起码一度挽救过他。</span>他终于熟能生巧，闭着眼睛只用手指尖也能打字——盲打。心中的词句又得以倾泻于纸页之上了。</div>
   </div>
@@ -1672,7 +1679,7 @@
       <span class="para-num">Paragraph 10</span>
       <span class="main-idea">【段落主旨】典故深化（工具反塑思想）：打字机悄然改变了尼采的文风，使其更加简练、如电报般短促——印证了“书写/阅读工具会影响并塑造人类思想”的论点。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Yet the typewriter subtly altered Nietzsche’s prose into tighter, terser lines—proving our tools shape our thoughts.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Yet the machine changed his style: his <span class="kw">terse</span> prose grew tighter and telegraphic. A friend noted he might <span class="kw">take to</span> a new idiom, as thoughts depend on writing tools.</div>
   <div class="en-text"><span class="topic-sent">But the machine had a subtler effect on his work.</span> One of Nietzsche's friends, a composer, noticed a change in the style of his writing. <span class="topic-sent">His already <span class="kw">terse</span> <span class="syn">(concise / brief / curt / succinct)</span> prose had become even tighter, more telegraphic.</span> "Perhaps you will through this instrument even <span class="kw">take to</span> <span class="syn">(adopt / develop a liking for / turn to)</span> a new idiom," the friend wrote in a letter, noting that, in his own work, his "'thoughts' in music and language often depend on the quality of pen and paper."</div>
     <div class="zh-box"><span class="zh-label">【官方参考译文】</span><span class="topic-sent-zh">然而，新机器也使其作品的风格发生了微妙的变化。</span>尼采的一个作曲家朋友注意到他行文风格的改变。<span class="topic-sent-zh">他那已经十分简练的行文变得更紧凑、更电文式了。</span>“或许就因为这个仪器，你甚至可能会喜欢上一个新短语，”这位朋友在一封信中提到，在他自己的作品中，他“在音乐和语言方面的‘思想’常常要依赖于笔和纸的质量”。</div>
   </div>
@@ -1713,7 +1720,7 @@
       <span class="para-num">Paragraph 1</span>
       <span class="main-idea">【段落主旨】故事开端：因码头工人突然罢工、轮船无法靠港，叙述者被迫滞留墨西哥港口维拉克鲁斯。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> A sudden dockworkers’ strike traps the narrator in the Mexican port of Vera Cruz.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> I came to Vera Cruz to catch a ship, but <span class="kw">to my dismay</span> a strike meant it would not <span class="kw">put in</span>; I was stuck.</div>
   <div class="en-text">
       I had come to Vera Cruz from Mexico City to catch one of the Ward Company&rsquo;s white cool ships to Yucatan; and found <span class="kw">to my dismay</span> <span class="syn">(to my disappointment / distress)</span> that, a dock strike having been declared over-night, my ship would not <span class="kw">put in</span> <span class="syn">(enter port / dock)</span>. <span class="topic-sent">I was stuck in Vera Cruz.</span>
     </div>
@@ -1728,7 +1735,7 @@
       <span class="para-num">Paragraph 2</span>
       <span class="main-idea">【段落主旨】交代场景：叙述者在广场旁的凉爽拱廊下小酌，静观加勒比海沿岸形形色色的过往人群。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> From a shaded hotel arcade overlooking the plaza, he watches the colorful Caribbean crowd pass by.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> I stayed at Hotel Diligencias, sat under the <span class="kw">arcade</span>, and watched the <span class="kw">motley</span> crowd ranging from <span class="kw">ebony</span> to <span class="kw">ivory</span>.</div>
   <div class="en-text">
       I took a room in the Hotel Diligencias overlooking the plaza and spent the morning looking at the sights of the town. <span class="topic-sent">Having seen all that was to be seen, I sat down in the coolness of the <span class="kw">arcade</span> <span class="syn">(covered passage / colonnade)</span> that surrounded the square and ordered a drink.</span> I watched the people crossing the square; Negroes, Indians, Creoles, and Spanish, the <span class="kw">motley</span> <span class="syn">(diverse / assorted / mixed)</span> people of the Spanish Main; and they varied in color from <span class="kw">ebony</span> <span class="syn">(jet-black)</span> to <span class="kw">ivory</span> <span class="syn">(creamy-white)</span>.
     </div>
@@ -1743,7 +1750,7 @@
       <span class="para-num">Paragraph 3</span><span class="risk-tag">高危段</span>
       <span class="main-idea">【段落主旨】初遇红发乞丐：细致刻画乞丐触目惊心的外貌——耀眼的红发、衣衫褴褛、骨瘦如柴。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> A gaunt, ragged beggar with startlingly vivid red hair and beard catches his eye.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> A beggar with <span class="kw">startling</span> red hair caught my eye. His trousers and <span class="kw">singlet</span> were <span class="kw">grimy</span>, <span class="kw">foul</span> <span class="kw">tatters</span> that barely <span class="kw">held together</span>; through <span class="kw">rents</span> I saw the ribs of his <span class="kw">wasted</span> body.</div>
   <div class="en-text">
       <span class="topic-sent">My attention was attracted by a beggar who had hair and beard of a red so vivid that it was <span class="kw">startling</span> <span class="syn">(shocking / striking)</span>.</span> He wore only a pair of trousers and a cotton <span class="kw">singlet</span> <span class="syn">(sleeveless undershirt / vest)</span>, but they were <span class="kw">tatters</span> <span class="syn">(rags / shredded clothes)</span>, <span class="kw">grimy</span> <span class="syn">(filthy / dirt-covered)</span> and <span class="kw">foul</span> <span class="syn">(disgusting / stinking)</span>, that barely <span class="kw">held together</span> <span class="syn">(stayed intact)</span>. I have never seen anyone so thin; his legs, his naked arms were but skin and bone, and through the <span class="kw">rents</span> <span class="syn">(tears / rips)</span> of his singlet you saw every rib of his <span class="kw">wasted</span> <span class="syn">(emaciated / shriveled)</span> body; you could count the bones of his dust-covered feet.
     </div>
@@ -1758,7 +1765,7 @@
       <span class="para-num">Paragraph 4</span><span class="risk-tag">高危段</span>
       <span class="main-idea">【段落主旨】诡异的乞讨方式：他不开口也不伸手，只是带着深沉的悲苦与绝望沉默凝视，叙述者摇头示意无钱可给。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Unlike other beggars, the man neither speaks nor begs—he simply stares with haunting wretchedness.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> He never spoke or held out his hand — he stared with <span class="kw">dreadful</span> <span class="kw">wretchedness</span> and <span class="kw">despair</span>, silent and <span class="kw">immobile</span>, gazing <span class="kw">steadfastly</span>. Having nothing, so he wouldn’t wait <span class="kw">in vain</span>, I shook my head.</div>
   <div class="en-text">
       <span class="topic-sent">He was the only one of the beggars who did not speak. He did not even hold out his hand, he merely looked at you, but with such <span class="kw">wretchedness</span> <span class="syn">(misery / anguish)</span> in his eyes, such <span class="kw">despair</span> <span class="syn">(hopelessness / dejection)</span> in his attitude, it was <span class="kw">dreadful</span> <span class="syn">(horrible / appalling)</span>;</span> he stood on and on, silent and <span class="kw">immobile</span> <span class="syn">(motionless / still)</span>, gazing <span class="kw">steadfastly</span> <span class="syn">(fixedly / unwaveringly)</span>, and then, if you took no notice of him, he moved slowly to the next table. I had nothing to give him and when he came to me, so that he should not wait <span class="kw">in vain</span> <span class="syn">(to no avail / fruitlessly)</span>, I shook my head.
     </div>
@@ -1773,7 +1780,7 @@
       <span class="para-num">Paragraph 5</span>
       <span class="main-idea">【段落主旨】令人震撼的残破之躯：乞丐对摇头毫无反应，眼神悲怆、形似神智失常，宛如&ldquo;人性的残骸&rdquo;。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Even when refused, the immobile beggar looks like a broken, insane wreck of humanity.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> He ignored my refusal and stared tragically. I had never seen such a <span class="kw">wreck of humanity</span>; he scarcely looked <span class="kw">sane</span>. <span class="kw">At length</span> he moved on.</div>
   <div class="en-text">
       But he paid no attention. He stood in front of me, for as long as he stood at the other tables, looking at me with tragic eyes. <span class="topic-sent">I have never seen such a <span class="kw">wreck of humanity</span> <span class="syn">(ruined human being / broken shell of a man)</span>.</span> There was something terrifying in his appearance. He did not look quite <span class="kw">sane</span> <span class="syn">(rational / mentally sound)</span>. <span class="kw">At length</span> <span class="syn">(finally / eventually)</span> he passed on.
     </div>
@@ -1788,7 +1795,7 @@
       <span class="para-num">Paragraph 6</span>
       <span class="main-idea">【段落主旨】傍晚再遇与伏笔：傍晚再见乞丐，他却唯独绕过了叙述者的桌子（为后文&ldquo;早已认出我&rdquo;埋下伏笔）。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> That evening the beggar returns to the plaza, strangely skipping only the narrator’s table.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> That evening I saw the red-bearded man stand with a <span class="kw">piteous</span> air before other tables, but he skipped mine — I assumed he remembered getting nothing.</div>
   <div class="en-text">
       It was still very hot, towards evening a breath of air coming in through the windows tempted me into the plaza. I saw once more that strange, red-bearded fellow and watched him stand motionless, with the crushed and <span class="kw">piteous</span> <span class="syn">(pitiful / pathetic)</span> air, before one table after another. <span class="topic-sent">He did not stop before mine.</span> I supposed he remembered me from the morning and having failed to get anything from me then thought it useless to try again.
     </div>
@@ -1803,7 +1810,7 @@
       <span class="para-num">Paragraph 7</span>
       <span class="main-idea">【段落主旨】似曾相识之感：夜深人散时，叙述者突然涌起一种强烈的直觉——自己曾见过此人，却一时想不起何时何地。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Late at night, the narrator feels a sudden, nagging certainty that he knows this man from somewhere.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> I stayed until the <span class="kw">thinning</span> crowd left, suddenly feeling sure I had <span class="kw">come across</span> him before.</div>
   <div class="en-text">
       Since there was nothing else to do, I stayed on till the <span class="kw">thinning</span> <span class="syn">(dispersing / dwindling)</span> crowd suggested it was bed-time. <span class="topic-sent">I had suddenly a strange feeling that I had seen him before. I felt sure that I had <span class="kw">come across</span> <span class="syn">(encountered / run into)</span> him, but when and where I could not tell.</span>
     </div>
@@ -1818,7 +1825,7 @@
       <span class="para-num">Paragraph 8</span><span class="risk-tag">高危段</span>
       <span class="main-idea">【段落主旨】次日苦思无果：叙述者仔细端详却未在其眼中捕捉到相认的微光，绞尽脑汁仍想不起往事，烦躁不已。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> The next day he watches closely and racks his brains, exasperated that the memory still eludes him.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> Next day I watched him closely, sure I knew him, yet could <span class="kw">recall</span> no <span class="kw">circumstances</span> and saw no <span class="kw">gleam</span> of <span class="kw">recollection</span>. I <span class="kw">racked my brains</span>; failing <span class="kw">exasperated</span> me like a name <span class="kw">on the tip of your tongue</span> that <span class="kw">eludes</span> you as the day <span class="kw">wore on</span>.</div>
   <div class="en-text">
       I spent my second day at Vera Cruz as I had spent the first. But I watched for the coming of the red-haired beggar, and as he stood at the tables near mine I examined him with attention. I felt certain now that I had seen him somewhere. I even felt certain that I had known him and talked to him, but I still could <span class="kw">recall</span> <span class="syn">(remember / recollect)</span> none of the <span class="kw">circumstances</span> <span class="syn">(details / conditions)</span>. Once more he passed my table without stopping and when his eyes met mine I looked in them for some <span class="kw">gleam</span> <span class="syn">(glint / flash)</span> of <span class="kw">recollection</span> <span class="syn">(memory / remembrance)</span>. Nothing. <span class="topic-sent">I <span class="kw">racked my brains</span> <span class="syn">(thought very hard / strained my memory)</span>. I went over in my mind the possible occasions when I might have met him. Not to be able to place him <span class="kw">exasperated</span> <span class="syn">(infuriated / annoyed intensely)</span> me as it does when you try to remember a name that is <span class="kw">on the tip of your tongue</span> <span class="syn">(almost recalled / about to be remembered)</span> and yet <span class="kw">eludes</span> <span class="syn">(evades / escapes)</span> you.</span> The day <span class="kw">wore on</span> <span class="syn">(dragged on / passed slowly)</span>.
     </div>
@@ -1833,7 +1840,7 @@
       <span class="para-num">Paragraph 9</span>
       <span class="main-idea">【段落主旨】情节转折与记忆触发：周日广场上警察一记响亮的皮鞭抽打在乞丐身上，乞丐逆来顺受的惨状猛然击醒了叙述者的记忆。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> On Sunday, a policeman lashes the silent beggar with a whip, instantly jolting the narrator’s memory awake.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> On Sunday, a policeman guarding the public from <span class="kw">importunities</span> gave the silent beggar a <span class="kw">resounding</span> <span class="kw">whack</span> with his <span class="kw">thong</span>. He <span class="kw">winced</span> without <span class="kw">protest</span> or <span class="kw">resentment</span> — and the blow suddenly jogged my memory.</div>
   <div class="en-text">
       It was Sunday and the plaza was more crowded than ever. As usual the red-haired beggar came along, a terrifying figure in his silence. He was standing in front of a table only two from mine, without a gesture. Then I saw the policeman who at intervals tried to protect the public from the <span class="kw">importunities</span> <span class="syn">(persistent demands / pestering)</span> of all these beggars sneak round a column and give him a <span class="kw">resounding</span> <span class="syn">(loud / echoing)</span> <span class="kw">whack</span> <span class="syn">(blow / strike)</span> with his <span class="kw">thong</span> <span class="syn">(leather whip / strap)</span>. His thin body <span class="kw">winced</span> <span class="syn">(flinched / recoiled in pain)</span>, but he made no <span class="kw">protest</span> <span class="syn">(objection / complaint)</span> and showed no <span class="kw">resentment</span> <span class="syn">(bitterness / indignation)</span>. <span class="topic-sent">The cruel stripe had whipped my memory and suddenly I remembered.</span>
     </div>
@@ -1848,7 +1855,7 @@
       <span class="para-num">Paragraph 10</span><span class="risk-tag">高危段</span>
       <span class="main-idea">【段落主旨】回忆二十年前的罗马：他曾是二十年前在罗马偶遇的英俊青年——辞职追梦、傲慢自负、虚荣心极强的立志作家。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Twenty years earlier in Rome, this man was a handsome, arrogant young writer who quit his job for art.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> I remembered him from twenty years ago in Rome, at a <span class="kw">macaroni</span> restaurant <span class="kw">frequented</span> by art students holding <span class="kw">interminable</span> debates. He had <span class="kw">thrown it over</span> to write; he was <span class="kw">arrogant</span>, beyond our <span class="kw">tolerance</span>, called us <span class="kw">poor fish</span>, <span class="kw">despised</span> our <span class="kw">censure</span>, and had huge <span class="kw">vanity</span>.</div>
   <div class="en-text">
       <span class="topic-sent">Not his name; that escaped me still, but everything else. He must have recognized me, for I have not changed very much in twenty years, and that was why after that first morning he had never paused in front of my table.</span> Yes, it was twenty years since I had known him. I was spending a winter in Rome and every evening I used to dine in a restaurant in the Via Sistina where you got excellent <span class="kw">macaroni</span> <span class="syn">(tube-shaped pasta)</span> and a good bottle of wine. It was <span class="kw">frequented</span> <span class="syn">(regularly visited / patronized)</span> by a little band of English and American art students, and one or two writers; and we used to stay late into the night engaged in <span class="kw">interminable</span> <span class="syn">(endless / wearisomely long)</span> arguments upon art and literature. He was only a boy then, he could not have been more than 22; and with his blue eyes, straight nose, and red hair he was pleasing to look at. I remembered that he spoke a great deal of Central America, he had had a job with the American Fruit Company, but had <span class="kw">thrown it over</span> <span class="syn">(abandoned / given up)</span> because he wanted to be a writer. <span class="topic-sent">He was not popular among us because he was <span class="kw">arrogant</span> <span class="syn">(haughty / conceited)</span> and we were none of us old enough to take the arrogance of youth with <span class="kw">tolerance</span> <span class="syn">(patience / forbearance)</span>.</span> He thought us <span class="kw">poor fish</span> <span class="syn">(fools / unworthy people)</span> and did not hesitate to tell us so. He would not show us his work, because our praise meant nothing to him and he <span class="kw">despised</span> <span class="syn">(scorned / looked down upon)</span> our <span class="kw">censure</span> <span class="syn">(severe criticism / condemnation)</span>, his <span class="kw">vanity</span> <span class="syn">(excessive pride / conceit)</span> was enormous.
     </div>
@@ -1863,7 +1870,7 @@
       <span class="para-num">Paragraph 11</span><span class="risk-tag">高危段</span>
       <span class="main-idea">【段落主旨】今昔剧变令人骇然：回想他昔日的意气风发与如今的凄惨沦落，叙述者内心翻涌、惊骇不已，在暮色中追寻并在教堂台阶上找到了他。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Shocked by his total downfall, the narrator searches at dusk and finds him sitting on church steps.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> I recalled his <span class="kw">high spirits</span>, <span class="kw">vitality</span>, and <span class="kw">disinterestedness</span>. In <span class="kw">turmoil</span> and <span class="kw">aghast</span> that he was <span class="kw">reduced to</span> misery, I wondered what <span class="kw">deferred</span> hopes, <span class="kw">shattered</span> dreams, and lost illusions had <span class="kw">ground him to the dust</span>. As light was <span class="kw">waning</span>, I found him on church steps.</div>
   <div class="en-text">
       I recalled his <span class="kw">high spirits</span> <span class="syn">(exuberance / liveliness)</span>, his <span class="kw">vitality</span> <span class="syn">(energy / vigor)</span>, his confidence in the future, and his <span class="kw">disinterestedness</span> <span class="syn">(impartiality / detachment from self-interest)</span>. It was impossible that it was the same man, and yet I was sure of it. I stood up, paid for my drink, and went out into the plaza to find him. <span class="topic-sent">My thoughts were in a <span class="kw">turmoil</span> <span class="syn">(confusion / agitation)</span>. I was <span class="kw">aghast</span> <span class="syn">(horrified / appalled / shocked)</span>. I could never have imagined that he was <span class="kw">reduced to</span> <span class="syn">(brought down to / forced into)</span> this frightful misery.</span> I asked myself what had happened. What hopes <span class="kw">deferred</span> <span class="syn">(postponed / delayed)</span> had broken his spirit, what disappointments <span class="kw">shattered</span> <span class="syn">(crushed / destroyed)</span> him, and what lost illusions <span class="kw">ground him to the dust</span> <span class="syn">(crushed him utterly / humiliated him completely)</span>? I asked myself if nothing could be done. I walked round the plaza. The light was <span class="kw">waning</span> <span class="syn">(fading / diminishing)</span> and I was afraid I had lost him. Then I passed the church and saw him sitting on the steps. I went up to him.
     </div>
@@ -1878,7 +1885,7 @@
       <span class="para-num">Paragraph 12</span>
       <span class="main-idea">【段落主旨】直面过往：叙述者以一句简短的&ldquo;你还记得罗马吗？&rdquo;试图唤醒旧识。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Standing before his old acquaintance, the narrator softly asks: “Do you remember Rome?”</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> “Do you remember Rome?” I said.</div>
   <div class="en-text">
       <span class="topic-sent">&ldquo;Do you remember Rome?&rdquo; I said.</span>
     </div>
@@ -1893,7 +1900,7 @@
       <span class="para-num">Paragraph 13</span><span class="risk-tag">高危段</span>
       <span class="main-idea">【段落主旨】高潮与尊严的绝响：乞丐对旧友视若无睹，将叙述者塞入他手中的钞票揉成一团、弹向聒噪的秃鹰群，随后悄然消失。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> Saying nothing, the beggar crumples the narrator’s banknote, flicks it to squawking buzzards, and vanishes.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> He neither moved nor answered. I pressed a note into his hand; he <span class="kw">scrunched it up</span> and <span class="kw">flicked</span> it among <span class="kw">jangling</span> <span class="kw">buzzards</span>. Turning <span class="kw">instinctively</span>, I saw one <span class="kw">seize</span> it in its <span class="kw">beak</span>; when I looked back, he was gone.</div>
   <div class="en-text">
       He did not move. He did not answer. He took no more notice of me than if I were not standing before him. I did not know what to do. I took a yellow-backed note out of my pocket and pressed it in his hand, he did not give it a glance. <span class="topic-sent">But his hand moved a little, the thin claw-like fingers closed on the note and <span class="kw">scrunched it up</span> <span class="syn">(crumpled / crushed into a ball)</span>; he made it into a little ball and then <span class="kw">flicked</span> <span class="syn">(snapped / flipped quickly)</span> it into the air so that it fell among the <span class="kw">jangling</span> <span class="syn">(squawking / noisy)</span> <span class="kw">buzzards</span> <span class="syn">(vultures)</span>.</span> I turned my head <span class="kw">instinctively</span> <span class="syn">(automatically / involuntarily)</span> and saw one of them <span class="kw">seize</span> <span class="syn">(grab / snatch)</span> it in his <span class="kw">beak</span> <span class="syn">(bill)</span> and fly off followed by two others screaming behind it. When I looked back the man was gone.
     </div>
@@ -1908,7 +1915,7 @@
       <span class="para-num">Paragraph 14</span>
       <span class="main-idea">【段落主旨】戛然而止的尾声：留白收尾，叙述者在维拉克鲁斯又滞留三日，却再未见过这位昔日才俊。</span>
     </div>
-    <div class="en-gist"><span class="gist-tag">EN缩句</span> The narrator remains in Vera Cruz for three more days, never seeing the man again.</div>
+    <div class="en-gist"><span class="gist-tag">主干缩句</span> I stayed three more days in Vera Cruz and never saw him again.</div>
   <div class="en-text">
       <span class="topic-sent">I stayed three more days in Vera Cruz. I never saw him again.</span>
     </div>
@@ -1968,79 +1975,79 @@
       </div>
       <div class="para-card">
   <div class="para-header"><span class="para-num">Para 1</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】开篇点题：面对日新月异的变化，最佳保障是拥有灵活机敏、善于学习且能应对意外的优秀头脑。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> In a fast-changing world, the best insurance is a flexible mind that learns continuously and lands on its feet.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> We do little to educate for uncertainty; the best insurance is a good mind. Tomorrow needs flexible people who can <span class="kw">land on their feet</span> when jobs become <span class="kw">obsolete</span>.</div>
   <div class="en-text">For many years we have talked about education in a changing society but have done little to educate for uncertainty. <span class="topic-sent">Perhaps the best insurance we can offer for this uncertainty is the presence of a good mind. To develop a good mind the student must learn how to learn and develop a taste for learning.</span> The world of tomorrow needs flexible individuals, intelligently mobile individuals, individuals who can <span class="kw">land on their feet</span> <span class="syn">(recover quickly / bounce back)</span> when their jobs become technologically <span class="kw">obsolete</span> <span class="syn">(outdated / antiquated)</span>, individuals who can cope with the unexpected.</div>
   <div class="zh-box">多年来，我们一直在讨论日新月异的社会中的教育问题，却没有采取切实行动来教育人们如何应对变化。<span class="topic-sent-zh">或许面对变化，我们的最佳保障是拥有优秀的头脑。要培养优秀的头脑，学生需要掌握学习方法，培养学习兴趣。</span>未来的世界所需要的人才应该具备很强的适应能力，而且他们灵活而机敏，当其所从事的工作技术上落伍时，他们依然能够于逆境之中站稳脚跟，而且他们有能力应对突发的意外。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 2</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】核心辨析：区分“训练”（强化固定反应、重即时目标）与“教育”（促无限成长、倡终身学习）。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Training drills fixed habits for short-term goals, whereas education nurtures limitless, lifelong growth.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> We must distinguish training from education: training drills fixed responses for short-term goals; education fosters limitless, lifelong growth.</div>
   <div class="en-text"><span class="topic-sent">To educate for flexibility we must distinguish between training and education. To train is to emphasize fixed responses, to stress immediate goals to the neglect of long-term growth. To educate, however, is to foster limitless growth, lifelong learning, to develop the good mind.</span></div>
   <div class="zh-box"><span class="topic-sent-zh">要培养灵活的头脑，我们需要区别什么是训练，什么是教育。训练就是加强固定的反应，重视即时目标，而忽略长远发展。教育则旨在促进无限的成长，鼓励终生的学习，培养优秀的头脑。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 3</span><span class="main-idea">【段落主旨】借马克·吐温“猫跳炉子”的妙喻，形象说明“可训练”与“可教育”的本质差异。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Mark Twain’s stove-burned cat shows the gap: a cat can be trained to fear stoves, but not educated.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Mark Twain’s cat jumps on a hot stove and avoids both hot and cold stoves forever — a cat can be trained, not educated.</div>
   <div class="en-text">Mark Twain’s story about the cat is in order here. He said that a cat that jumps onto a hot stove will never jump on a hot stove again. Nor, he added, will she ever jump on a cold one. <span class="topic-sent">The cat can be trained but, contrary to what cat-lovers may say, cannot be educated.</span></div>
   <div class="zh-box">这里刚好可以用上马克·吐温讲的猫的故事。他说跳到热火炉上的猫再也不会往热火炉上跳。他还补充说，这猫甚至再也不会往冷的炉子上跳。<span class="topic-sent-zh">猫可以接受训练，不过，与爱猫人士的说法相反，猫是无法被教育的。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 4</span><span class="main-idea">【段落主旨】勾勒适应变化者的特质：视角新颖独创、不受传统与惯例束缚、自主规划人生航向。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> A flexibly educated person views the world freshly and charts their own course beyond habit.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> The flexibly educated see the world freshly, unchained to habit, and chart their own course.</div>
   <div class="en-text"><span class="topic-sent">The person educated for flexibility will see the world in a fresh, inventive way.</span> Such a person is not chained to the immediate, the customary, the habitual, not dependent on someone else to plan the route and how to get there. <span class="topic-sent">Such persons will chart their own course.</span></div>
   <div class="zh-box"><span class="topic-sent-zh">懂得应对变化的人看待世界的视角新颖、富有独创性。</span>这样的人不会受到眼前利益、传统惯例、固定习惯等的束缚，他无需依赖外人为他设定路线，指明途径。<span class="topic-sent-zh">这样的人懂得绘制自己的行程。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 5</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】提出教学原则：提倡具有高“转移价值”的学习经验，传授兼具当下实用性与未来普适性的技巧、态度与理念。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Good education favors experiences with high transfer value that apply to both present and future life.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> We must favor learning with high transfer value — skills and concepts that generalize to future needs.</div>
   <div class="en-text"><span class="topic-sent">To develop the flexible person with the good mind we must favor those learning experiences that have high transfer value to varied life situations;</span> we must learn how to teach skill, attitudes, and concepts so that they not only meet current needs but can be generalized to future needs as well.</div>
   <div class="zh-box"><span class="topic-sent-zh">为了培养具备优秀头脑和良好适应力的人，我们应该提倡那些能够适用于不同人生境遇、具有高“转移价值”的学习经验。</span>我们必须学习如何传授技巧、态度和理念，使它们不仅可以满足目前的需要，还具有普适性，能够满足未来的需要。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 6</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】论证艺术教育的重要性：化平常为新颖，提升感性意识与形式领悟力，实现见微知著。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Guidance in the fine arts sharpens perception and helps learners turn the ordinary into the creative.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Education includes fine arts: turning the commonplace into the creative heightens awareness so one sees and comprehends more.</div>
   <div class="en-text"><span class="topic-sent">Education for flexibility will certainly include guidance in the fine arts. If we accept Dewey’s definition of art as “the intensification of the ordinary”, then the teacher’s task is to help learners turn the commonplace into the creative.</span> Mel Strawn of Antioch College described this approach to learning as “a heightening of the individual’s perceptual awareness, an intensification of his sense of form. He sees more and comprehends more of what he sees.”</div>
   <div class="zh-box"><span class="topic-sent-zh">适应性教育无疑应该包含艺术教育。如果我们接受杜威的定义，认为艺术是“对平常事物的强化”，那么老师的职责应该是帮助学习者化平常为新颖。</span>安条克学院的梅尔·斯特朗将这种学习的方法描述为“提升个人的感性意识，增强对形式的领悟力。接受这种教育的人会于其所见之外有更多发现，更多感悟。”</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 7</span><span class="main-idea">【段落主旨】借林德伯格名言强调表达与分享的价值：真理唯有重返生活并被分享，方能化“领路之时”为“黄金之时”。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Sharing experiences in writing or talk turns sterile “hours of lead” into shared “hours of gold.”</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Lindbergh writes that experience is unfinished until shared; locked-up truth is <span class="kw">sterile</span> and must be <span class="kw">transmuted</span> from lead into gold.</div>
   <div class="en-text">In Anne Morrow Lindbergh’s book, <em>Hour of Gold, Hour of Lead: Diaries and Letters 1929–1932</em>, she says that “an experience was not finished until it was written or shared in conversation.” She also makes the point that “truth that is locked up in the heart—or in a diary—is <span class="kw">sterile</span> <span class="syn">(barren / unproductive)</span>.” <span class="topic-sent">It must be given back to life so that “the hour of lead” may be transformed or <span class="kw">transmuted</span> <span class="syn">(converted / changed)</span> into the hour of gold. The good mind is a sharing mind.</span></div>
   <div class="zh-box">安·莫罗·林德伯格在她的著作《黄金之时，领路之时，1929-1932年日记与信札》中说，“一次经历只有在写下来或对别人说说后才能算结束。”她还说，“深藏在心中或日记里的真理是没有结果的。”<span class="topic-sent-zh">真理必须重返生活，“领路之时”才可能被转换成黄金之时。优秀的头脑是善于分享的头脑。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 8</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】强调适应性教育的必备要素：欣然接受变化的态度源于自信，而缺乏安全感者则焦虑守旧、倒退走向未来。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Welcoming change requires self-confidence; insecure people fear change and walk backwards into the future.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Flexibility requires welcoming change, which needs faith in oneself. Insecure people dread change and walk backwards clinging to the past.</div>
   <div class="en-text"><span class="topic-sent">An inescapable element in education for flexibility is an attitude favorable to change.</span> This is hard to develop. It requires faith in oneself and in the future. <span class="topic-sent">Insecure people dread change; they walk backwards into the future, clinging anxiously and defensively to the past.</span></div>
   <div class="zh-box"><span class="topic-sent-zh">无可否认，适应性教育的要素之一是欣然接受变化的态度。</span>这种态度不易培养。它需要人们对自我以及未来充满信心。<span class="topic-sent-zh">缺乏安全感的人害怕变动。他们倒退着走向未来，焦虑而防卫性地牢牢抓紧过去。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 9</span><span class="main-idea">【段落主旨】剖析缺乏安全感者的心理画像：自我否定导致排斥他人、将世界压缩至狭小舒适圈、想开放却自觉无能为力。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> People who doubt their own worth reject others and shrink their lives into meager, safe limits.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Such people reject themselves and others, staying negative and shrinking their world to <span class="kw">meager</span> limits.</div>
   <div class="en-text"><span class="topic-sent">Often such people think they don’t amount to much. They do not accept themselves and consequently do not accept others.</span> Thus they remain either negative or emotionally immature in their outlook toward the future. Lacking insight into their own feelings of inadequacy and unimportance, they shrink their world to <span class="kw">meager</span> <span class="syn">(scanty / inadequate)</span> and manageable proportions. They may wish to be more flexible, more open-minded, but they do not feel up to it.</div>
   <div class="zh-box"><span class="topic-sent-zh">通常，这些人会认为自己微不足道。他们不接受自己，所以也不接受他人。</span>他们展望未来时，要么态度消极，要么怀着幼稚的情感。他们无法洞察自身的欠缺感和自卑感，将自己的世界压缩到了便于掌控的狭小范围。他们或许希望能够为人更加灵活，思想更加开放，但是他们觉得自己力所不能及。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 10</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】指明学校与大学的四大使命：以连续成功建立自信、营造鼓励变化的氛围、引导欣赏卓越与英雄、提供长期成人指导。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Schools should build confidence through repeated success, welcome change, and inspire students with great role models.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Schools must build confidence through success, foster a change-friendly atmosphere, showcase heroes, and guide students to have faith in the future.</div>
   <div class="en-text"><span class="topic-sent">What can the school and college do to build an attitude more favorable to the unprejudiced examination of new ideas? Certainly they can and must develop the self-confidence of students, build them up with repeated success instead of constant failure.</span> They can develop a group atmosphere friendly toward and supportive of change. Schools and colleges can help students admire what is admirable, become acquainted with heroic men and women who changed the world. They can provide continuing guidance in how to become a genuine person, one who has faith in the future, who has a good mind of his own.</div>
   <div class="zh-box"><span class="topic-sent-zh">学校和大学应该做些什么来培养积极的心态，使之能公正客观地评判新观点？显然他们可以而且必须培养学生的自信心，用连续的成功而不是反复的失败来激励学生。</span>他们可以营造一个适应变化、鼓励变化的集体氛围。学校和大学可以帮助学生学会欣赏卓越，了解改造世界的英雄人物。他们可以为学生提供长期的指导，教育他们成为真正的人，成为一个相信未来、拥有优秀头脑的人。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 11</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】借爱默生与塞内加名言论证“继续教育”的必然性：学校所授只是教育的方法，人应终身向未知学习。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Because society keeps evolving, continuing education is essential—schooling is only a means to lifelong learning.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Continuing education is necessary: schooling is only a means, and we must keep learning as long as we are ignorant.</div>
   <div class="en-text"><span class="topic-sent">To meet the striking social changes of the future, continuing education is a necessity.</span> Emerson put it this way: “The things taught in colleges and schools are not an education, but a means of education.” And Seneca noted that, “You should keep on learning as long as you’re ignorant.”</div>
   <div class="zh-box"><span class="topic-sent-zh">要迎接未来社会的巨大变革，继续教育是先决条件。</span>爱默生是这样说的：“学校传授的知识不能算是教育，而是一种教育的方法。”塞内加则指出，“只要你有不知道的，你就应该不断地学习。”</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 12</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】援引怀特海德警句：知识像鱼一样无法保鲜，反对无目的堆积而不加运用的僵化学习。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Today’s fact may be tomorrow’s fallacy; knowledge spoils like fish if hoarded passively without use.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> The flexible mind knows today’s fact may be tomorrow’s <span class="kw">fallacy</span>; knowledge spoils like fish, warning against <span class="kw">inert</span>, unutilized facts.</div>
   <div class="en-text"><span class="topic-sent">The flexibly educated person knows that today’s fact may be tomorrow’s <span class="kw">fallacy</span> <span class="syn">(misconception / falsehood)</span>. He agrees with Alfred North Whitehead that, “Knowledge does not keep any better than fish,”</span> and accepts his warning against “the aimless accumulation of precise knowledge, <span class="kw">inert</span> <span class="syn">(inactive / sluggish)</span> and unutilized.”</div>
   <div class="zh-box"><span class="topic-sent-zh">学会变通的人知道今天的事实或许是明天的谬误。他会赞同阿尔弗雷德·诺思·怀特海德的话，“知识和鱼一样无法保持新鲜。”</span>他会接受怀特海德的警告，反对“一味地毫无目的地积累精确的知识，却从不加以利用。”</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 13</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】升华全篇主旨：衡量现代社会应对演进的关键在于“每个人都在学习吗”，学习是生存与充实生活的基石。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> The true test of a modern society is whether everyone keeps learning—the foundation of being richly alive.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> A modern society’s test is not “Is everybody happy?” but “Is everybody learning?” — learning is the basis for surviving and being richly alive.</div>
   <div class="en-text">The test of a modern society capable of meeting change with accelerated evolution instead of revolution does not lie in asking, “Is everybody happy?” but rather, “Is everybody learning?” <span class="topic-sent">To be learning is not only a condition for survival; it is also the basis for being richly alive.</span></div>
   <div class="zh-box">考察现代社会是否能够应对快速的渐进发展，而非重大的社会变革，我们需要问的问题不是“每个人都幸福吗”，而是“每个人都在学习吗”。<span class="topic-sent-zh">学习不仅是生存的条件，同时也是充实生活的基础。</span></div>
 </div>
@@ -2058,85 +2065,85 @@
       </div>
       <div class="para-card">
   <div class="para-header"><span class="para-num">Para 1</span><span class="main-idea">【段落主旨】中年人的日常窘境：作者幽默列举中年男性在生活中随处可见的种种尴尬与羞辱，为下文在电脑店受辱做铺垫。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Middle-aged men face many everyday humiliations, setting the stage for an even worse modern embarrassment.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Middle-aged men face many kinds of <span class="kw">humiliation</span>: dancing, wrong-sized trousers, <span class="kw">dentures</span> popping out, or being overtaken cycling uphill.</div>
   <div class="en-text"><span class="topic-sent">Various sorts of <span class="kw">humiliation</span> <span class="syn">(embarrassment / disgrace)</span> are available to the middle-aged man.</span> You can dance in public. You can try to buy fashionable trousers in a department store, only to be told with a pitiless glance that, “They aren’t made in your size, sir.” Your <span class="kw">dentures</span> <span class="syn">(false teeth)</span> can pop out in the canteen when you’re sitting opposite that attractive girl from marketing. You can be overtaken by an old granny walking home with her shopping while you attempt to cycle uphill.</div>
   <div class="zh-box"><span class="topic-sent-zh">对于中年男人而言，羞辱无处不在</span>：在公共场所跳舞；当在商场咨询一条时髦的裤子时，店员可能不无轻蔑地告诉你：“这个没有您的尺码，先生”；当坐在市场部年轻貌美的女子对面进餐时，假牙却不小心蹦了出来；骑车上坡，却被一个满手拎着购物袋步行回家的老太太轻松超越。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 2</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】切入核心遭遇：指出对五十多岁的人来说，光顾电脑店最令人无地自容，象征着20世纪理性与当下浮华科技风尚间的鸿沟，并引出自己购买便携笔记本的经历。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Nothing exposes the generational gap for a fiftysomething more painfully than visiting a computer shop.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Yet no humiliation beats visiting a computer shop, exposing the gulf between 20th-century sense and our <span class="kw">faddish</span> epoch. I bought a tiny laptop to carry cultural <span class="kw">tidings</span>.</div>
   <div class="en-text"><span class="topic-sent">But is there any humiliation more irritating to a fiftysomething—more symbolic of the widening gulf between his 20th-century sensibility and the <span class="kw">faddish</span> <span class="syn">(trendy / short-lived)</span>, superficial epoch in which we now live—than a visit to a computer shop?</span> Misfortune landed me in two such places on successive Saturdays. In the first I bought a small laptop computer—handy for stuffing in a jacket pocket as I rush from theaters bearing <span class="kw">tidings</span> <span class="syn">(news / messages)</span> of great cultural joy to <em>Times</em> readers.</div>
   <div class="zh-box"><span class="topic-sent-zh">但是对于一个五十几岁的人来说，还有什么羞辱比光顾一家电脑商店更令人无地自容呢？这似乎更能代表20世纪的理性和如今社会的时尚和浮华之间有越来越大的鸿沟。</span>我连着两个周六在两个这样的地方遭受了不幸。在第一家商店，我买了一个小笔记本电脑——便于放进夹克衫口袋的那种，因为我经常要将很多给人以文化愉悦的消息从剧院带给《泰晤士报》的读者们。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 3</span><span class="main-idea">【段落主旨】第一次买电脑的轻蔑答复：作者按朋友指点询问是否支持无线上网，遭到年轻店员漫不经心的轻蔑回应。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> A scornful young clerk dismisses the author’s careful question and insists the tiny laptop is wireless-enabled.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> “Is it wireless-enabled?” I asked, coached by a <span class="kw">computer-literate</span> friend. The <span class="kw">spotty</span> clerk sneered as if I asked about an indoor <span class="kw">lavvy</span>: “Of course.”</div>
   <div class="en-text">“Is it wireless-enabled?” I asked, using a form of words I had memorized under instruction from a <span class="kw">computer-literate</span> <span class="syn">(tech-savvy)</span> friend. <span class="topic-sent">“Of course,” the <span class="kw">spotty</span> <span class="syn">(pimply)</span> youth behind the counter answered scornfully—as if I had asked if his home had its own indoor <span class="kw">lavvy</span> <span class="syn">(toilet / restroom)</span>. “These days they all are.”</span></div>
   <div class="zh-box">“它可以无线上网吗？”我如一个精通电脑的朋友指导的那样问道。<span class="topic-sent-zh">“当然了”，柜台后面一个长满粉刺的小青年轻蔑地答道——仿佛我在问他他家是否有洗手间一样。“现在的电脑都有这个功能。”</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 4</span><span class="main-idea">【段落主旨】售后受挫与投诉：一周的折腾和与“专家”无果的交谈后，作者失望地回到同一连锁店的另一分店反映无法联网的问题。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> After a frustrating week unable to connect anywhere in London, the author trudges into another branch.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> A week and useless calls later, I <span class="kw">trudged</span> into another branch and told a new clerk the laptop could not connect anywhere in London.</div>
   <div class="en-text">Oh really? <span class="topic-sent">One week, many frustrating hours and several depressing conversations with “experts” later, I <span class="kw">trudged</span> <span class="syn">(walked heavily)</span> into a different branch of the same chain.</span> “Your colleague told me that this was wireless-enabled,” I said to a new youth, no less spotty. “It’s not. I’ve tried it all over London, can’t get connected anywhere.”</div>
   <div class="zh-box">噢，真的吗？<span class="topic-sent-zh">过了一个星期，在浪费了很长令人倍感挫折的时间和经过了与“专家”的数次让人沮丧的交谈之后，我拖着沉重的步伐走进了同一家连锁店的不同分店。</span>“你同事告诉我说是可以无线上网的，”我对另一个同样长满粉刺的年轻小伙子说，“但是它不能。我在伦敦各个角落都试过了。在任何地方都没法连线。”</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 5</span><span class="main-idea">【段落主旨】店员的傲慢偏见：年轻店员一眼将作者归类为“老态龙钟的科技恐惧症患者”，极不耐烦地决定亲自示范。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Sizing him up as a senile technophobe, a second clerk sighs and offers to show him how it works.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> The clerk <span class="kw">looked</span> me <span class="kw">over</span>, assumed <span class="kw">senility</span> and <span class="kw">technophobia</span>, sighed, and offered to show me.</div>
   <div class="en-text">Whatever happened to the old maxim: “The customer is always right”? <span class="topic-sent">The youth <span class="kw">looked</span> me <span class="kw">over</span> <span class="syn">(sized up / inspected)</span>, made a swift judgment about my age, possible <span class="kw">senility</span> <span class="syn">(old-age decline)</span> and almost certain <span class="kw">technophobia</span> <span class="syn">(fear of technology)</span>,</span> gave a weary sigh, and said: “You’re just not connecting it right. Let me show you.”</div>
   <div class="zh-box">那句格言是怎么说的，“顾客永远是对的”？<span class="topic-sent-zh">那个年轻人打量了我一下：看起来有点老态龙钟，明显患有科技恐惧症。</span>他很快确定了我的年龄，不耐烦地叹了一口气，说道，“你没有连接对。我给你示范一下吧。”</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 6</span><span class="main-idea">【段落主旨】店员同样束手无策却推卸责任：围观人群本想看笑话，结果年轻店员自己也连不上网，却反指作者买的是“几乎过时的版本”。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Before an amused crowd, the clerk fails too—yet blames the author for buying an almost obsolete model.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> A crowd gathered for the Public <span class="kw">Ridiculing</span> of a Stupid Old <span class="kw">Git</span>, yet it failed for him too. Still denying blame, he said my model was nearly <span class="kw">obsolete</span>.</div>
   <div class="en-text">A small crowd gathered to watch what is probably a daily ritual: the Public <span class="kw">Ridiculing</span> <span class="syn">(mocking)</span> of a Stupid Old <span class="kw">Git</span> <span class="syn">(fool)</span>. <span class="topic-sent">But for once Sod’s Law failed to operate. What didn’t work for me failed to work for him, either. Even now, though, the youth admitted no liability on his company’s part.</span> “Trouble is,” he said, “you bought a model that’s almost <span class="kw">obsolete</span> <span class="syn">(outdated)</span>. No wonder it’s not compatible.”</div>
   <div class="zh-box">一小群人围拢过来观看这件可能每天都司空见惯的热闹：在公共场合愚弄一位愚蠢的老家伙。<span class="topic-sent-zh">但是这一次墨菲法则失效了。我没搞定的事情他也搞不定。即便如此，这个年轻人仍然不承认他的公司有任何责任。</span>他说，“问题是你买了一个几乎过时的版本。难怪它不兼容。”</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 7</span><span class="main-idea">【段落主旨】荒诞的文字游戏：店员辩称该机型只在搭配一种“大家都已不再使用的无线路由器”时才能无线上网，凸显电子消费品话术的荒谬。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Pressed on the contradiction, the clerk absurdly claims it only works with outdated wi-fi nobody uses.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> When I asked why his colleague called it wireless-enabled, he replied it only works with old wi-fi nobody uses.</div>
   <div class="en-text">“But why did your colleague tell me it was wireless-enabled?” I persisted. <span class="topic-sent">“Well, it is,” he replied, “provided you connect it to the old sort of wi-fi that nobody has any more.”</span></div>
   <div class="zh-box">“那么为什么你的同事说它是可以支持无线上网的呢？”我追问道。<span class="topic-sent-zh">“那只有在你用一种大家都不再使用的无线路由器来进行无线网络连接的情况下才可以。”他这样回答。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 8</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】由个案升华至社会批判：作者指出这段遭遇精准概括了当今社会对科技的疯狂迷恋——产品永无止境地升级换代与人为不兼容，使人类沦为科技的奴隶。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> This farce captures our tech-obsessed cycle of incompatible upgrades that enslaves us instead of serving us.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> This isn’t <span class="kw">Surreal Reportage</span> — it <span class="kw">encapsulates</span> our tech-<span class="kw">infatuated</span> society: incompatible items force endless upgrades, a scramble that <span class="kw">enslaves</span> us to technology.</div>
   <div class="en-text"><span class="topic-sent">I recount this encounter not in an attempt to win some sort of Franz Kafka Prize for <span class="kw">Surreal Reportage</span>, but because it <span class="kw">encapsulates</span> <span class="syn">(summarizes / captures)</span> much of what’s crazy about our technologically <span class="kw">infatuated</span> <span class="syn">(obsessed)</span> society.</span> We buy a gadget (let’s call it item 1) because we think it will improve our lives. But item 1 isn’t compatible with item 2, which we already own, so we’re told we need item 3 to make them work together. Unfortunately nobody stocks item 3 any more, because only an idiot would dream of using item 2 when everyone has upgraded to item 4. Except that item 4 needs a new sort of item 1. And anyway, both will be as redundant when item 5 is launched next month. <span class="topic-sent">And so it goes on: this mad scramble that <span class="kw">enslaves</span> <span class="syn">(subjugates / dominates)</span> us to technology when it is technology that should be enslaved to us.</span></div>
   <div class="zh-box"><span class="topic-sent-zh">我之所以讲述我的遭遇，并不是为了赢得什么弗朗茨·卡夫卡超现实报告文学大奖，而是因为它在很大程度上概括了如今社会对科技的疯狂迷恋。</span>我们买一个小工具（姑且称之为第一款）因为我们以为它可以改善我们的生活。但是第一款与我们已有的第二款并不兼容，所以我们被告知我们必须购买第三款来让前两者一起运行。不幸的是，第三款已经没有存货了，因为当第二款已经升级为第四款时，只有傻瓜才会想到要用它，除非第四款需要一款新的第一款。但是无论如何，下个月第五款要出炉了，第四款和新的第一款都会变成多余的。<span class="topic-sent-zh">这样疯狂的争夺战就如此反复循环，让本应成为科技的主人的我们变成了科技的奴隶。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 9</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】引入前沿科技思潮（人机捆绑）：自嘲“食古不化”，进而引出霍金等科学先知的警告——未来人类需将电脑与人脑直接物理相连，以免反被人工智能控制。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Far from simplifying tech, visionaries like Hawking warn humans may soon need to link brains directly to computers.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> I feel like a dinosaur: new thinking says humans must bind physically — not <span class="kw">metaphorically</span> — to computers, as Hawking warns machines could take over unless linked to our brains.</div>
   <div class="en-text">But even as I type those words I realize how much of a dinosaur I am. <span class="topic-sent">For the new thinking is that, rather than making the technology work for us, the human species needs to bind itself ever more closely to computers.</span> And I use the word “bind” not <span class="kw">metaphorically</span> <span class="syn">(figuratively)</span> but in a literal, physical sense. For what scientific visionaries such as Stephen Hawking suggest is that there’s a real danger of computers taking over the world unless we link them directly to our brains. “We must quickly develop technologies so that artificial brains contribute to human intelligence rather than opposing it,” Hawking writes in <em>The Universe in a Nutshell</em>.</div>
   <div class="zh-box">但是即便当我在键盘上敲打这些文字的时候，我还是意识到我是多么食古不化啊。<span class="topic-sent-zh">因为时新的观点是人类应该把自己和电脑紧紧地捆绑在一起，而不是让科技为我们服务。</span>我这里使用“捆绑”这个词，并不是指其喻义，而是其字面上的实际意义。因为诸如斯蒂芬·霍金之类的科学界的先知们认为，除非我们把电脑和人脑直接联系起来，否则我们的世界就面临着被电脑所控制的危险。“我们必须迅速发展一种科技，让人工智能有助于人类的智慧而不是与人类的智慧相对抗，”斯蒂芬·霍金在他的《果壳中的宇宙》一书中这样写道。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 10</span><span class="main-idea">【段落主旨】图灵测试式突破（会说话的电脑）：举里丁大学实验为例，五个“人工对话实体”成功骗过人类考官，说明人工智能正迅速向拟人化迈进。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> At Reading University, conversational computer programs already managed to fool human examiners.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Science moves that way: at Reading University, talking computers fooled human examiners.</div>
   <div class="en-text"><span class="topic-sent">And that’s the way that science seems to be going.</span> At Reading University lately, five “artificial conversational entities”—i.e., computers that can talk—were interviewed by examiners who didn’t know whether they were speaking to humans or computers. <span class="topic-sent">All the computers managed to fool one or more of the examiners.</span></div>
   <div class="zh-box"><span class="topic-sent-zh">而科学似乎正朝着这个趋势发展。</span>最近，在里丁大学，五个“人工对话实体”（也就是会说话的计算机）接受考官的面试，那些考官并不知道他们是在和人还是电脑交谈。<span class="topic-sent-zh">所有这些电脑都成功地骗过了一个或多个考官。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 11</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】情感计算与脑机接口进展：电脑不仅能交谈，还在学习“感觉”和道德判断；科学家已在猴脑植入电极，迈向人脑与电脑直接相连的下一步。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> As machines learn to simulate emotion and lab monkeys control computers via brain electrodes, brain-linking looms closer.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> Now machines talk and learn to “feel.” Researchers implanted <span class="kw">electrodes</span> in monkeys’ brains to signal computers — a small step for <span class="kw">neuroscience</span> from monkey to man.</div>
   <div class="en-text"><span class="topic-sent">So now they can talk like us. They are also learning to “feel” like us as well.</span> Developments in what’s called affective computing are giving machines an increasing ability to simulate emotions, make moral judgments and use social skills. <span class="topic-sent">Obviously, scientists argue, the next stage is to link their brains to ours.</span> Researchers have already managed to implant <span class="kw">electrodes</span> <span class="syn">(电极)</span> into monkeys’ brains that allow the apes to send signals to computers just by thinking. The implications are obvious. From monkey to Morrison is but a small step for <span class="kw">neuroscience</span> <span class="syn">(神经科学)</span>.</div>
   <div class="zh-box"><span class="topic-sent-zh">因此，电脑现在可以像我们一样交谈。它们还学习像我们一样“感觉”。</span>一种被称之为情感计算机的研究正赋予计算机一种日益高超的能力，可以让计算机激发情感，做出道德上的判断，以及使用社交技巧。<span class="topic-sent-zh">科学家们主张，显而易见，下一步就是将它们的大脑和我们的大脑联系在一起了。</span>科学家们已经成功在猴脑中植入电极，这样猩猩在思考时就能向电脑输送信号。其含义不言而喻。从猴子到我——莫里森，对于神经科学而言不过只是一小步而已。</div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 12</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】作者的忧虑与金融危机警示：这一前景令作者不寒而栗——回顾高速计算机引发的金融危机急速蔓延，警告切莫以人类宝贵的“常识”换取AI增强的超级智能。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Recalling computer-driven financial chaos, the author warns against trading away human common sense for AI superbrains.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> This thrills scientists but chills me: we saw a <span class="kw">dizzying escalation</span> of financial crisis as computers <span class="kw">whiz</span> billions of <span class="kw">quid</span> worldwide — a warning if common sense is <span class="kw">traded in for</span> AI superbrains.</div>
   <div class="en-text"><span class="topic-sent">The prospect thrills scientists. But it chills me.</span> That’s partly because of what we’ve seen over the past month: a <span class="kw">dizzying escalation</span> <span class="syn">(staggering rapid spread)</span> of financial crisis into near-catastrophe because powerful computers now <span class="kw">whiz</span> <span class="syn">(zoom / transmit swiftly)</span> information and billions of <span class="kw">quid</span> <span class="syn">(pounds 英镑)</span> round the world at the speed of light. <span class="topic-sent">It’s a warning of what might happen if the most priceless aspect of independent human thought—common sense—is <span class="kw">traded in for</span> <span class="syn">(exchanged for)</span> superbrains enhanced by artificial intelligence.</span></div>
   <div class="zh-box"><span class="topic-sent-zh">这一前景让科学家们激动不已，却令我不寒而栗。</span>这部分是由于我们在过去的一个月里所见到的一幕：由于强大的电脑将信息和成千上亿的资产在全世界以光速传播，结果导致了几近灾难性的金融危机以令人眩晕的速度扩散。<span class="topic-sent-zh">如果我们用人类思维最宝贵的东西（常识）去交换由人工智能得以增强的超级智能的话，这就是对即将发生的事情的一个预警。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 13</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】回扣电脑店的缺陷本质：电脑存在漏洞、易遭破坏，迫使人类迁就机器逻辑，且因巨头蓄意设计“计划报废”而永无休止地要求升级。</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Computers suffer glitches, invite sabotage, and rely on cunning built-in obsolescence to force endless upgrades.</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> I <span class="kw">think back to</span> that shop: computers have <span class="kw">glitches</span>, invite sabotage, and force upgrades through cunning built-in <span class="kw">obsolescence</span>.</div>
   <div class="en-text">But I also <span class="kw">think back to</span> <span class="syn">(recall)</span> what happened to me in that computer shop. <span class="topic-sent">Computers have <span class="kw">glitches</span> <span class="syn">(bugs / flaws)</span>. They are easily sabotaged. They force us to do things their way. And they seem to need upgrading every five minutes, because the billionaires who control the software and hardware cunningly make sure that built-in <span class="kw">obsolescence</span> <span class="syn">(计划报废/内置过时)</span> is a prime ingredient of the system.</span></div>
   <div class="zh-box">但是我还回想起了在电脑商店中所发生的事情。<span class="topic-sent-zh">电脑会有漏洞，可以被轻易破坏。他们强迫我们按照他们的方式做事。而且他们似乎每隔五分钟就需要更新，因为那些操纵软件和硬件的亿万富翁们狡诈地确保了那些内置的过时是系统的基本组成部分。</span></div>
 </div>
 <div class="para-card">
   <div class="para-header"><span class="para-num">Para 14</span><span class="risk-tag">高危段</span><span class="main-idea">【段落主旨】发人深省的结语：目前我们尚且能关掉机器、回归真实世界；但一旦人脑与机器彻底捆绑、失去自主思考能力，人类是否还能抽身而退？</span></div>
-  <div class="en-gist"><span class="gist-tag">EN缩句</span> Today we can still switch machines off and walk away—but once wired to our brains, will escape remain possible?</div>
+  <div class="en-gist"><span class="gist-tag">主干缩句</span> At present we can still turn machines off and walk into the real world — once linked to our brains, will walking away still be possible?</div>
   <div class="en-text">All that is very frustrating. <span class="topic-sent">But at present we are still able to turn the damn things off, walk away and do something real in the real world. What happens when we link our brains to those of the machines? When we can’t even think for ourselves without triggering the machines to think for us?</span> Will it then be possible to walk away? Or, in the wry words of <em>Little Britain</em>, will it then be a case of “computer says no”?</div>
   <div class="zh-box">所有这些都让人沮丧不已。<span class="topic-sent-zh">但是现在我们还有能力关掉这些该死的机器，走开并走进真实的世界去做一些真实的事情。</span><span class="topic-sent-zh">如果我们的大脑真的和这些机器联系在一起了的话，会发生什么事情呢？当我们不开机让这些机器为我们思考时，我们甚至就无法自己思考，那时又会怎样呢？</span>我们还能走开吗？或者，用“小不列颠”的歪词来说，情形真的会是“电脑说不行”吗？</div>
 </div>
@@ -3051,7 +3058,7 @@ document.addEventListener('click', e => {
     if (/[a-zA-Z]{2,}/.test(txt)) {
       e.stopPropagation();
       speakText(txt, kw, false);
-      if (kw.closest('.en-text')) {
+      if (kw.closest('.en-text, .en-gist')) {
         showPopover(kw, kw.innerText);
       }
       return;
@@ -3285,11 +3292,27 @@ let selSyncTimer = null;
 document.addEventListener('mouseup', () => { clearTimeout(selSyncTimer); selSyncTimer = setTimeout(syncZhHighlightFromSelection, 25); });
 document.addEventListener('touchend', () => { clearTimeout(selSyncTimer); selSyncTimer = setTimeout(syncZhHighlightFromSelection, 80); });
 
-// Add a minimalist 🔊 button to every paragraph card with English text (reads pure English without parenthetical synonyms)
+// Add minimalist ✂️ 缩句 + 🔊 朗读 buttons to every paragraph card header
 document.querySelectorAll('.para-card, .para-block').forEach(card => {
   const hdr = card.querySelector('.para-header');
   const en = card.querySelector('.en-text');
+  const gist = card.querySelector('.en-gist');
   if (hdr && en) {
+    const tools = document.createElement('span');
+    tools.className = 'para-tools';
+    if (gist) {
+      const sbtn = document.createElement('button');
+      sbtn.className = 'skel-btn';
+      sbtn.textContent = '✂️ 缩句';
+      sbtn.title = '点击展开/收起本段去修饰主干版（保留全部重点词）';
+      sbtn.onclick = (e) => {
+        e.stopPropagation();
+        const isOpen = gist.classList.toggle('open');
+        sbtn.classList.toggle('open', isOpen);
+        sbtn.textContent = isOpen ? '✂️ 收起' : '✂️ 缩句';
+      };
+      tools.appendChild(sbtn);
+    }
     const btn = document.createElement('button');
     btn.className = 'speak-para-btn';
     btn.textContent = '🔊 朗读';
@@ -3301,7 +3324,8 @@ document.querySelectorAll('.para-card, .para-block').forEach(card => {
       const pureEn = clone.innerText.replace(/\s+/g, ' ').trim();
       speakText(pureEn, btn, true);
     };
-    hdr.appendChild(btn);
+    tools.appendChild(btn);
+    hdr.appendChild(tools);
   }
 });
 
