@@ -190,6 +190,14 @@
     background: #fef9c3; border-bottom: 1.2px solid #ca8a04;
     font-weight: 700; color: #111; padding: 0 2px; border-radius: 2px;
   }
+  mark.zh-sync-sent {
+    background: #dbeafe; color: #0f172a; border-bottom: 1.5px solid #3b82f6;
+    border-radius: 3px; padding: 1px 0; transition: background 0.18s;
+  }
+  mark.zh-sync-core {
+    background: #86efac; color: #064e3b; font-weight: 700;
+    border-bottom: 2px solid #059669; border-radius: 3px; padding: 1px 2px;
+  }
   .kw { font-weight: 700; color: var(--accent); cursor: pointer; border-radius: 3px; transition: background 0.15s; }
   .kw:hover { background: #dbeafe; }
   .kw.speaking, .col-item strong.speaking { background: #bfdbfe; color: #1e3a8a; }
@@ -489,7 +497,7 @@
     <strong>只留考试必考内容：</strong><br>
     • 5 篇 RF 全文 + 标黑词 + 2 篇指定填空<br>
     • 3 篇 RM <strong>完整英文原文 + 译文</strong><br>
-    • <strong>点蓝字</strong> = 蓝卡（考纲重点词）；<strong>点任意普通词</strong> = 绿卡翻译+发音<br>
+    • <strong>点蓝字</strong> = 蓝卡（考纲重点词）；<strong>点普通词</strong> = 绿卡翻译；<strong>拖选英文</strong> = 下方译文同步高亮<br>
     • 点顶部「显示译文」可一键模糊译文，单击单段揭晓。
   </div>
 </aside>
@@ -2837,7 +2845,210 @@ document.addEventListener('click', e => {
     }
   }
   closePopover();
+  if (!e.target.closest('.en-text')) clearZhSyncHighlight();
 });
+
+// ============================================================
+// Drag-select English in .en-text -> Auto-highlight corresponding Chinese in .zh-box
+// ============================================================
+function clearZhSyncHighlight() {
+  document.querySelectorAll('mark.zh-sync-core, mark.zh-sync-sent').forEach(mk => {
+    const parent = mk.parentNode;
+    if (!parent) return;
+    while (mk.firstChild) parent.insertBefore(mk.firstChild, mk);
+    parent.removeChild(mk);
+    parent.normalize();
+  });
+}
+
+function splitSentsWithOffsets(text, isZh) {
+  const res = [];
+  if (isZh) {
+    const re = /[^。！？!?]+(?:[。！？!?]+[”’」』]?|$)/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (m[0].trim()) res.push({ start: m.index, end: m.index + m[0].length, text: m[0] });
+    }
+  } else {
+    const safe = text.replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr|vs|etc|e\.g|i\.e|U\.S|U\.K|No|[A-Z])\./g, '$1\u0000');
+    const re = /[^.!?]+(?:[.!?]+["”’']?|$)/g;
+    let m;
+    while ((m = re.exec(safe)) !== null) {
+      if (m[0].trim()) res.push({ start: m.index, end: m.index + m[0].length, text: m[0].replace(/\u0000/g, '.') });
+    }
+  }
+  return res.length ? res : [{ start: 0, end: text.length, text }];
+}
+
+function getPureEnSelection(enBox, range) {
+  let pure = '', selStart = -1, selEnd = -1;
+  const w = document.createTreeWalker(enBox, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = w.nextNode())) {
+    if (node.parentElement && node.parentElement.closest('.syn, sup')) continue;
+    const t = node.nodeValue || '';
+    const base = pure.length;
+    if (node === range.startContainer) selStart = base + range.startOffset;
+    if (node === range.endContainer) selEnd = base + range.endOffset;
+    pure += t;
+  }
+  if (selStart === -1 || selEnd === -1) {
+    const selStr = range.toString().replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+    const normPure = pure.replace(/\s+/g, ' ');
+    const idx = normPure.indexOf(selStr);
+    if (idx !== -1 && selStr.length >= 2) return { pure: normPure, start: idx, end: idx + selStr.length, rawSel: selStr };
+    return null;
+  }
+  const s = Math.min(selStart, selEnd), e = Math.max(selStart, selEnd);
+  return { pure, start: s, end: e, rawSel: pure.slice(s, e).trim() };
+}
+
+function wrapZhOffsets(zhBox, startOff, endOff, cls) {
+  if (endOff <= startOff) return;
+  const nodes = [];
+  let pos = 0;
+  const w = document.createTreeWalker(zhBox, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = w.nextNode())) {
+    if (node.parentElement && node.parentElement.closest('.zh-label')) continue;
+    const len = (node.nodeValue || '').length;
+    nodes.push({ node, s: pos, e: pos + len });
+    pos += len;
+  }
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const item = nodes[i];
+    const ovS = Math.max(item.s, startOff);
+    const ovE = Math.min(item.e, endOff);
+    if (ovE <= ovS) continue;
+    const relS = ovS - item.s, relE = ovE - item.s;
+    let target = item.node;
+    if (relE < target.nodeValue.length) target.splitText(relE);
+    if (relS > 0) target = target.splitText(relS);
+    const mk = document.createElement('mark');
+    mk.className = cls;
+    target.parentNode.insertBefore(mk, target);
+    mk.appendChild(target);
+  }
+}
+
+function extractZhKeywordsFromEn(enSnippet) {
+  const words = (enSnippet.toLowerCase().match(/[a-z]{3,}(?:-[a-z]{2,})*/g) || []);
+  const stop = new Set(['the','and','that','this','with','from','have','they','their','were','been','what','when','which','into','more','than','only','also','about','there','would','could','should','other','some','such','most','very','just','like','even','many','much','over','after','before','through']);
+  const zhTokens = new Set();
+  words.forEach(w => {
+    if (stop.has(w)) return;
+    const hit = lookupPlainDict(w);
+    const extra = EXTRA_GLOSS[w];
+    const txt = (hit ? hit[1] : '') + ' ' + (extra || '');
+    (txt.match(/[\u4e00-\u9fff]{2,4}/g) || []).forEach(tk => {
+      if (tk.length >= 2) {
+        zhTokens.add(tk);
+        if (tk.length >= 3) { zhTokens.add(tk.slice(0, 2)); zhTokens.add(tk.slice(-2)); }
+      }
+    });
+  });
+  return Array.from(zhTokens);
+}
+
+function syncZhHighlightFromSelection() {
+  const sel = window.getSelection ? window.getSelection() : null;
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+  const selText = sel.toString().trim();
+  if (selText.length < 2) return;
+  const range = sel.getRangeAt(0);
+  const anc = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+  const enBox = anc && anc.closest ? anc.closest('.en-text') : null;
+  if (!enBox) return;
+  const card = enBox.closest('.para-card, .para-block, .card');
+  const zhBox = card ? card.querySelector('.zh-box') : null;
+  if (!zhBox) return;
+  if (document.body.classList.contains('hide-zh') && !zhBox.classList.contains('revealed')) return;
+
+  const info = getPureEnSelection(enBox, range);
+  if (!info || info.rawSel.length < 2) return;
+
+  clearZhSyncHighlight();
+  closePopover();
+
+  // Build pureZh string matching wrapZhOffsets indexing
+  let pureZh = '';
+  const w = document.createTreeWalker(zhBox, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = w.nextNode())) {
+    if (node.parentElement && node.parentElement.closest('.zh-label')) continue;
+    pureZh += node.nodeValue || '';
+  }
+  if (!pureZh.trim()) return;
+
+  const enSents = splitSentsWithOffsets(info.pure, false);
+  const zhSents = splitSentsWithOffsets(pureZh, true);
+
+  // Locate overlapping English sentence indices
+  let sStart = 0, sEnd = enSents.length - 1;
+  for (let i = 0; i < enSents.length; i++) {
+    if (enSents[i].end > info.start) { sStart = i; break; }
+  }
+  for (let i = enSents.length - 1; i >= 0; i--) {
+    if (enSents[i].start < info.end) { sEnd = i; break; }
+  }
+
+  let zStart = 0, zEnd = zhSents.length - 1;
+  if (enSents.length === zhSents.length) {
+    zStart = sStart;
+    zEnd = sEnd;
+  } else {
+    const totalEn = Math.max(1, info.pure.length);
+    const totalZh = Math.max(1, pureZh.length);
+    const r0 = info.start / totalEn;
+    const r1 = info.end / totalEn;
+    zStart = zhSents.findIndex(s => (s.end / totalZh) > r0);
+    if (zStart < 0) zStart = 0;
+    zEnd = zStart;
+    for (let i = zhSents.length - 1; i >= zStart; i--) {
+      if ((zhSents[i].start / totalZh) < r1) { zEnd = i; break; }
+    }
+  }
+
+  const zhSpanStart = zhSents[zStart].start;
+  const zhSpanEnd = zhSents[zEnd].end;
+
+  // If user dragged a sub-sentence phrase (<65% of single sentence), highlight best matching clause stronger
+  let coreStart = -1, coreEnd = -1;
+  const isShortPhrase = (sStart === sEnd) && (info.end - info.start) < Math.max(12, (enSents[sStart].end - enSents[sStart].start) * 0.68);
+  if (isShortPhrase) {
+    const segText = pureZh.slice(zhSpanStart, zhSpanEnd);
+    const clauses = [];
+    const cre = /[^，；：、——]+(?:[，；：、——]+|$)/g;
+    let cm;
+    while ((cm = cre.exec(segText)) !== null) {
+      if (cm[0].trim()) clauses.push({ start: zhSpanStart + cm.index, end: zhSpanStart + cm.index + cm[0].length, text: cm[0] });
+    }
+    if (clauses.length > 1) {
+      const kws = extractZhKeywordsFromEn(info.rawSel);
+      const enSentLen = Math.max(1, enSents[sStart].end - enSents[sStart].start);
+      const enRelMid = ((info.start + info.end) / 2 - enSents[sStart].start) / enSentLen;
+      let best = null, bestScore = -1;
+      clauses.forEach(cl => {
+        let kwHits = 0;
+        kws.forEach(k => { if (cl.text.includes(k)) kwHits++; });
+        const clRelMid = ((cl.start + cl.end) / 2 - zhSpanStart) / Math.max(1, zhSpanEnd - zhSpanStart);
+        const posScore = 1 - Math.abs(clRelMid - enRelMid);
+        const sc = kwHits * 3 + posScore;
+        if (sc > bestScore) { bestScore = sc; best = cl; }
+      });
+      if (best) { coreStart = best.start; coreEnd = best.end; }
+    }
+  }
+
+  wrapZhOffsets(zhBox, zhSpanStart, zhSpanEnd, 'zh-sync-sent');
+  if (coreStart !== -1 && coreEnd > coreStart) {
+    wrapZhOffsets(zhBox, coreStart, coreEnd, 'zh-sync-core');
+  }
+}
+
+let selSyncTimer = null;
+document.addEventListener('mouseup', () => { clearTimeout(selSyncTimer); selSyncTimer = setTimeout(syncZhHighlightFromSelection, 25); });
+document.addEventListener('touchend', () => { clearTimeout(selSyncTimer); selSyncTimer = setTimeout(syncZhHighlightFromSelection, 80); });
 
 // Add a minimalist 🔊 button to every paragraph card with English text (reads pure English without parenthetical synonyms)
 document.querySelectorAll('.para-card, .para-block').forEach(card => {
@@ -2862,6 +3073,7 @@ document.querySelectorAll('.para-card, .para-block').forEach(card => {
 function switchTab(id) {
   stopSpeech();
   closePopover();
+  clearZhSyncHighlight();
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   const panel = document.getElementById('tab-' + id);
@@ -2876,6 +3088,7 @@ function switchTab(id) {
 function switchSub(group, sub, btn) {
   stopSpeech();
   closePopover();
+  clearZhSyncHighlight();
   const wrap = document.getElementById('tab-' + group);
   wrap.querySelectorAll('.subtabs[data-group="' + group + '"] .subtab').forEach(b => b.classList.remove('active'));
   wrap.querySelectorAll('.subpanel').forEach(p => p.classList.remove('active'));
